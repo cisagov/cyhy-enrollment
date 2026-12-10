@@ -142,32 +142,59 @@ export function sectorGroupOf(sectorId: string): string | undefined {
 // letter language is pending OCC; the OMB control number requires PRA
 // clearance; the support contact needs confirmation from the CyHy team.
 export const ATTESTATION_VERSION = 'draft-1'
-export const ACCEPTANCE_LETTER_VERSION = 'draft-2'
+export const ACCEPTANCE_LETTER_VERSION = 'draft-3'
 export const ATTESTATION_TEXT =
   'I confirm that I am authorized to enroll this organization in CISA ' +
   'Cyber Hygiene services and that the information I provide is accurate ' +
   'to the best of my knowledge.'
 
-export const ACCEPTANCE_LETTER_PARAGRAPHS = [
-  'The organization identified in this enrollment ("the Organization") ' +
-    'requests and authorizes the Cybersecurity and Infrastructure ' +
-    'Security Agency (CISA) to conduct the Cyber Hygiene services ' +
-    'selected in this enrollment against the assets listed herein.',
-  'The Organization affirms that it owns, or is authorized to act on ' +
-    'behalf of the owner of, each listed asset, and that it has the ' +
-    'authority to permit scanning of those assets. The Organization ' +
-    'understands that scanning originates from published CISA source ' +
-    'addresses, may occur on a recurring basis once initiated, and may ' +
-    'be suspended or terminated at any time by written request to CISA.',
-  'CISA will handle resulting findings in accordance with applicable ' +
-    'law and policy and will deliver reports to the distribution ' +
-    'address designated in this enrollment. Scanning is conducted with ' +
-    'care; however, CISA cannot guarantee that scanning activity will ' +
-    'be entirely free of operational impact.',
-  'By signing below, the undersigned affirms that they are an ' +
-    'authorized representative of the Organization and accepts these ' +
-    'terms on its behalf.',
-]
+// Adapted from the production CyHy Dashboard Terms of Use
+// (cisagov/XFD frontend/src/components/Dialog/TermsOfUse/TermsOfUse.tsx)
+// -- real CISA legal language for authorizing scanning of submitted
+// assets, reframed from a dashboard account to this enrollment. Still a
+// placeholder until OCC approves enrollment-specific text.
+export const ACCEPTANCE_LETTER = {
+  intro:
+    'The organization identified in this enrollment ("the Organization") ' +
+    "requests CISA's technical assistance to detect vulnerabilities and " +
+    'configuration issues through the Cyber Hygiene services selected in ' +
+    'this enrollment, and agrees to the following:',
+  terms: [
+    'The Organization has authority to authorize scanning and evaluation ' +
+      'of the public-facing networks, systems, and domains submitted in ' +
+      'this enrollment, and authorizes CISA to conduct such scanning;',
+    'The Organization agrees to promptly update or change the ' +
+      'information used to identify the assets to be scanned pursuant to ' +
+      'this authorization;',
+    'The Organization agrees to comply with any notification or ' +
+      'authorization requirement that any third party operating or ' +
+      'maintaining its public-facing assets may impose on external ' +
+      'vulnerability scanning, and to request modification of scanning ' +
+      'if external scanning of those resources is later prohibited;',
+    'The Organization accepts that, while CISA will use best efforts to ' +
+      'conduct scans in a way that minimizes risk, scanning activity ' +
+      "creates some risk of degradation in performance to the " +
+      "Organization's systems and networks;",
+    'The Organization agrees that CISA may share gathered data with ' +
+      'other federal agencies with cybersecurity responsibilities, with ' +
+      'the Multi-State Information Sharing and Analysis Center, and with ' +
+      'the Election Infrastructure Information Sharing and Analysis ' +
+      'Center;',
+    'The Organization accepts that CISA may modify or discontinue the ' +
+      'service at any time;',
+    'The Organization acknowledges that use of the service is governed ' +
+      'exclusively by federal law and that CISA provides no warranties ' +
+      'of any kind, including that scanning may detect only a limited ' +
+      'range of vulnerabilities or configuration issues and that there ' +
+      'is no guarantee that all issues present will be detected;',
+    "The Organization accepts that, at CISA's sole discretion, CISA may " +
+      'suspend or terminate the service.',
+  ],
+  closing:
+    'By signing below, the undersigned certifies that they are ' +
+    "authorized to make these certifications on the Organization's " +
+    'behalf.',
+}
 
 // Placeholder pending Paperwork Reduction Act clearance.
 export const OMB_CONTROL_NUMBER = '1670-0042'

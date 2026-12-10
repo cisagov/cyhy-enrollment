@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
 
-import { ACCEPTANCE_LETTER_PARAGRAPHS, SERVICES } from '../../lib/constants'
+import { ACCEPTANCE_LETTER, SERVICES } from '../../lib/constants'
 import { draft, serverErrors } from '../../lib/enrollment'
 import SignaturePad from '../SignaturePad.vue'
 
@@ -79,9 +79,13 @@ const sections = computed(() => [
     <div class="card">
       <h3>Acceptance letter</h3>
       <div class="letter usa-prose">
-        <p v-for="(para, i) in ACCEPTANCE_LETTER_PARAGRAPHS" :key="i">
-          {{ para }}
-        </p>
+        <p>{{ ACCEPTANCE_LETTER.intro }}</p>
+        <ul>
+          <li v-for="(term, i) in ACCEPTANCE_LETTER.terms" :key="i">
+            {{ term }}
+          </li>
+        </ul>
+        <p>{{ ACCEPTANCE_LETTER.closing }}</p>
       </div>
     </div>
 
