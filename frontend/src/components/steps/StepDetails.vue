@@ -122,7 +122,7 @@ function useMyInfo(i: number) {
           <FieldInput v-model="p.lastName" label="Last name" required />
           <FieldInput v-model="p.jobTitle" label="Job title" />
           <FieldInput v-model="p.email" label="Email" type="email" required />
-          <FieldInput v-model="p.phone" label="Phone" required placeholder="555-555-0100" />
+          <FieldInput v-model="p.phone" label="Phone" format="phone" required placeholder="555-555-0100" />
         </div>
         <div v-if="draft.selectedServices.length > 1" class="applies">
           <span class="field-label">Applies to<span class="req">*</span></span>

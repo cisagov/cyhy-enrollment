@@ -24,7 +24,7 @@ import FieldInput from '../FieldInput.vue'
         <FieldInput v-model="draft.submitter.firstName" label="First name" required autocomplete="given-name" />
         <FieldInput v-model="draft.submitter.lastName" label="Last name" required autocomplete="family-name" />
         <FieldInput v-model="draft.submitter.email" label="Email" type="email" required placeholder="you@agency.gov" autocomplete="email" />
-        <FieldInput v-model="draft.submitter.phone" label="Phone number" required placeholder="555-555-0100" autocomplete="tel" />
+        <FieldInput v-model="draft.submitter.phone" label="Phone number" format="phone" required placeholder="555-555-0100" autocomplete="tel" />
       </div>
     </div>
 

@@ -55,7 +55,7 @@ h3 { margin: 0 0 0.25rem; }
 .field-label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; }
 
 input[type="text"], input[type="email"], input[type="url"], input[type="date"],
-select, textarea {
+input[type="tel"], select, textarea {
   width: 100%;
   padding: 0.5rem;
   font: inherit;
