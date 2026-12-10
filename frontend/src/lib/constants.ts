@@ -122,6 +122,10 @@ export const SECTOR_GROUPS: Array<{ group: string; sectors: SectorOption[] }> = 
   },
 ]
 
+// Alphabetical within each group, regardless of entry order above.
+for (const g of SECTOR_GROUPS)
+  g.sectors.sort((a, b) => a.label.localeCompare(b.label))
+
 export const LIFELINE_GROUP = 'Lifeline Services'
 export const DS_ELIGIBLE_SEGMENTS = new Set([
   'FEDERAL', 'STATE', 'LOCAL', 'TRIBAL', 'TERRITORIAL',

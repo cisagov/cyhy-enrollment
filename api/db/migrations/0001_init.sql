@@ -219,26 +219,27 @@ INSERT INTO customer_segment (id, label, display_order) VALUES
     ('TERRITORIAL', 'Territorial Government',     5),
     ('PRIVATE',     'Private Sector',             6);
 
+-- Alphabetical within each group; group mapping is a seed-data guess
+-- awaiting the real taxonomy (Government & Public Services membership is
+-- wireframe-confirmed).
 INSERT INTO sector (id, label, group_label, display_order, is_other) VALUES
-    -- Government & Public Services (wireframe-confirmed)
-    ('government-facilities',    'Government Facilities',                 'Government & Public Services', 1,  false),
+    ('election-infrastructure',  'Election Infrastructure',               'Government & Public Services', 1,  false),
     ('emergency-services',       'Emergency Services',                    'Government & Public Services', 2,  false),
-    ('election-infrastructure',  'Election Infrastructure',               'Government & Public Services', 3,  false),
+    ('government-facilities',    'Government Facilities',                 'Government & Public Services', 3,  false),
     ('nuclear',                  'Nuclear Reactors, Materials, & Waste',  'Government & Public Services', 4,  false),
-    -- remaining groups: seed-data guess, awaiting real taxonomy
-    ('transportation-systems',   'Transportation Systems',                'Physical Infrastructure',      5,  false),
+    ('commercial-facilities',    'Commercial Facilities',                 'Physical Infrastructure',      5,  false),
     ('dams',                     'Dams',                                  'Physical Infrastructure',      6,  false),
-    ('commercial-facilities',    'Commercial Facilities',                 'Physical Infrastructure',      7,  false),
+    ('transportation-systems',   'Transportation Systems',                'Physical Infrastructure',      7,  false),
     ('water-wastewater',         'Water & Wastewater Systems',            'Physical Infrastructure',      8,  false),
-    ('energy',                   'Energy',                                'Industrial & Energy',          9,  false),
-    ('chemical',                 'Chemical',                              'Industrial & Energy',          10, false),
-    ('critical-manufacturing',   'Critical Manufacturing',                'Industrial & Energy',          11, false),
-    ('defense-industrial-base',  'Defense Industrial Base',               'Industrial & Energy',          12, false),
-    ('information-technology',   'Information Technology',                'Digital & Communications',     13, false),
-    ('communications',           'Communications',                        'Digital & Communications',     14, false),
-    ('healthcare-public-health', 'Healthcare & Public Health',            'Lifeline Services',            15, false),
-    ('financial-services',       'Financial Services',                    'Lifeline Services',            16, false),
-    ('food-agriculture',         'Food & Agriculture',                    'Lifeline Services',            17, false),
+    ('chemical',                 'Chemical',                              'Industrial & Energy',          9,  false),
+    ('critical-manufacturing',   'Critical Manufacturing',                'Industrial & Energy',          10, false),
+    ('defense-industrial-base',  'Defense Industrial Base',               'Industrial & Energy',          11, false),
+    ('energy',                   'Energy',                                'Industrial & Energy',          12, false),
+    ('communications',           'Communications',                        'Digital & Communications',     13, false),
+    ('information-technology',   'Information Technology',                'Digital & Communications',     14, false),
+    ('financial-services',       'Financial Services',                    'Lifeline Services',            15, false),
+    ('food-agriculture',         'Food & Agriculture',                    'Lifeline Services',            16, false),
+    ('healthcare-public-health', 'Healthcare & Public Health',            'Lifeline Services',            17, false),
     ('other',                    'Other',                                 'Additional Options',           18, true);
 
 COMMIT;
