@@ -3,6 +3,8 @@ import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { SubmissionError, submitEnrollment } from './api/client'
+import GovBanner from './components/GovBanner.vue'
+import SiteFooter from './components/SiteFooter.vue'
 import StepIndicator from './components/StepIndicator.vue'
 import {
   buildSubmission,
@@ -77,34 +79,19 @@ async function submit() {
 </script>
 
 <template>
-  <section class="usa-banner" aria-label="Official website of the United States government">
-    <header class="usa-banner__header">
-      <div class="usa-banner__inner">
-        <div class="grid-col-auto">
-          <img
-            class="usa-banner__header-flag"
-            src="/uswds/img/us_flag_small.png"
-            alt=""
-            aria-hidden="true"
-          />
-        </div>
-        <div class="grid-col-fill tablet:grid-col-auto" aria-hidden="true">
-          <p class="usa-banner__header-text">
-            An official website of the United States government
-          </p>
-        </div>
-      </div>
-    </header>
-  </section>
+  <GovBanner />
 
   <header class="usa-header usa-header--basic site-head">
     <div class="usa-navbar">
-      <div class="usa-logo">
-        <em class="usa-logo__text">CyHy Enrollment</em>
+      <div class="usa-logo site-logo">
+        <img class="site-seal" src="/cisa-seal.svg" alt="CISA seal" />
+        <div>
+          <em class="usa-logo__text">CyHy Enrollment</em>
+          <span class="agency-name">
+            Cybersecurity and Infrastructure Security Agency
+          </span>
+        </div>
       </div>
-      <span class="usa-hint agency-name">
-        Cybersecurity and Infrastructure Security Agency
-      </span>
     </div>
   </header>
 
@@ -141,4 +128,6 @@ async function submit() {
       </div>
     </form>
   </main>
+
+  <SiteFooter />
 </template>
