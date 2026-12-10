@@ -47,9 +47,20 @@ describe('WAS parser', () => {
     )
   })
 
+  it('punycodes IDN hosts like the server (shared vectors)', () => {
+    expect(parseWasEntry('https://mötorhead.net')).toBe(
+      'https://xn--mtorhead-n4a.net',
+    )
+    expect(parseWasEntry('https://MÖTORHEAD.net:8443/Path?q=1')).toBe(
+      'https://xn--mtorhead-n4a.net:8443/Path?q=1',
+    )
+    expect(parseWasEntry('https://straße.de')).toBe('https://xn--strae-oqa.de')
+  })
+
   it.each([
     'portal.agency.gov', 'ftp://portal.agency.gov',
     'https://8.8.8.8/', 'https://nodots/',
+    'https://user:pw@agency.gov/', 'https://a.gov:abc/',
   ])('rejects %s', (bad) => {
     expect(() => parseWasEntry(bad)).toThrow()
   })
@@ -60,9 +71,16 @@ describe('DS parser', () => {
     expect(parseDsEntry('Mail.Agency.GOV')).toBe('mail.agency.gov')
   })
 
+  it('punycodes IDN domains like the server (shared vectors)', () => {
+    expect(parseDsEntry('mötorhead.net')).toBe('xn--mtorhead-n4a.net')
+    expect(parseDsEntry('MÖTORHEAD.NET')).toBe('xn--mtorhead-n4a.net')
+    expect(parseDsEntry('straße.de')).toBe('xn--strae-oqa.de')
+  })
+
   it.each([
     'https://agency.gov', 'http.agency', 'agency.gov/path',
     'agency.gov:443', 'agency gov', 'localhost',
+    '💩.la', // IDNA 2008 disallows emoji; the URL API alone would accept
   ])('rejects %s', (bad) => {
     expect(() => parseDsEntry(bad)).toThrow()
   })

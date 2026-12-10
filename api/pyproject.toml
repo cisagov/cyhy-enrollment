@@ -10,6 +10,7 @@ requires-python = ">=3.13"
 license = "CC0-1.0"
 dependencies = [
   "fastapi>=0.115",
+  "idna>=3.7",
   "psycopg[binary]>=3.2",
   "pydantic[email]>=2.9",
   "uvicorn[standard]>=0.32",

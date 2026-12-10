@@ -159,10 +159,14 @@ the wireframes (slide 13/15 asset cards):
   (`198.51.100.1-198.51.100.200`), single IP (`198.51.100.1`). Entries
   separated by comma or line break.
 - **WAS** ("Public Web Applications"): full URLs **including scheme**
-  (`https://portal.agency.gov`), one per line.
+  (`https://portal.agency.gov`), one per line; no embedded credentials.
+  Internationalized hostnames accepted and stored as lowercase punycode
+  ASCII (IDNA 2008/UTS-46), the wire form scanners use.
 - **DS** ("Public Domains"): bare domains, **no scheme or protocol prefix**
   (`agency.gov`, `mail.agency.gov`), one per line. Tooltip frames entry as
   authorizing CISA "to perform DNS IP enumeration and vulnerability scans."
+  Internationalized domains accepted and stored as lowercase punycode
+  ASCII (deliberate extension beyond the wireframes, like IPv6).
 
 WAS and DS cards carry an ownership assertion in their instructions ("all
 listed targets must be owned by your organization... authority to modify")

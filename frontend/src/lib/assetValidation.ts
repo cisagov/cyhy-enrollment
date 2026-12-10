@@ -212,17 +212,66 @@ export function parseVsEntry(entry: string): string {
   return `${ipToString(addr)}/${prefix}`
 }
 
+// IDNA 2008 approximation for characters allowed in non-ASCII labels.
+// The platform URL API implements UTS-46 and happily punycodes labels that
+// IDNA 2008 forbids (emoji, symbols); the server (Python idna package,
+// IDNA 2008) rejects those. This pre-check closes most of that gap
+// client-side; the server stays authoritative for the remainder.
+const IDN_LABEL_RE = /^[\p{L}\p{M}\p{N}-]+$/u
+
+/** Lowercase + punycode a bare host via the platform URL API (UTS-46). */
+function punycodeHost(host: string): string {
+  if (/[^\x00-\x7F]/.test(host))
+    for (const label of host.split('.'))
+      if (/[^\x00-\x7F]/.test(label) && !IDN_LABEL_RE.test(label))
+        throw new Error('invalid-idn')
+  let parsed: URL
+  try {
+    parsed = new URL(`http://${host.toLowerCase()}`)
+  } catch {
+    throw new Error('invalid-idn')
+  }
+  // The URL API must only have encoded the host, not reinterpreted it.
+  if (parsed.pathname !== '/' || parsed.port !== '' || parsed.username !== '')
+    throw new Error('invalid-idn')
+  return parsed.hostname
+}
+
 /** WAS: absolute http(s) URL with a DNS-name host (not an IP). */
 export function parseWasEntry(entry: string): string {
-  const m = entry.match(/^([A-Za-z][A-Za-z0-9+.-]*):\/\/([^/?#]+)(.*)$/)
+  const m = entry.match(/^([A-Za-z][A-Za-z0-9+.-]*):\/\/([^/?#]*)(.*)$/)
   if (!m || !['http', 'https'].includes(m[1].toLowerCase()))
     throw new Error('URL must start with http:// or https://')
-  const authority = m[2].toLowerCase()
-  const host = authority.replace(/^.*@/, '').replace(/:\d+$/, '')
-  if (parseIpv4(host) !== null)
+  const authority = m[2]
+  if (authority.includes('@'))
+    throw new Error('URL must not include credentials')
+  if (authority.startsWith('['))
     throw new Error('URL host must be a DNS name, not an IP address')
+  let rawHost = authority
+  let port: string | null = null
+  const colon = authority.lastIndexOf(':')
+  if (colon !== -1) {
+    rawHost = authority.slice(0, colon)
+    const rawPort = authority.slice(colon + 1)
+    if (rawPort !== '') {
+      // Mirrors Python urlsplit().port: digits only, 0-65535, leading
+      // zeros dropped; a bare trailing colon is dropped entirely.
+      if (!/^\d+$/.test(rawPort) || Number(rawPort) > 65535)
+        throw new Error('URL port is not valid')
+      port = String(Number(rawPort))
+    }
+  }
+  if (parseIpv4(rawHost) !== null)
+    throw new Error('URL host must be a DNS name, not an IP address')
+  let host: string
+  try {
+    host = punycodeHost(rawHost)
+  } catch {
+    throw new Error('URL host is not a valid DNS name')
+  }
   if (!DOMAIN_RE.test(host)) throw new Error('URL host is not a valid DNS name')
-  return `${m[1].toLowerCase()}://${authority}${m[3]}`
+  const netloc = port === null ? host : `${host}:${port}`
+  return `${m[1].toLowerCase()}://${netloc}${m[3]}`
 }
 
 /** DS: bare domain, no scheme, path, port, or whitespace. */
@@ -231,10 +280,15 @@ export function parseDsEntry(entry: string): string {
     throw new Error('enter the bare domain without http(s)://')
   if (/[/:]/.test(entry) || /\s/.test(entry))
     throw new Error('domain must not contain a path, port, or spaces')
-  const lowered = entry.toLowerCase()
-  if (!DOMAIN_RE.test(lowered))
+  let ascii: string
+  try {
+    ascii = punycodeHost(entry)
+  } catch {
     throw new Error('not a valid domain name (expected e.g. agency.gov)')
-  return lowered
+  }
+  if (!DOMAIN_RE.test(ascii))
+    throw new Error('not a valid domain name (expected e.g. agency.gov)')
+  return ascii
 }
 
 const PARSERS: Record<AssetKind, (e: string) => string> = {

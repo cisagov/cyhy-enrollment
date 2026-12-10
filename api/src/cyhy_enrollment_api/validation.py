@@ -13,6 +13,8 @@ from datetime import date
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+import idna
+
 from .models import EnrollmentSubmission
 
 # Working assumption #8: DS eligibility.
@@ -102,11 +104,28 @@ def parse_vs_entry(entry: str) -> str:
     return str(net)
 
 
+def _punycode(host: str) -> str:
+    """Lowercase + IDNA 2008/UTS-46 punycode (what goes on the wire).
+
+    Uses the `idna` package, not the stdlib codec: the stdlib is IDNA 2003
+    and disagrees with browsers on e.g. German sharp-s. The client mirror
+    uses the platform URL API (also UTS-46); emoji and other
+    IDNA-2008-disallowed labels are the residual divergence -- the URL API
+    permits them, this rejects them, and the server is authoritative.
+    """
+    try:
+        return idna.encode(host, uts46=True).decode()
+    except idna.IDNAError:
+        raise ValueError("invalid-idn") from None
+
+
 def parse_was_entry(entry: str) -> str:
     """Normalize one WAS entry (absolute http(s) URL, DNS-name host)."""
     parts = urlsplit(entry)
     if parts.scheme not in ("http", "https"):
         raise ValueError("URL must start with http:// or https://")
+    if parts.username is not None:
+        raise ValueError("URL must not include credentials")
     host = parts.hostname or ""
     try:
         ipaddress.ip_address(host)
@@ -114,11 +133,19 @@ def parse_was_entry(entry: str) -> str:
         pass
     else:
         raise ValueError("URL host must be a DNS name, not an IP address")
-    if not _DOMAIN_RE.fullmatch(host.lower().encode("idna").decode()):
+    try:
+        ascii_host = _punycode(host)
+    except ValueError:
+        raise ValueError("URL host is not a valid DNS name") from None
+    if not _DOMAIN_RE.fullmatch(ascii_host):
         raise ValueError("URL host is not a valid DNS name")
-    return parts._replace(
-        scheme=parts.scheme.lower(), netloc=parts.netloc.lower()
-    ).geturl()
+    try:
+        port = parts.port
+    except ValueError:
+        raise ValueError("URL port is not valid") from None
+    netloc = ascii_host if port is None else f"{ascii_host}:{port}"
+    rest = urlsplit(entry)._replace(scheme="", netloc="")
+    return f"{parts.scheme.lower()}://{netloc}{rest.geturl()}"
 
 
 def parse_ds_entry(entry: str) -> str:
@@ -127,14 +154,15 @@ def parse_ds_entry(entry: str) -> str:
         raise ValueError("enter the bare domain without http(s)://")
     if "/" in entry or ":" in entry or any(c.isspace() for c in entry):
         raise ValueError("domain must not contain a path, port, or spaces")
-    lowered = entry.lower()
     try:
-        ascii_domain = lowered.encode("idna").decode()
-    except UnicodeError:
-        raise ValueError("not a valid domain name") from None
+        ascii_domain = _punycode(entry)
+    except ValueError:
+        raise ValueError(
+            "not a valid domain name (expected e.g. agency.gov)"
+        ) from None
     if not _DOMAIN_RE.fullmatch(ascii_domain):
         raise ValueError("not a valid domain name (expected e.g. agency.gov)")
-    return lowered
+    return ascii_domain
 
 
 _PARSERS = {"ip": parse_vs_entry, "url": parse_was_entry, "domain": parse_ds_entry}

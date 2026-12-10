@@ -124,11 +124,22 @@ class TestWasParser:
         assert (parse_was_entry("HTTPS://Portal.Agency.GOV/path")
                 == "https://portal.agency.gov/path")
 
+    def test_idn_punycode(self):
+        # Vectors shared verbatim with the client mirror
+        # (frontend/src/lib/assetValidation.test.ts) -- keep in sync.
+        assert (parse_was_entry("https://mötorhead.net")
+                == "https://xn--mtorhead-n4a.net")
+        assert (parse_was_entry("https://MÖTORHEAD.net:8443/Path?q=1")
+                == "https://xn--mtorhead-n4a.net:8443/Path?q=1")
+        assert parse_was_entry("https://straße.de") == "https://xn--strae-oqa.de"
+
     @pytest.mark.parametrize("bad", [
         "portal.agency.gov",        # no scheme
         "ftp://portal.agency.gov",  # wrong scheme
         "https://8.8.8.8/",         # IP host
         "https://nodots/",          # not a DNS name
+        "https://user:pw@agency.gov/",  # credentials rejected both sides
+        "https://a.gov:abc/",       # invalid port
     ])
     def test_rejects(self, bad):
         with pytest.raises(ValueError):
@@ -139,9 +150,16 @@ class TestDsParser:
     def test_normalizes(self):
         assert parse_ds_entry("Mail.Agency.GOV") == "mail.agency.gov"
 
+    def test_idn_punycode(self):
+        # Shared verbatim with the client mirror -- keep in sync.
+        assert parse_ds_entry("mötorhead.net") == "xn--mtorhead-n4a.net"
+        assert parse_ds_entry("MÖTORHEAD.NET") == "xn--mtorhead-n4a.net"
+        assert parse_ds_entry("straße.de") == "xn--strae-oqa.de"
+
     @pytest.mark.parametrize("bad", [
         "https://agency.gov", "http.agency", "agency.gov/path",
         "agency.gov:443", "agency gov", "localhost",
+        "💩.la",  # IDNA 2008 disallows emoji; URL API would accept
     ])
     def test_rejects(self, bad):
         with pytest.raises(ValueError):

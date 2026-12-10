@@ -52,13 +52,17 @@ paths:
              be public-facing; authoritative check is Python ipaddress
              `is_global and not is_multicast`).
            - WAS (`url`): absolute URL, scheme http or https, host is a
-             valid DNS name (not an IP literal).
+             valid DNS name (not an IP literal), no embedded
+             credentials. Internationalized hostnames accepted.
            - DS (`domain`): bare DNS name, at least two labels, no
-             scheme, path, port, or whitespace. IDN/punycode accepted.
+             scheme, path, port, or whitespace. Internationalized
+             domains accepted.
            Normalization stored in `entries`: CIDR in canonical network
            form, single IPs as `/32` (`/128` for IPv6, RFC 5952
-           compressed), URLs with lowercase scheme/host,
-           domains lowercase.
+           compressed), URL schemes lowercased, and URL hosts and bare
+           domains stored as lowercase punycode ASCII (IDNA 2008 /
+           UTS-46 -- e.g. motorhead-with-umlaut becomes
+           xn--mtorhead-n4a.net), which is the wire form scanners use.
         9. Whole payload at most 1 MiB; `signature.drawnData` at most
            256 KiB.
 
