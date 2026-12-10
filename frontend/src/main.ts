@@ -1,6 +1,10 @@
 import { createApp } from 'vue'
 import './style.css'
 import App from './App.vue'
+import { bindDraftStorage } from './lib/enrollment'
 import { createAppRouter } from './router'
 
+// Hydrate before the router's first navigation so the step-validity
+// guard sees the restored draft, not an empty one.
+bindDraftStorage(sessionStorage)
 createApp(App).use(createAppRouter()).mount('#app')

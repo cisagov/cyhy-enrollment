@@ -6,6 +6,7 @@ import { SubmissionError, submitEnrollment } from './api/client'
 import StepIndicator from './components/StepIndicator.vue'
 import {
   buildSubmission,
+  clearStoredDraft,
   receipt,
   resetDraft,
   serverErrors,
@@ -57,6 +58,7 @@ async function submit() {
     idemKey = body.idempotencyKey
     receipt.value = await submitEnrollment(body)
     resetDraft()
+    clearStoredDraft()
     await router.push({ name: 'submitted' })
   } catch (err) {
     if (err instanceof SubmissionError && err.problem.errors) {

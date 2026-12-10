@@ -2,7 +2,7 @@
 // validate slices of it. buildSubmission() maps the draft onto the wire
 // contract (EnrollmentSubmission from the generated types).
 
-import { computed, reactive, ref } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 
 import type { EnrollmentReceipt, EnrollmentSubmission } from '../api/client'
 import { parseAssets } from './assetValidation'
@@ -74,6 +74,49 @@ export function resetDraft() {
   const fresh = JSON.parse(defaultDraft)
   for (const key of Object.keys(draft) as Array<keyof typeof draft>)
     (draft as Record<string, unknown>)[key] = fresh[key]
+}
+
+// Draft persistence: survives reloads, dies with the tab. Deliberately
+// sessionStorage, not localStorage -- the asset list is an attack-surface
+// map and must not outlive the tab on shared machines. The whole draft
+// persists uniformly, attestation and signature included. Versioned:
+// stale shapes are discarded rather than half-hydrated.
+const STORAGE_KEY = 'cyhy-enrollment-draft'
+const STORAGE_VERSION = 1
+let boundStorage: Storage | null = null
+
+/** Hydrate the draft from storage and keep storage in sync. Call once. */
+export function bindDraftStorage(storage: Storage) {
+  boundStorage = storage
+  const saved = storage.getItem(STORAGE_KEY)
+  if (saved) {
+    try {
+      const data = JSON.parse(saved)
+      if (data.v === STORAGE_VERSION)
+        for (const key of Object.keys(draft) as Array<keyof typeof draft>)
+          if (key in data.draft)
+            (draft as Record<string, unknown>)[key] = data.draft[key]
+    } catch {
+      // Unreadable blob: discard silently; the empty form is the fallback.
+    }
+  }
+  watch(
+    draft,
+    () => {
+      if (receipt.value) storage.removeItem(STORAGE_KEY)
+      else
+        storage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({ v: STORAGE_VERSION, draft }),
+        )
+    },
+    { deep: true },
+  )
+}
+
+/** Drop the stored draft (after successful submission). */
+export function clearStoredDraft() {
+  boundStorage?.removeItem(STORAGE_KEY)
 }
 
 export const dsEligible = computed(
