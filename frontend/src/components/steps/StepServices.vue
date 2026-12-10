@@ -1,6 +1,10 @@
 <script setup lang="ts">
+import { useId } from 'vue'
+
 import { SERVICES } from '../../lib/constants'
 import { draft, dsEligible, toggleService } from '../../lib/enrollment'
+
+const uid = useId()
 </script>
 
 <template>
@@ -10,29 +14,23 @@ import { draft, dsEligible, toggleService } from '../../lib/enrollment'
       CISA recommends enrolling in all scanning services your organization
       is eligible for. Select at least one.
     </p>
-    <div class="service-cards">
-      <template v-for="s in SERVICES" :key="s.id">
-        <label
-          v-if="s.id !== 'DS' || dsEligible"
-          class="service-card"
-          :class="{ selected: draft.selectedServices.includes(s.id) }"
-        >
-          <input
-            type="checkbox"
-            :checked="draft.selectedServices.includes(s.id)"
-            @change="toggleService(s.id)"
-          />
-          <span>
-            <strong>
-              {{ s.label }}
-              <em v-if="s.id === 'DS'" class="badge">NEW</em>
-            </strong>
-            <span class="hint">{{ s.description }}</span>
-          </span>
+    <template v-for="s in SERVICES" :key="s.id">
+      <div v-if="s.id !== 'DS' || dsEligible" class="usa-checkbox">
+        <input
+          :id="`${uid}-${s.id}`"
+          class="usa-checkbox__input usa-checkbox__input--tile"
+          type="checkbox"
+          :checked="draft.selectedServices.includes(s.id)"
+          @change="toggleService(s.id)"
+        />
+        <label class="usa-checkbox__label" :for="`${uid}-${s.id}`">
+          {{ s.label }}
+          <span v-if="s.id === 'DS'" class="usa-tag usa-tag--new">NEW</span>
+          <span class="usa-checkbox__label-description">{{ s.description }}</span>
         </label>
-      </template>
-    </div>
-    <p v-if="!dsEligible" class="hint">
+      </div>
+    </template>
+    <p v-if="!dsEligible" class="usa-hint">
       Domain Scanning is shown only to eligible organizations (based on
       sector and customer segment).
     </p>

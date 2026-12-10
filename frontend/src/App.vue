@@ -77,30 +77,65 @@ async function submit() {
 </script>
 
 <template>
-  <header class="site-head">
-    <strong>CyHy Enrollment</strong>
-    <span class="hint">Cybersecurity and Infrastructure Security Agency</span>
+  <section class="usa-banner" aria-label="Official website of the United States government">
+    <header class="usa-banner__header">
+      <div class="usa-banner__inner">
+        <div class="grid-col-auto">
+          <img
+            class="usa-banner__header-flag"
+            src="/uswds/img/us_flag_small.png"
+            alt=""
+            aria-hidden="true"
+          />
+        </div>
+        <div class="grid-col-fill tablet:grid-col-auto" aria-hidden="true">
+          <p class="usa-banner__header-text">
+            An official website of the United States government
+          </p>
+        </div>
+      </div>
+    </header>
+  </section>
+
+  <header class="usa-header usa-header--basic site-head">
+    <div class="usa-navbar">
+      <div class="usa-logo">
+        <em class="usa-logo__text">CyHy Enrollment</em>
+      </div>
+      <span class="usa-hint agency-name">
+        Cybersecurity and Infrastructure Security Agency
+      </span>
+    </div>
   </header>
 
-  <main v-if="onReceipt">
+  <main v-if="onReceipt" class="wizard-main">
     <router-view />
   </main>
 
-  <main v-else>
+  <main v-else class="wizard-main">
     <StepIndicator :steps="STEPS.map((s) => s.label)" :current="current" />
 
-    <form @submit.prevent="isLast ? submit() : next()">
+    <form class="usa-form usa-form--large" @submit.prevent="isLast ? submit() : next()">
       <router-view />
 
-      <ul v-if="stepErrors.length" class="errors">
-        <li v-for="e in stepErrors" :key="e">{{ e }}</li>
-      </ul>
+      <div v-if="stepErrors.length" class="usa-alert usa-alert--error" role="alert">
+        <div class="usa-alert__body">
+          <ul class="usa-list">
+            <li v-for="e in stepErrors" :key="e">{{ e }}</li>
+          </ul>
+        </div>
+      </div>
 
       <div class="nav-buttons">
-        <button v-if="current > 0" type="button" class="secondary" @click="back">
+        <button
+          v-if="current > 0"
+          type="button"
+          class="usa-button usa-button--outline"
+          @click="back"
+        >
           Back
         </button>
-        <button type="submit" :disabled="submitting">
+        <button type="submit" class="usa-button" :disabled="submitting">
           {{ isLast ? (submitting ? 'Submitting…' : 'Submit enrollment') : 'Next' }}
         </button>
       </div>

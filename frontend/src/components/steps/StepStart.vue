@@ -1,22 +1,29 @@
 <script setup lang="ts">
+import { useId } from 'vue'
+
 import { ATTESTATION_TEXT } from '../../lib/constants'
 import { draft } from '../../lib/enrollment'
 import FieldInput from '../FieldInput.vue'
+
+const attestId = useId()
 </script>
 
 <template>
   <section>
     <h2>Enroll in Cyber Hygiene</h2>
-    <p>
+    <p class="usa-intro">
       Request CISA's no-cost Cyber Hygiene scanning services for your
-      organization. Enrollment takes about 5-10 minutes. Have your
-      organization's details and a list of its internet-facing assets
-      (IP ranges, web applications, domains) ready.
+      organization.
+    </p>
+    <p>
+      Enrollment takes about 5-10 minutes. Have your organization's
+      details and a list of its internet-facing assets (IP ranges, web
+      applications, domains) ready.
     </p>
 
     <div class="card">
       <h3>Your information</h3>
-      <p class="hint">
+      <p class="usa-hint">
         You are the point of contact for this enrollment. Use your
         organizational email address.
       </p>
@@ -30,10 +37,17 @@ import FieldInput from '../FieldInput.vue'
 
     <div class="card">
       <h3>Authorization</h3>
-      <label class="check">
-        <input v-model="draft.attestationConfirmed" type="checkbox" />
-        <span>{{ ATTESTATION_TEXT }}</span>
-      </label>
+      <div class="usa-checkbox">
+        <input
+          :id="attestId"
+          v-model="draft.attestationConfirmed"
+          class="usa-checkbox__input"
+          type="checkbox"
+        />
+        <label class="usa-checkbox__label" :for="attestId">
+          {{ ATTESTATION_TEXT }}
+        </label>
+      </div>
     </div>
   </section>
 </template>

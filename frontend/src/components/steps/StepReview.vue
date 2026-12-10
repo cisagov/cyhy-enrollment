@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, useId } from 'vue'
 
 import { ACCEPTANCE_LETTER_TEXT, SERVICES } from '../../lib/constants'
 import { draft, serverErrors } from '../../lib/enrollment'
 import SignaturePad from '../SignaturePad.vue'
 
+const uid = useId()
 const open = ref<string>('')
 const sections = computed(() => [
   {
@@ -66,44 +67,76 @@ const sections = computed(() => [
 <template>
   <section>
     <h2>Review &amp; sign</h2>
-    <p class="warn">
-      Review carefully: changes cannot be made here after submission. To
-      change a submitted enrollment, contact CyHy support.
-    </p>
+    <div class="usa-alert usa-alert--warning usa-alert--slim">
+      <div class="usa-alert__body">
+        <p class="usa-alert__text">
+          Review carefully: changes cannot be made here after submission.
+          To change a submitted enrollment, contact CyHy support.
+        </p>
+      </div>
+    </div>
 
-    <div v-for="s in sections" :key="s.id" class="accordion">
-      <button
-        type="button"
-        class="accordion-head"
-        :aria-expanded="open === s.id"
-        @click="open = open === s.id ? '' : s.id"
-      >
-        {{ s.title }}
-      </button>
-      <dl v-show="open === s.id" class="accordion-body review">
-        <template v-for="[k, v] in s.rows" :key="k">
-          <dt>{{ k }}</dt>
-          <dd>{{ v || '—' }}</dd>
-        </template>
-      </dl>
+    <div class="usa-accordion usa-accordion--bordered review-accordion">
+      <template v-for="s in sections" :key="s.id">
+        <h4 class="usa-accordion__heading">
+          <button
+            type="button"
+            class="usa-accordion__button"
+            :aria-expanded="open === s.id"
+            @click="open = open === s.id ? '' : s.id"
+          >
+            {{ s.title }}
+          </button>
+        </h4>
+        <div v-show="open === s.id" class="usa-accordion__content">
+          <dl class="review">
+            <template v-for="[k, v] in s.rows" :key="k">
+              <dt>{{ k }}</dt>
+              <dd>{{ v || '—' }}</dd>
+            </template>
+          </dl>
+        </div>
+      </template>
     </div>
 
     <div class="card">
       <h3>Acceptance letter</h3>
-      <p class="hint">{{ ACCEPTANCE_LETTER_TEXT }}</p>
-      <span class="field-label">Signature<span class="req">*</span></span>
-      <label class="check inline">
-        <input v-model="draft.signature.method" type="radio" value="typed" name="sig" />
-        <span>Typed</span>
-      </label>
-      <label class="check inline">
-        <input v-model="draft.signature.method" type="radio" value="drawn" name="sig" />
-        <span>Drawn</span>
-      </label>
-      <label v-if="draft.signature.method === 'typed'" class="field">
-        <span class="field-label">Full legal name<span class="req">*</span></span>
-        <input v-model="draft.signature.typedName" type="text" />
-      </label>
+      <p class="usa-hint">{{ ACCEPTANCE_LETTER_TEXT }}</p>
+      <fieldset class="usa-fieldset">
+        <legend class="usa-legend">
+          Signature
+          <abbr title="required" class="usa-hint usa-hint--required">*</abbr>
+        </legend>
+        <div class="usa-radio checkbox-inline">
+          <input
+            :id="`${uid}-sig-typed`"
+            v-model="draft.signature.method"
+            class="usa-radio__input"
+            type="radio"
+            value="typed"
+            name="sig"
+          />
+          <label class="usa-radio__label" :for="`${uid}-sig-typed`">Typed</label>
+        </div>
+        <div class="usa-radio checkbox-inline">
+          <input
+            :id="`${uid}-sig-drawn`"
+            v-model="draft.signature.method"
+            class="usa-radio__input"
+            type="radio"
+            value="drawn"
+            name="sig"
+          />
+          <label class="usa-radio__label" :for="`${uid}-sig-drawn`">Drawn</label>
+        </div>
+      </fieldset>
+      <div v-if="draft.signature.method === 'typed'" class="usa-form-group">
+        <label class="usa-label" :for="`${uid}-sig-name`">
+          Full legal name
+          <abbr title="required" class="usa-hint usa-hint--required">*</abbr>
+        </label>
+        <input :id="`${uid}-sig-name`" v-model="draft.signature.typedName" class="usa-input" type="text" />
+      </div>
       <SignaturePad
         v-else
         :value="draft.signature.drawnData"
@@ -111,11 +144,15 @@ const sections = computed(() => [
       />
     </div>
 
-    <ul v-if="serverErrors.length" class="errors">
-      <li v-for="(e, i) in serverErrors" :key="i">
-        {{ e.path }}<template v-if="e.line"> (line {{ e.line }})</template>:
-        {{ e.message }}
-      </li>
-    </ul>
+    <div v-if="serverErrors.length" class="usa-alert usa-alert--error">
+      <div class="usa-alert__body">
+        <ul class="usa-list">
+          <li v-for="(e, i) in serverErrors" :key="i">
+            {{ e.path }}<template v-if="e.line"> (line {{ e.line }})</template>:
+            {{ e.message }}
+          </li>
+        </ul>
+      </div>
+    </div>
   </section>
 </template>

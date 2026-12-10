@@ -75,6 +75,8 @@ function clear() {
       @pointerup="end"
       @pointerleave="end"
     ></canvas>
-    <button type="button" class="link" @click="clear">Clear signature</button>
+    <button type="button" class="usa-button usa-button--unstyled" @click="clear">
+      Clear signature
+    </button>
   </div>
 </template>

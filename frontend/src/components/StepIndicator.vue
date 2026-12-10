@@ -3,14 +3,23 @@ defineProps<{ steps: string[]; current: number }>()
 </script>
 
 <template>
-  <ol class="stepper">
-    <li
-      v-for="(label, i) in steps"
-      :key="label"
-      :class="{ active: i === current, done: i < current }"
-    >
-      <span class="dot">{{ i < current ? '✓' : i + 1 }}</span>
-      <span class="step-label">{{ label }}</span>
-    </li>
-  </ol>
+  <div
+    class="usa-step-indicator usa-step-indicator--counters-sm"
+    aria-label="Enrollment progress"
+  >
+    <ol class="usa-step-indicator__segments">
+      <li
+        v-for="(label, i) in steps"
+        :key="label"
+        class="usa-step-indicator__segment"
+        :class="{
+          'usa-step-indicator__segment--complete': i < current,
+          'usa-step-indicator__segment--current': i === current,
+        }"
+        :aria-current="i === current ? 'step' : undefined"
+      >
+        <span class="usa-step-indicator__segment-label">{{ label }}</span>
+      </li>
+    </ol>
+  </div>
 </template>

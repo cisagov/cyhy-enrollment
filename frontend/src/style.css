@@ -1,72 +1,38 @@
-:root {
-  --ink: #1b1b1b;
-  --muted: #5c5c5c;
-  --accent: #005ea2;
-  --accent-dark: #1a4480;
-  --line: #d9d9d9;
-  --ok: #00a91c;
-  --error: #b50909;
-  --warn-bg: #faf3d1;
-  font-family: "Public Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
-  color: var(--ink);
-  line-height: 1.5;
-}
+/* App-specific styles layered over USWDS (src/styles/uswds.scss).
+   Everything that has a USWDS equivalent uses USWDS classes instead. */
 
-* { box-sizing: border-box; }
 body { margin: 0; background: #f0f0f0; }
 
-.site-head {
-  background: var(--accent-dark);
-  color: #fff;
-  padding: 0.75rem 1.25rem;
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
-}
-.site-head .hint { color: #cfd8e8; }
-
-main {
-  max-width: 44rem;
+.wizard-main {
+  max-width: 48rem;
   margin: 1.5rem auto 4rem;
   padding: 0 1rem;
 }
 
-h1, h2 { color: var(--accent-dark); }
-h3 { margin: 0 0 0.25rem; }
+/* USWDS usa-form caps width for readability; the wizard manages its own. */
+.wizard-main .usa-form { max-width: none; }
+
+.site-head {
+  border-bottom: 1px solid #d9d9d9;
+}
+.site-head .usa-navbar {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0.25rem 1rem;
+}
+.agency-name { font-size: 0.85rem; }
 
 .card {
   background: #fff;
-  border: 1px solid var(--line);
+  border: 1px solid #d9d9d9;
   border-radius: 6px;
   padding: 1rem 1.25rem;
   margin: 1rem 0;
 }
-
-.hint { color: var(--muted); font-size: 0.9rem; margin: 0.25rem 0 0.75rem; }
-.warn {
-  background: var(--warn-bg);
-  border-left: 4px solid #e5a000;
-  padding: 0.5rem 0.75rem;
-}
-.ok { color: var(--ok); }
-.req { color: var(--error); margin-left: 0.15rem; }
-
-.field { display: block; margin: 0.5rem 0; }
-.field-label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; }
-
-input[type="text"], input[type="email"], input[type="url"], input[type="date"],
-input[type="tel"], select, textarea {
-  width: 100%;
-  padding: 0.5rem;
-  font: inherit;
-  border: 1px solid var(--muted);
-  border-radius: 4px;
-  background: #fff;
-}
-input:focus, select:focus, textarea:focus {
-  outline: 3px solid #83b4e3;
-  outline-offset: 0;
-}
+.card h3 { margin-top: 0; }
 
 .grid2 {
   display: grid;
@@ -75,32 +41,18 @@ input:focus, select:focus, textarea:focus {
 }
 @media (max-width: 40rem) { .grid2 { grid-template-columns: 1fr; } }
 
-.check { display: flex; gap: 0.5rem; align-items: start; margin: 0.4rem 0; }
-.check input { margin-top: 0.3rem; }
-.check.inline { display: inline-flex; margin-right: 1rem; }
+.checkbox-inline { display: inline-block; margin-right: 1.5rem; }
 
-button {
-  font: inherit;
-  padding: 0.6rem 1.4rem;
-  border-radius: 4px;
-  border: none;
-  background: var(--accent);
-  color: #fff;
-  cursor: pointer;
-}
-button:disabled { opacity: 0.6; cursor: default; }
-button.secondary {
-  background: #fff;
-  color: var(--accent);
-  border: 2px solid var(--accent);
-}
-button.link {
-  background: none;
-  color: var(--accent);
-  padding: 0.2rem 0.4rem;
-  text-decoration: underline;
-}
-button.link.danger { color: var(--error); }
+.ok { color: #00a91c; }
+.usa-tag--new { background-color: #00a91c; }
+.picked { color: #005ea2; font-weight: 400; }
+.danger { color: #b50909; }
+
+.poc { border-top: 1px solid #d9d9d9; padding-top: 0.5rem; margin-top: 0.75rem; }
+.poc-head { display: flex; align-items: baseline; gap: 1rem; }
+
+.scan-start { margin-top: 1.5rem; }
+.date-input { max-width: 12rem; margin-left: 2rem; }
 
 .nav-buttons {
   display: flex;
@@ -110,89 +62,30 @@ button.link.danger { color: var(--error); }
 }
 .nav-buttons button:only-child { margin-left: auto; }
 
-.stepper {
-  display: flex;
-  list-style: none;
-  padding: 0;
-  gap: 0.25rem;
+.review {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0;
 }
-.stepper li {
-  flex: 1;
-  text-align: center;
-  font-size: 0.8rem;
-  color: var(--muted);
-  border-top: 4px solid var(--line);
-  padding-top: 0.4rem;
-}
-.stepper li.active { border-top-color: var(--accent); color: var(--ink); font-weight: 600; }
-.stepper li.done { border-top-color: var(--ok); }
-.stepper .dot { display: block; font-weight: 700; }
-
-.service-cards { display: grid; gap: 0.75rem; }
-.service-card {
-  display: flex;
-  gap: 0.75rem;
-  background: #fff;
-  border: 2px solid var(--line);
-  border-radius: 6px;
-  padding: 0.9rem 1rem;
-  cursor: pointer;
-}
-.service-card.selected { border-color: var(--accent); background: #eff6fb; }
-.service-card strong { display: block; }
-.badge {
-  background: var(--ok);
-  color: #fff;
-  font-style: normal;
-  font-size: 0.7rem;
-  border-radius: 3px;
-  padding: 0.05rem 0.35rem;
-  vertical-align: middle;
-}
-
-.accordion { border: 1px solid var(--line); border-radius: 4px; margin: 0.4rem 0; background: #fff; }
-.accordion-head {
-  width: 100%;
-  text-align: left;
-  background: none;
-  color: var(--ink);
-  font-weight: 600;
-  padding: 0.7rem 1rem;
-}
-.accordion-head[aria-expanded="true"] { background: #eff6fb; }
-.accordion-body { padding: 0.5rem 1rem 0.75rem; }
-.picked { color: var(--accent); font-weight: 400; }
-
-.review { display: grid; grid-template-columns: 11rem 1fr; gap: 0.25rem 1rem; margin: 0; }
 .review dt { font-weight: 600; }
 .review dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-
-.errors {
-  background: #f8e1e1;
-  border-left: 4px solid var(--error);
-  padding: 0.75rem 1rem 0.75rem 2rem;
-  margin: 1rem 0;
-}
-
-.poc { border-top: 1px solid var(--line); padding-top: 0.5rem; margin-top: 0.75rem; }
-.poc-head { display: flex; align-items: baseline; gap: 0.5rem; }
-.applies { margin: 0.4rem 0; }
-.scan-start { margin-top: 1rem; }
-.scan-start input[type="date"] { width: auto; margin-left: 1.8rem; }
+.review-accordion { margin: 1rem 0; }
 
 .sigpad canvas {
   width: 100%;
   height: 10rem;
-  border: 1px dashed var(--muted);
+  border: 1px dashed #5c5c5c;
   border-radius: 4px;
   background: #fff;
   touch-action: none;
 }
 
-.confirmation { text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 2rem; }
+.confirmation { margin-top: 2rem; }
 .refnum {
   font-size: 1.8rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  color: var(--accent-dark);
+  color: #1a4480;
+  margin: 0.5rem 0;
 }

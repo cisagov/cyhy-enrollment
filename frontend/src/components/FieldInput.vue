@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useId } from 'vue'
+
 import { formatPhone } from '../lib/phone'
 
 const props = defineProps<{
@@ -10,6 +12,7 @@ const props = defineProps<{
   format?: 'phone'
 }>()
 
+const id = useId()
 const model = defineModel<string>({ required: true })
 
 // Explicit handler (not v-model) so the DOM is forced back to the
@@ -23,11 +26,14 @@ function onInput(e: Event) {
 </script>
 
 <template>
-  <label class="field">
-    <span class="field-label">
-      {{ label }}<span v-if="required" class="req" aria-hidden="true">*</span>
-    </span>
+  <div class="usa-form-group">
+    <label class="usa-label" :for="id">
+      {{ label }}
+      <abbr v-if="required" title="required" class="usa-hint usa-hint--required">*</abbr>
+    </label>
     <input
+      :id="id"
+      class="usa-input"
       :value="model"
       :type="format === 'phone' ? 'tel' : (type ?? 'text')"
       :placeholder="placeholder"
@@ -36,5 +42,5 @@ function onInput(e: Event) {
       @input="onInput"
       @change="onInput"
     />
-  </label>
+  </div>
 </template>
