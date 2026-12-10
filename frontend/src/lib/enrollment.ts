@@ -2,9 +2,9 @@
 // validate slices of it. buildSubmission() maps the draft onto the wire
 // contract (EnrollmentSubmission from the generated types).
 
-import { computed, reactive } from 'vue'
+import { computed, reactive, ref } from 'vue'
 
-import type { EnrollmentSubmission } from '../api/client'
+import type { EnrollmentReceipt, EnrollmentSubmission } from '../api/client'
 import { parseAssets } from './assetValidation'
 import {
   ACCEPTANCE_LETTER_VERSION,
@@ -58,6 +58,23 @@ export const draft = reactive({
   passwordDeliveryMethod: '' as '' | 'technical_poc_email' | 'distribution_email',
   signature: { method: 'typed' as 'typed' | 'drawn', typedName: '', drawnData: '' },
 })
+
+// Submission outcome, shared between the wizard shell, the review step,
+// and the router guard.
+export const receipt = ref<EnrollmentReceipt | null>(null)
+export const serverErrors = ref<
+  Array<{ path: string; message: string; line?: number }>
+>([])
+export const submitting = ref(false)
+
+const defaultDraft = JSON.stringify(draft)
+
+/** Reset the in-memory draft (after submission, or "start over"). */
+export function resetDraft() {
+  const fresh = JSON.parse(defaultDraft)
+  for (const key of Object.keys(draft) as Array<keyof typeof draft>)
+    (draft as Record<string, unknown>)[key] = fresh[key]
+}
 
 export const dsEligible = computed(
   () =>
@@ -168,6 +185,26 @@ export function validateDetails(): string[] {
   if (!draft.passwordDeliveryMethod)
     e.push('Choose how report passwords should be delivered.')
   return e
+}
+
+/** Per-step validators, wizard order. */
+export const stepValidators: Array<() => string[]> = [
+  validateStart,
+  validateOrganization,
+  validateServices,
+  validateDetails,
+  () => validateSignature(),
+]
+
+/**
+ * The furthest step the user may currently occupy: the first step whose
+ * own validation fails (you may BE on an invalid step, not beyond it).
+ * Signature validity gates submission, not entry to the review step.
+ */
+export function furthestValidStep(): number {
+  for (let i = 0; i < stepValidators.length - 1; i++)
+    if (stepValidators[i]().length > 0) return i
+  return stepValidators.length - 1
 }
 
 export function validateSignature(): string[] {

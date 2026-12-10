@@ -1,51 +1,36 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 
-import {
-  SubmissionError,
-  submitEnrollment,
-  type EnrollmentReceipt,
-} from './api/client'
+import { SubmissionError, submitEnrollment } from './api/client'
 import StepIndicator from './components/StepIndicator.vue'
-import StepDetails from './components/steps/StepDetails.vue'
-import StepOrganization from './components/steps/StepOrganization.vue'
-import StepReview from './components/steps/StepReview.vue'
-import StepServices from './components/steps/StepServices.vue'
-import StepStart from './components/steps/StepStart.vue'
 import {
   buildSubmission,
-  validateDetails,
-  validateOrganization,
-  validateServices,
-  validateSignature,
-  validateStart,
+  receipt,
+  resetDraft,
+  serverErrors,
+  stepValidators,
+  submitting,
 } from './lib/enrollment'
+import { STEPS } from './router'
 
-const steps = [
-  { label: 'Start', component: StepStart, validate: validateStart },
-  { label: 'Organization', component: StepOrganization, validate: validateOrganization },
-  { label: 'Services', component: StepServices, validate: validateServices },
-  { label: 'Service details', component: StepDetails, validate: validateDetails },
-  { label: 'Review & sign', component: StepReview, validate: validateSignature },
-]
+const route = useRoute()
+const router = useRouter()
 
-const current = ref(0)
+const current = computed(() => (route.meta.step as number | undefined) ?? 0)
+const onReceipt = computed(() => route.name === 'submitted')
+const isLast = computed(() => current.value === STEPS.length - 1)
 const stepErrors = ref<string[]>([])
-const serverErrors = ref<Array<{ path: string; message: string; line?: number }>>([])
-const receipt = ref<EnrollmentReceipt | null>(null)
-const submitting = ref(false)
 
 // Idempotency: keep the key stable across retries of an identical payload,
 // regenerate when the payload changes (same key + new payload would 409).
 let idemKey = ''
 let lastPayload = ''
 
-const isLast = computed(() => current.value === steps.length - 1)
-
 function next() {
-  stepErrors.value = steps[current.value].validate()
+  stepErrors.value = stepValidators[current.value]()
   if (stepErrors.value.length === 0 && !isLast.value) {
-    current.value++
+    router.push({ name: STEPS[current.value + 1].name })
     window.scrollTo(0, 0)
   }
 }
@@ -53,12 +38,12 @@ function next() {
 function back() {
   stepErrors.value = []
   serverErrors.value = []
-  if (current.value > 0) current.value--
+  if (current.value > 0) router.push({ name: STEPS[current.value - 1].name })
   window.scrollTo(0, 0)
 }
 
 async function submit() {
-  stepErrors.value = steps.flatMap((s) => s.validate())
+  stepErrors.value = stepValidators.flatMap((v) => v())
   if (stepErrors.value.length > 0) return
   submitting.value = true
   serverErrors.value = []
@@ -71,6 +56,8 @@ async function submit() {
     }
     idemKey = body.idempotencyKey
     receipt.value = await submitEnrollment(body)
+    resetDraft()
+    await router.push({ name: 'submitted' })
   } catch (err) {
     if (err instanceof SubmissionError && err.problem.errors) {
       serverErrors.value = err.problem.errors.map((e) => ({
@@ -93,22 +80,15 @@ async function submit() {
     <span class="hint">Cybersecurity and Infrastructure Security Agency</span>
   </header>
 
-  <main v-if="receipt" class="confirmation">
-    <h1>Enrollment received</h1>
-    <p>Your reference number:</p>
-    <p class="refnum">{{ receipt.referenceNumber }}</p>
-    <p>
-      Keep this number — it is how you reference this enrollment when
-      contacting CISA. A confirmation of next steps will follow from the
-      CyHy team.
-    </p>
+  <main v-if="onReceipt">
+    <router-view />
   </main>
 
   <main v-else>
-    <StepIndicator :steps="steps.map((s) => s.label)" :current="current" />
+    <StepIndicator :steps="STEPS.map((s) => s.label)" :current="current" />
 
     <form @submit.prevent="isLast ? submit() : next()">
-      <component :is="steps[current].component" :server-errors="serverErrors" />
+      <router-view />
 
       <ul v-if="stepErrors.length" class="errors">
         <li v-for="e in stepErrors" :key="e">{{ e }}</li>

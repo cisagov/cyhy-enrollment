@@ -2,10 +2,8 @@
 import { computed, ref } from 'vue'
 
 import { ACCEPTANCE_LETTER_TEXT, SERVICES } from '../../lib/constants'
-import { draft } from '../../lib/enrollment'
+import { draft, serverErrors } from '../../lib/enrollment'
 import SignaturePad from '../SignaturePad.vue'
-
-defineProps<{ serverErrors: Array<{ path: string; message: string; line?: number }> }>()
 
 const open = ref<string>('')
 const sections = computed(() => [
