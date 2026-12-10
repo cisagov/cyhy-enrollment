@@ -173,9 +173,11 @@ export const ACCEPTANCE_LETTER_PARAGRAPHS = [
 export const OMB_CONTROL_NUMBER = '1670-0042'
 export const OMB_EXPIRATION = '12/31/2028'
 
-// Placeholder pending confirmation of the real intake channel.
+// Published on cisa.gov/cyber-hygiene-services (verified Dec 2026):
+// the real intake channel and service timeframes.
 export const SUPPORT_EMAIL = 'vulnerability@cisa.dhs.gov'
-export const CONFIRMATION_TIMEFRAME = '1 business day'
+export const SERVICE_START_TIMEFRAME = 'three business days'
+export const REPORTS_TIMEFRAME = 'about two weeks'
 
 export const HAVE_READY = [
   'Your contact information, using your organizational email address',

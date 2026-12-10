@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {
-  CONFIRMATION_TIMEFRAME,
+  REPORTS_TIMEFRAME,
+  SERVICE_START_TIMEFRAME,
   SUPPORT_EMAIL,
 } from '../lib/constants'
 import { receipt } from '../lib/enrollment'
@@ -23,16 +24,16 @@ import { receipt } from '../lib/enrollment'
       <h3>What happens next</h3>
       <ul class="usa-list">
         <li>
-          CISA reviews your enrollment. You will receive a confirmation
-          email summarizing it within {{ CONFIRMATION_TIMEFRAME }}.
+          CISA reviews your enrollment; services typically begin within
+          {{ SERVICE_START_TIMEFRAME }} of completed sign-up.
         </li>
         <li>
-          Report passwords are delivered separately through the delivery
-          method you selected — they are never included in the
-          confirmation email.
+          Your first reports arrive within {{ REPORTS_TIMEFRAME }} of the
+          scanning start date. Report passwords are delivered separately
+          through the delivery method you selected.
         </li>
         <li>
-          If the confirmation email does not arrive, contact
+          Questions? Contact
           <a class="usa-link" :href="`mailto:${SUPPORT_EMAIL}`">{{ SUPPORT_EMAIL }}</a>
           and include your reference number.
         </li>
