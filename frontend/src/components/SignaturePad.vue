@@ -1,7 +1,10 @@
 <script setup lang="ts">
 // Minimal pointer-events signature canvas; emits a PNG data: URL.
+// Repaints `value` on mount so an existing signature survives step
+// navigation and reloads instead of silently displaying a blank pad.
 import { onMounted, ref } from 'vue'
 
+const props = defineProps<{ value?: string }>()
 const emit = defineEmits<{ change: [dataUrl: string] }>()
 const canvas = ref<HTMLCanvasElement | null>(null)
 let ctx: CanvasRenderingContext2D | null = null
@@ -17,6 +20,14 @@ onMounted(() => {
   ctx.lineWidth = 2
   ctx.lineCap = 'round'
   ctx.strokeStyle = '#1b1b1b'
+  if (props.value) {
+    const img = new Image()
+    img.onload = () => {
+      ctx!.drawImage(img, 0, 0, c.offsetWidth, c.offsetHeight)
+      drew = true
+    }
+    img.src = props.value
+  }
 })
 
 function pos(e: PointerEvent) {

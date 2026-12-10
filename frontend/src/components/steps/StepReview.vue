@@ -106,6 +106,7 @@ const sections = computed(() => [
       </label>
       <SignaturePad
         v-else
+        :value="draft.signature.drawnData"
         @change="(d: string) => (draft.signature.drawnData = d)"
       />
     </div>
