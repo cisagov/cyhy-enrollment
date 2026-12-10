@@ -69,6 +69,12 @@ describe('DS parser', () => {
 })
 
 describe('parseAssets', () => {
+  it('reports the exact non-public message for v4-mapped addresses', () => {
+    expect(parseAssets('ip', '::ffff:8.8.8.8').errors).toEqual([
+      { line: 1, message: '"::ffff:8.8.8.8": non-public address space' },
+    ])
+  })
+
   it('splits on commas and newlines and reports 1-based lines', () => {
     const { entries, errors } = parseAssets('ip', '8.8.8.0/24, bogus\n10.0.0.1')
     expect(entries).toEqual(['8.8.8.0/24'])
