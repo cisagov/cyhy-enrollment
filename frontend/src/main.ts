@@ -1,4 +1,5 @@
 import { createApp } from 'vue'
+import './styles/uswds.scss'
 import './style.css'
 import App from './App.vue'
 import { bindDraftStorage } from './lib/enrollment'

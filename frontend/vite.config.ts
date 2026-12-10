@@ -4,6 +4,14 @@ import { defineConfig } from 'vitest/config'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [vue()],
+  css: {
+    preprocessorOptions: {
+      scss: {
+        loadPaths: ['node_modules/@uswds/uswds/packages'],
+        quietDeps: true,
+      },
+    },
+  },
   server: {
     proxy: {
       // Dev-only: the client calls /api/*; the compose stack serves the

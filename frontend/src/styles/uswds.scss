@@ -1,0 +1,33 @@
+// Selective USWDS build: only the packages this app uses, instead of the
+// few-hundred-kB monolith. Behavior stays in Vue -- we never load USWDS JS.
+// Fonts/images are synced to public/uswds/ by `npm run sync:uswds`.
+
+@use "uswds-core" with (
+  $theme-show-compile-warnings: false,
+  $theme-show-notifications: false,
+  $theme-font-path: "/uswds/fonts",
+  $theme-image-path: "/uswds/img"
+);
+
+@forward "uswds-global";
+@forward "uswds-typography";
+@forward "usa-accordion";
+@forward "usa-alert";
+@forward "usa-banner";
+@forward "usa-button";
+@forward "usa-checkbox";
+@forward "usa-error-message";
+@forward "usa-fieldset";
+@forward "usa-form";
+@forward "usa-form-group";
+@forward "usa-header";
+@forward "usa-hint";
+@forward "usa-input";
+@forward "usa-label";
+@forward "usa-legend";
+@forward "usa-link";
+@forward "usa-prose";
+@forward "usa-radio";
+@forward "usa-select";
+@forward "usa-step-indicator";
+@forward "usa-textarea";
