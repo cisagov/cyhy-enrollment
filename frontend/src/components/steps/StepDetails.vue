@@ -147,7 +147,7 @@ function useMyInfo(i: number) {
           <FieldInput v-model="p.firstName" label="First name" required />
           <FieldInput v-model="p.lastName" label="Last name" required />
           <FieldInput v-model="p.jobTitle" label="Job title" />
-          <FieldInput v-model="p.email" label="Email" type="email" required />
+          <FieldInput v-model="p.email" label="Email" type="email" format="email" required />
           <FieldInput v-model="p.phone" label="Phone" format="phone" required placeholder="555-555-0100" />
         </div>
         <fieldset v-if="draft.selectedServices.length > 1" class="usa-fieldset">
@@ -188,6 +188,7 @@ function useMyInfo(i: number) {
         v-model="draft.distributionEmail"
         label="Distribution email"
         type="email"
+        format="email"
         required
         placeholder="reports@agency.gov"
       />

@@ -102,7 +102,14 @@ async function submit() {
   <main v-else class="wizard-main">
     <StepIndicator :steps="STEPS.map((s) => s.label)" :current="current" />
 
-    <form class="usa-form usa-form--large" @submit.prevent="isLast ? submit() : next()">
+    <!-- novalidate: our validators own all messaging; the browser's
+         built-in constraint popups (ASCII-only email, etc.) would
+         pre-empt them with worse messages. -->
+    <form
+      class="usa-form usa-form--large"
+      novalidate
+      @submit.prevent="isLast ? submit() : next()"
+    >
       <router-view />
 
       <div v-if="stepErrors.length" class="usa-alert usa-alert--error" role="alert">

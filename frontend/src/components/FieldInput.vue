@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useId } from 'vue'
 
+import { normalizeEmail } from '../lib/email'
 import { formatPhone } from '../lib/phone'
 
 const props = defineProps<{
@@ -9,7 +10,7 @@ const props = defineProps<{
   placeholder?: string
   required?: boolean
   autocomplete?: string
-  format?: 'phone'
+  format?: 'phone' | 'email'
 }>()
 
 const id = useId()
@@ -19,7 +20,12 @@ const model = defineModel<string>({ required: true })
 // formatted value even when formatting leaves the model unchanged.
 function onInput(e: Event) {
   const el = e.target as HTMLInputElement
-  const value = props.format === 'phone' ? formatPhone(el.value) : el.value
+  let value = el.value
+  if (props.format === 'phone') value = formatPhone(value)
+  // Email normalization (IDN domain -> punycode) only on commit/blur;
+  // rewriting the domain while someone is still typing it is hostile.
+  else if (props.format === 'email' && e.type === 'change')
+    value = normalizeEmail(value)
   if (el.value !== value) el.value = value
   model.value = value
 }

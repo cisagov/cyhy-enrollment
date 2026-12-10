@@ -147,7 +147,9 @@ export function toggleService(id: ServiceId) {
     )
 }
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+// ASCII-only: IDN email domains are punycoded on blur (lib/email.ts)
+// before this runs; a non-ASCII mailbox name is a real error.
+const EMAIL_RE = /^[!-~]+@[!-~]+\.[!-~]+$/
 const PHONE_RE = /^\d{3}-\d{3}-\d{4}$/
 const URL_RE = /^https?:\/\/\S+$/i
 

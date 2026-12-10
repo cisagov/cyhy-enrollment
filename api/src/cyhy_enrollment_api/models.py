@@ -9,12 +9,38 @@ from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, StringConstraints
+from email_validator import EmailNotValidError, validate_email
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+)
 from pydantic.alias_generators import to_camel
+
+
+def _ascii_email(value: str) -> str:
+    """Validate and store the ASCII (punycode-domain) form of an email.
+
+    IDN domains are accepted and normalized like asset domains. A
+    non-ASCII mailbox name (before the @) has no ASCII form and would
+    need SMTPUTF8 end-to-end to receive mail, so it is rejected.
+    """
+    try:
+        result = validate_email(value, check_deliverability=False)
+    except EmailNotValidError as exc:
+        raise ValueError(str(exc)) from None
+    if result.ascii_email is None:
+        raise ValueError("the mailbox name (before the @) must be ASCII")
+    return result.ascii_email
+
 
 Str250 = Annotated[str, StringConstraints(min_length=1, max_length=250)]
 Phone = Annotated[str, StringConstraints(pattern=r"^\d{3}-\d{3}-\d{4}$")]
-Email250 = Annotated[EmailStr, StringConstraints(max_length=250)]
+Email250 = Annotated[
+    str, StringConstraints(min_length=3, max_length=250), AfterValidator(_ascii_email)
+]
 ServiceId = Literal["VS", "WAS", "DS"]
 AppliesTo = Annotated[
     list[Literal["all", "VS", "WAS", "DS"]], Field(min_length=1)

@@ -177,6 +177,24 @@ def test_one_month_from_clamps():
     assert one_month_from(date(2026, 12, 15)) == date(2027, 1, 15)
 
 
+class TestEmailNormalization:
+    def test_idn_domain_stored_as_punycode(self):
+        sub = payload()
+        data = sub.model_dump(by_alias=True)
+        data["submitter"]["email"] = "lemmy@mötorhead.net"
+        parsed = EnrollmentSubmission.model_validate(data)
+        assert parsed.submitter.email == "lemmy@xn--mtorhead-n4a.net"
+
+    def test_ascii_email_unchanged(self):
+        assert payload().submitter.email == "pat@example.org"
+
+    def test_unicode_mailbox_name_rejected(self):
+        data = payload().model_dump(by_alias=True)
+        data["submitter"]["email"] = "lëmmy@mötorhead.net"
+        with pytest.raises(ValueError, match="must be ASCII"):
+            EnrollmentSubmission.model_validate(data)
+
+
 class TestCrossField:
     def test_happy_path(self):
         assert codes(payload()) == set()
