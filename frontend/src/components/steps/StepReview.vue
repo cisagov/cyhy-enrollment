@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
 
-import { ACCEPTANCE_LETTER_TEXT, SERVICES } from '../../lib/constants'
+import { ACCEPTANCE_LETTER_PARAGRAPHS, SERVICES } from '../../lib/constants'
 import { draft, serverErrors } from '../../lib/enrollment'
 import SignaturePad from '../SignaturePad.vue'
 
@@ -76,6 +76,15 @@ const sections = computed(() => [
       </div>
     </div>
 
+    <div class="card">
+      <h3>Acceptance letter</h3>
+      <div class="letter usa-prose">
+        <p v-for="(para, i) in ACCEPTANCE_LETTER_PARAGRAPHS" :key="i">
+          {{ para }}
+        </p>
+      </div>
+    </div>
+
     <div class="usa-accordion usa-accordion--bordered review-accordion">
       <template v-for="s in sections" :key="s.id">
         <h4 class="usa-accordion__heading">
@@ -100,8 +109,11 @@ const sections = computed(() => [
     </div>
 
     <div class="card">
-      <h3>Acceptance letter</h3>
-      <p class="usa-hint">{{ ACCEPTANCE_LETTER_TEXT }}</p>
+      <h3>Sign</h3>
+      <p class="usa-hint">
+        Your signature executes the acceptance letter above on behalf of
+        your organization.
+      </p>
       <fieldset class="usa-fieldset">
         <legend class="usa-legend">
           Signature

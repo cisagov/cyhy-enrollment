@@ -137,16 +137,50 @@ export function sectorGroupOf(sectorId: string): string | undefined {
     ?.group
 }
 
-// Placeholder legal text; final language pending OCC approval.
+// Realistic placeholder legal/administrative text for look-and-feel
+// validation. NONE of it is approved: final attestation and acceptance
+// letter language is pending OCC; the OMB control number requires PRA
+// clearance; the support contact needs confirmation from the CyHy team.
 export const ATTESTATION_VERSION = 'draft-1'
-export const ACCEPTANCE_LETTER_VERSION = 'draft-1'
+export const ACCEPTANCE_LETTER_VERSION = 'draft-2'
 export const ATTESTATION_TEXT =
   'I confirm that I am authorized to enroll this organization in CISA ' +
   'Cyber Hygiene services and that the information I provide is accurate ' +
   'to the best of my knowledge.'
-export const ACCEPTANCE_LETTER_TEXT =
-  'By signing, I request the selected CISA Cyber Hygiene services for ' +
-  'this organization and accept the terms of service. I affirm the ' +
-  'organization owns the listed targets and has the authority to ' +
-  'authorize scanning of them. (Placeholder acceptance letter -- final ' +
-  'language pending approval.)'
+
+export const ACCEPTANCE_LETTER_PARAGRAPHS = [
+  'The organization identified in this enrollment ("the Organization") ' +
+    'requests and authorizes the Cybersecurity and Infrastructure ' +
+    'Security Agency (CISA) to conduct the Cyber Hygiene services ' +
+    'selected in this enrollment against the assets listed herein.',
+  'The Organization affirms that it owns, or is authorized to act on ' +
+    'behalf of the owner of, each listed asset, and that it has the ' +
+    'authority to permit scanning of those assets. The Organization ' +
+    'understands that scanning originates from published CISA source ' +
+    'addresses, may occur on a recurring basis once initiated, and may ' +
+    'be suspended or terminated at any time by written request to CISA.',
+  'CISA will handle resulting findings in accordance with applicable ' +
+    'law and policy and will deliver reports to the distribution ' +
+    'address designated in this enrollment. Scanning is conducted with ' +
+    'care; however, CISA cannot guarantee that scanning activity will ' +
+    'be entirely free of operational impact.',
+  'By signing below, the undersigned affirms that they are an ' +
+    'authorized representative of the Organization and accepts these ' +
+    'terms on its behalf.',
+]
+
+// Placeholder pending Paperwork Reduction Act clearance.
+export const OMB_CONTROL_NUMBER = '1670-0042'
+export const OMB_EXPIRATION = '12/31/2028'
+
+// Placeholder pending confirmation of the real intake channel.
+export const SUPPORT_EMAIL = 'vulnerability@cisa.dhs.gov'
+export const CONFIRMATION_TIMEFRAME = '1 business day'
+
+export const HAVE_READY = [
+  'Your contact information, using your organizational email address',
+  "Your organization's details and headquarters address",
+  'Technical point of contact name(s), email, and phone',
+  'Public IP addresses or ranges for vulnerability scanning',
+  'Public web application URLs and domains, if requesting those services',
+]

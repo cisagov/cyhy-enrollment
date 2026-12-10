@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useId } from 'vue'
 
-import { ATTESTATION_TEXT } from '../../lib/constants'
+import { ATTESTATION_TEXT, HAVE_READY } from '../../lib/constants'
 import { draft } from '../../lib/enrollment'
 import FieldInput from '../FieldInput.vue'
 
@@ -15,11 +15,23 @@ const attestId = useId()
       Request CISA's no-cost Cyber Hygiene scanning services for your
       organization.
     </p>
-    <p>
-      Enrollment takes about 5-10 minutes. Have your organization's
-      details and a list of its internet-facing assets (IP ranges, web
-      applications, domains) ready.
-    </p>
+    <div class="card">
+      <h3>What to expect</h3>
+      <p>
+        Enrollment is five short steps and takes about 5&ndash;10 minutes.
+        You will identify your organization, choose scanning services,
+        list the internet-facing assets to scan, and sign a service
+        acceptance letter. After you submit, CISA reviews the enrollment
+        and follows up by email before any scanning begins.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>What to have ready</h3>
+      <ul class="usa-list ready-list">
+        <li v-for="item in HAVE_READY" :key="item">{{ item }}</li>
+      </ul>
+    </div>
 
     <div class="card">
       <h3>Your information</h3>
@@ -48,6 +60,12 @@ const attestId = useId()
           {{ ATTESTATION_TEXT }}
         </label>
       </div>
+      <p class="usa-hint">
+        Not sure whether you are authorized? See the
+        <a class="usa-link" href="https://www.cisa.gov/cyber-hygiene-services">
+          Cyber Hygiene services overview</a>, or share this page's address
+        with the person in your organization who is.
+      </p>
     </div>
   </section>
 </template>

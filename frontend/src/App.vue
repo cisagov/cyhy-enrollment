@@ -15,6 +15,7 @@ import {
   stepValidators,
   submitting,
 } from './lib/enrollment'
+import { OMB_CONTROL_NUMBER, OMB_EXPIRATION } from './lib/constants'
 import { STEPS } from './router'
 
 const route = useRoute()
@@ -94,6 +95,11 @@ async function submit() {
       </div>
     </div>
   </header>
+
+  <div class="omb-bar">
+    OMB Control No. {{ OMB_CONTROL_NUMBER }} &middot;
+    Expiration date {{ OMB_EXPIRATION }}
+  </div>
 
   <main v-if="onReceipt" class="wizard-main">
     <router-view />
