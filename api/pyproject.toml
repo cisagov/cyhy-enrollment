@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyhy-enrollment-api"
+version = "0.1.0"
+description = "CyHy self-enrollment submission API"
+requires-python = ">=3.13"
+license = "CC0-1.0"
+dependencies = [
+  "fastapi>=0.115",
+  "psycopg[binary]>=3.2",
+  "pydantic[email]>=2.9",
+  "uvicorn[standard]>=0.32",
+]
+
+[project.optional-dependencies]
+test = [
+  "httpx>=0.27",
+  "pytest>=8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

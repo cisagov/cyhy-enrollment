@@ -1,0 +1,199 @@
+"""Unit tests for asset parsing and cross-field validation."""
+
+from datetime import date
+
+import pytest
+
+from cyhy_enrollment_api.models import EnrollmentSubmission
+from cyhy_enrollment_api.validation import (
+    one_month_from,
+    parse_assets,
+    parse_ds_entry,
+    parse_vs_entry,
+    parse_was_entry,
+    validate_submission,
+)
+
+ASSET_KINDS = {"VS": "ipv4", "WAS": "url", "DS": "domain"}
+SECTOR_WATER = {"group_label": "Physical Infrastructure", "is_other": False}
+SECTOR_LIFELINE = {"group_label": "Lifeline Services", "is_other": False}
+SECTOR_OTHER = {"group_label": "Additional Options", "is_other": True}
+
+
+def payload(**overrides) -> EnrollmentSubmission:
+    base = {
+        "idempotencyKey": "5f0c954b-5783-4442-a71f-5a7e4a1c0000",
+        "attestation": {"confirmed": True, "version": "draft-1"},
+        "acceptanceLetterVersion": "draft-1",
+        "submitter": {
+            "firstName": "Pat", "lastName": "Doe",
+            "email": "pat@example.org", "phone": "555-555-0100",
+        },
+        "organization": {
+            "name": "Example Water District",
+            "website": "https://example.org",
+            "employeeSize": "50-249",
+            "customerSegment": "LOCAL",
+            "address": {
+                "line1": "1 Main St", "city": "Springfield",
+                "county": "Sangamon", "stateTerritory": "IL",
+                "zipPostal": "62701", "country": "United States of America",
+            },
+            "sector": "water-wastewater",
+        },
+        "services": [
+            {
+                "service": "VS",
+                "scanStart": {"option": "right_away",
+                              "timezone": "America/Chicago"},
+                "assets": {"entryMethod": "manual",
+                           "rawText": "8.8.8.0/24\n1.1.1.1",
+                           "entries": ["8.8.8.0/24", "1.1.1.1/32"]},
+            }
+        ],
+        "technicalPocs": [
+            {"firstName": "Sam", "lastName": "Roe", "email": "sam@example.org",
+             "phone": "555-555-0101", "appliesTo": ["all"]}
+        ],
+        "distributionEmails": [
+            {"email": "reports@example.org", "appliesTo": ["all"]}
+        ],
+        "passwordDeliveryMethod": "distribution_email",
+        "signature": {"method": "typed", "typedName": "Pat Doe"},
+    }
+    base.update(overrides)
+    return EnrollmentSubmission.model_validate(base)
+
+
+def codes(sub, sector=SECTOR_WATER):
+    return {e.code for e in validate_submission(sub, sector, ASSET_KINDS)}
+
+
+class TestVsParser:
+    def test_cidr_single_and_range(self):
+        assert parse_vs_entry("8.8.8.0/24") == "8.8.8.0/24"
+        assert parse_vs_entry("1.1.1.1") == "1.1.1.1/32"
+        assert parse_vs_entry("1.1.1.1 - 1.1.1.9") == "1.1.1.1-1.1.1.9"
+
+    @pytest.mark.parametrize("bad", [
+        "10.0.0.0/8",          # private
+        "127.0.0.1",           # loopback
+        "198.51.100.1",        # TEST-NET-2, not globally routable
+        "8.8.8.1/24",          # host bits set
+        "8.8.8.8/33",          # bad prefix
+        "2001:db8::/32",       # not IPv4
+        "1.1.1.9-1.1.1.1",     # inverted range
+        "bogus",
+    ])
+    def test_rejects(self, bad):
+        with pytest.raises(ValueError):
+            parse_vs_entry(bad)
+
+
+class TestWasParser:
+    def test_normalizes(self):
+        assert (parse_was_entry("HTTPS://Portal.Agency.GOV/path")
+                == "https://portal.agency.gov/path")
+
+    @pytest.mark.parametrize("bad", [
+        "portal.agency.gov",        # no scheme
+        "ftp://portal.agency.gov",  # wrong scheme
+        "https://8.8.8.8/",         # IP host
+        "https://nodots/",          # not a DNS name
+    ])
+    def test_rejects(self, bad):
+        with pytest.raises(ValueError):
+            parse_was_entry(bad)
+
+
+class TestDsParser:
+    def test_normalizes(self):
+        assert parse_ds_entry("Mail.Agency.GOV") == "mail.agency.gov"
+
+    @pytest.mark.parametrize("bad", [
+        "https://agency.gov", "http.agency", "agency.gov/path",
+        "agency.gov:443", "agency gov", "localhost",
+    ])
+    def test_rejects(self, bad):
+        with pytest.raises(ValueError):
+            parse_ds_entry(bad)
+
+
+def test_parse_assets_reports_lines():
+    entries, errors = parse_assets("ipv4", "8.8.8.0/24, bogus\n10.0.0.1")
+    assert entries == ["8.8.8.0/24"]
+    assert [line for line, _ in errors] == [2, 3]
+
+
+def test_one_month_from_clamps():
+    assert one_month_from(date(2026, 1, 31)) == date(2026, 2, 28)
+    assert one_month_from(date(2026, 12, 15)) == date(2027, 1, 15)
+
+
+class TestCrossField:
+    def test_happy_path(self):
+        assert codes(payload()) == set()
+
+    def test_unknown_sector(self):
+        assert "sector_unknown" in {
+            e.code for e in validate_submission(payload(), None, ASSET_KINDS)}
+
+    def test_other_description_required(self):
+        assert "sector_other_description_required" in codes(
+            payload(), sector=SECTOR_OTHER)
+
+    def test_ds_requires_vs_and_eligibility(self):
+        ds_only = payload(services=[{
+            "service": "DS",
+            "scanStart": {"option": "right_away", "timezone": "UTC"},
+            "assets": {"entryMethod": "manual", "rawText": "agency.gov",
+                       "entries": ["agency.gov"]},
+        }])
+        got = codes(ds_only)
+        assert "ds_requires_vs" in got
+        assert "ds_not_eligible" not in got  # LOCAL segment is eligible
+        private = payload(organization={
+            **payload().organization.model_dump(by_alias=True),
+            "customerSegment": "PRIVATE"})
+        private = private.model_copy(update={"services": ds_only.services})
+        assert "ds_not_eligible" in codes(private)
+
+    def test_applies_to_unknown_service(self):
+        bad = payload(technicalPocs=[{
+            "firstName": "Sam", "lastName": "Roe", "email": "s@e.org",
+            "phone": "555-555-0101", "appliesTo": ["WAS"]}])
+        got = codes(bad)
+        assert "applies_to_unknown_service" in got
+        assert "poc_service_uncovered" in got
+
+    def test_distribution_exactly_one(self):
+        two = payload(distributionEmails=[
+            {"email": "a@e.org", "appliesTo": ["all"]},
+            {"email": "b@e.org", "appliesTo": ["VS"]},
+        ])
+        assert "distribution_email_coverage" in codes(two)
+
+    def test_scan_date_window(self):
+        svc = payload().services[0].model_dump(by_alias=True)
+        svc["scanStart"] = {"option": "specific_date", "date": "2030-01-01",
+                            "timezone": "America/Chicago"}
+        assert "scan_date_out_of_window" in codes(payload(services=[svc]))
+
+    def test_entries_mismatch(self):
+        svc = payload().services[0].model_dump(by_alias=True)
+        svc["assets"]["entries"] = ["8.8.8.0/24"]
+        assert "asset_entries_mismatch" in codes(payload(services=[svc]))
+
+    def test_asset_line_error_reported(self):
+        svc = payload().services[0].model_dump(by_alias=True)
+        svc["assets"]["rawText"] = "8.8.8.0/24\n10.0.0.1"
+        errs = validate_submission(
+            payload(services=[svc]), SECTOR_WATER, ASSET_KINDS)
+        line_errs = [e for e in errs if e.code == "asset_format_invalid"]
+        assert line_errs and line_errs[0].line == 2
+
+    def test_signature_mismatch(self):
+        bad = payload(signature={"method": "drawn",
+                                 "drawnData": "data:image/png;base64,AAAA",
+                                 "typedName": "oops"})
+        assert "signature_fields_mismatch" in codes(bad)

@@ -1,0 +1,60 @@
+{
+  "idempotencyKey": "5f0c954b-5783-4442-a71f-5a7e4a1c0001",
+  "attestation": { "confirmed": true, "version": "draft-1" },
+  "acceptanceLetterVersion": "draft-1",
+  "submitter": {
+    "firstName": "Pat",
+    "lastName": "Doe",
+    "email": "pat@example.org",
+    "phone": "555-555-0100"
+  },
+  "organization": {
+    "name": "Example Water District",
+    "website": "https://example.org",
+    "employeeSize": "50-249",
+    "customerSegment": "LOCAL",
+    "address": {
+      "line1": "1 Main St",
+      "city": "Springfield",
+      "county": "Sangamon",
+      "stateTerritory": "IL",
+      "zipPostal": "62701",
+      "country": "United States of America"
+    },
+    "sector": "water-wastewater"
+  },
+  "services": [
+    {
+      "service": "VS",
+      "scanStart": { "option": "right_away", "timezone": "America/Chicago" },
+      "assets": {
+        "entryMethod": "manual",
+        "rawText": "8.8.8.0/24, 1.1.1.1",
+        "entries": ["8.8.8.0/24", "1.1.1.1/32"]
+      }
+    },
+    {
+      "service": "DS",
+      "scanStart": { "option": "right_away", "timezone": "America/Chicago" },
+      "assets": {
+        "entryMethod": "manual",
+        "rawText": "Example.org",
+        "entries": ["example.org"]
+      }
+    }
+  ],
+  "technicalPocs": [
+    {
+      "firstName": "Sam",
+      "lastName": "Roe",
+      "email": "sam@example.org",
+      "phone": "555-555-0101",
+      "appliesTo": ["all"]
+    }
+  ],
+  "distributionEmails": [
+    { "email": "reports@example.org", "appliesTo": ["all"] }
+  ],
+  "passwordDeliveryMethod": "distribution_email",
+  "signature": { "method": "typed", "typedName": "Pat Doe" }
+}

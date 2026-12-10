@@ -1,0 +1,277 @@
+"""Cross-field validation and asset parsing.
+
+Implements the numbered rules in api/openapi.yaml (POST /enrollments
+description). Structural/shape validation is handled by models.py;
+everything here needs more than one field, the clock, or a lookup table.
+"""
+
+import calendar
+import ipaddress
+import re
+from dataclasses import dataclass
+from datetime import date
+from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+from .models import EnrollmentSubmission
+
+# Working assumption #8: DS eligibility.
+LIFELINE_GROUP = "Lifeline Services"
+DS_ELIGIBLE_SEGMENTS = {"FEDERAL", "STATE", "LOCAL", "TRIBAL", "TERRITORIAL"}
+
+_DOMAIN_RE = re.compile(
+    r"^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+"
+    r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+)
+
+
+@dataclass
+class FieldError:
+    """One validation failure, addressable by the client."""
+
+    path: str  # JSON Pointer into the request body
+    code: str
+    message: str
+    line: int | None = None  # 1-based line in rawText for asset errors
+
+    def as_dict(self) -> dict:
+        d = {"path": self.path, "code": self.code, "message": self.message}
+        if self.line is not None:
+            d["line"] = self.line
+        return d
+
+
+def split_raw(raw_text: str) -> list[str]:
+    """Split an asset list on newlines and commas, dropping empties."""
+    return [p.strip() for p in re.split(r"[\n,]+", raw_text) if p.strip()]
+
+
+def _public(net_or_addr) -> bool:
+    return net_or_addr.is_global
+
+
+def parse_vs_entry(entry: str) -> str:
+    """Normalize one VS entry (CIDR, dash range, or single IPv4).
+
+    Raises ValueError with a user-facing message on any problem.
+    """
+    if "-" in entry:
+        start_s, _, end_s = entry.partition("-")
+        try:
+            start = ipaddress.IPv4Address(start_s.strip())
+            end = ipaddress.IPv4Address(end_s.strip())
+        except ipaddress.AddressValueError:
+            raise ValueError("not a valid IPv4 range (start-end)") from None
+        if start > end:
+            raise ValueError("range start is greater than range end")
+        if not (_public(start) and _public(end)):
+            raise ValueError("range includes non-public address space")
+        return f"{start}-{end}"
+    try:
+        if "/" in entry:
+            net = ipaddress.IPv4Network(entry, strict=True)
+        else:
+            net = ipaddress.IPv4Network(f"{entry}/32")
+    except ipaddress.NetmaskValueError:
+        raise ValueError("invalid CIDR prefix length") from None
+    except ValueError as exc:
+        if "has host bits set" in str(exc):
+            raise ValueError("CIDR has host bits set") from None
+        raise ValueError("not a valid IPv4 address or CIDR") from None
+    if not _public(net):
+        raise ValueError("non-public address space")
+    return str(net)
+
+
+def parse_was_entry(entry: str) -> str:
+    """Normalize one WAS entry (absolute http(s) URL, DNS-name host)."""
+    parts = urlsplit(entry)
+    if parts.scheme not in ("http", "https"):
+        raise ValueError("URL must start with http:// or https://")
+    host = parts.hostname or ""
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        pass
+    else:
+        raise ValueError("URL host must be a DNS name, not an IP address")
+    if not _DOMAIN_RE.fullmatch(host.lower().encode("idna").decode()):
+        raise ValueError("URL host is not a valid DNS name")
+    return parts._replace(
+        scheme=parts.scheme.lower(), netloc=parts.netloc.lower()
+    ).geturl()
+
+
+def parse_ds_entry(entry: str) -> str:
+    """Normalize one DS entry (bare domain, no scheme/path/port)."""
+    if "://" in entry or entry.lower().startswith("http"):
+        raise ValueError("enter the bare domain without http(s)://")
+    if "/" in entry or ":" in entry or any(c.isspace() for c in entry):
+        raise ValueError("domain must not contain a path, port, or spaces")
+    lowered = entry.lower()
+    try:
+        ascii_domain = lowered.encode("idna").decode()
+    except UnicodeError:
+        raise ValueError("not a valid domain name") from None
+    if not _DOMAIN_RE.fullmatch(ascii_domain):
+        raise ValueError("not a valid domain name (expected e.g. agency.gov)")
+    return lowered
+
+
+_PARSERS = {"ipv4": parse_vs_entry, "url": parse_was_entry, "domain": parse_ds_entry}
+
+
+def parse_assets(asset_kind: str, raw_text: str) -> tuple[list[str], list[tuple[int, str]]]:
+    """Parse rawText into normalized entries.
+
+    Returns (entries, errors) where errors are (1-based line, message).
+    This is the authoritative "Verify Format" implementation.
+    """
+    parser = _PARSERS[asset_kind]
+    entries: list[str] = []
+    errors: list[tuple[int, str]] = []
+    for lineno, item in enumerate(split_raw(raw_text), start=1):
+        try:
+            entries.append(parser(item))
+        except ValueError as exc:
+            errors.append((lineno, f"{item!r}: {exc}"))
+    return entries, errors
+
+
+def one_month_from(d: date) -> date:
+    """The same day next month, clamped to that month's last day."""
+    year, month = (d.year + 1, 1) if d.month == 12 else (d.year, d.month + 1)
+    return date(year, month, min(d.day, calendar.monthrange(year, month)[1]))
+
+
+def _expand_applies_to(applies_to: list[str], selected: set[str], path: str
+                       ) -> tuple[set[str], list[FieldError]]:
+    errors = []
+    if "all" in applies_to:
+        if len(applies_to) > 1:
+            errors.append(FieldError(path, "applies_to_all_not_alone",
+                                     '"all" must be the only appliesTo value'))
+        return set(selected), errors
+    named = set(applies_to)
+    for svc in sorted(named - selected):
+        errors.append(FieldError(path, "applies_to_unknown_service",
+                                 f"{svc} is not a submitted service"))
+    return named & selected, errors
+
+
+def validate_submission(
+    sub: EnrollmentSubmission,
+    sector_row: dict | None,
+    service_asset_kinds: dict[str, str],
+    today_fn=date.today,
+) -> list[FieldError]:
+    """Apply cross-field rules 2-8; return all failures found.
+
+    `sector_row` is the sector lookup row ({"group_label", "is_other"}) or
+    None if the submitted sector id does not exist. `service_asset_kinds`
+    maps service id -> asset_kind from the service lookup table.
+    """
+    errors: list[FieldError] = []
+    org = sub.organization
+
+    # Rule 2: sector exists; other-description iff sector is "other".
+    if sector_row is None:
+        errors.append(FieldError("/organization/sector", "sector_unknown",
+                                 f"unknown sector {org.sector!r}"))
+    else:
+        if sector_row["is_other"] and not org.sector_other_description:
+            errors.append(FieldError(
+                "/organization/sectorOtherDescription",
+                "sector_other_description_required",
+                "a description is required when sector is Other"))
+        if not sector_row["is_other"] and org.sector_other_description:
+            errors.append(FieldError(
+                "/organization/sectorOtherDescription",
+                "sector_other_description_forbidden",
+                "only allowed when sector is Other"))
+
+    # Rule 3: unique services; DS requires VS and eligibility.
+    selected: set[str] = set()
+    for i, svc in enumerate(sub.services):
+        if svc.service in selected:
+            errors.append(FieldError(f"/services/{i}/service", "service_duplicate",
+                                     f"{svc.service} appears more than once"))
+        selected.add(svc.service)
+    if "DS" in selected:
+        if "VS" not in selected:
+            errors.append(FieldError("/services", "ds_requires_vs",
+                                     "Domain Scanning requires Vulnerability Scanning"))
+        lifeline = sector_row is not None and sector_row["group_label"] == LIFELINE_GROUP
+        if not (lifeline or org.customer_segment in DS_ELIGIBLE_SEGMENTS):
+            errors.append(FieldError("/services", "ds_not_eligible",
+                                     "organization is not eligible for Domain Scanning"))
+
+    # Rules 4-5: technical POC assignments and coverage.
+    poc_covered: set[str] = set()
+    for i, poc in enumerate(sub.technical_pocs):
+        covered, errs = _expand_applies_to(
+            poc.applies_to, selected, f"/technicalPocs/{i}/appliesTo")
+        errors.extend(errs)
+        poc_covered |= covered
+    for svc in sorted(selected - poc_covered):
+        errors.append(FieldError("/technicalPocs", "poc_service_uncovered",
+                                 f"no technical POC covers {svc}"))
+
+    # Rules 4, 6: distribution emails — exactly one per service.
+    distro_counts: dict[str, int] = dict.fromkeys(selected, 0)
+    for i, de in enumerate(sub.distribution_emails):
+        covered, errs = _expand_applies_to(
+            de.applies_to, selected, f"/distributionEmails/{i}/appliesTo")
+        errors.extend(errs)
+        for svc in covered:
+            distro_counts[svc] += 1
+    for svc, n in sorted(distro_counts.items()):
+        if n != 1:
+            errors.append(FieldError(
+                "/distributionEmails", "distribution_email_coverage",
+                f"{svc} must have exactly one distribution email (has {n})"))
+
+    # Rules 7-8 per service: scan date window, assets re-parse and match.
+    for i, svc in enumerate(sub.services):
+        ss = svc.scan_start
+        if (ss.option == "specific_date") != (ss.date is not None):
+            errors.append(FieldError(
+                f"/services/{i}/scanStart/date", "scan_date_required",
+                "date is required iff option is specific_date"))
+        elif ss.date is not None:
+            try:
+                ZoneInfo(ss.timezone)
+            except ZoneInfoNotFoundError:
+                errors.append(FieldError(
+                    f"/services/{i}/scanStart/timezone", "timezone_unknown",
+                    f"unknown IANA timezone {ss.timezone!r}"))
+            else:
+                today = today_fn()
+                if not (today <= ss.date <= one_month_from(today)):
+                    errors.append(FieldError(
+                        f"/services/{i}/scanStart/date", "scan_date_out_of_window",
+                        "date must be between today and one month from today"))
+
+        kind = service_asset_kinds[svc.service]
+        parsed, line_errors = parse_assets(kind, svc.assets.raw_text)
+        for lineno, msg in line_errors:
+            errors.append(FieldError(f"/services/{i}/assets/rawText",
+                                     "asset_format_invalid", msg, line=lineno))
+        if not line_errors and parsed != svc.assets.entries:
+            errors.append(FieldError(
+                f"/services/{i}/assets/entries", "asset_entries_mismatch",
+                "entries do not match the parsed rawText"))
+        if svc.assets.entry_method == "manual" and svc.assets.source_file_name:
+            errors.append(FieldError(
+                f"/services/{i}/assets/sourceFileName", "source_file_unexpected",
+                "sourceFileName is only allowed with file_import"))
+
+    # Signature typed-XOR-drawn (schema oneOf, mirrored here for defense).
+    sig = sub.signature
+    if (sig.method == "typed") != (sig.typed_name is not None) or \
+       (sig.method == "drawn") != (sig.drawn_data is not None):
+        errors.append(FieldError(
+            "/signature", "signature_fields_mismatch",
+            "typedName is required for typed, drawnData for drawn, never both"))
+
+    return errors

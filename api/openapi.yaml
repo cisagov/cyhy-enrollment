@@ -1,0 +1,423 @@
+openapi: 3.1.0
+info:
+  title: CyHy Enrollment API
+  version: 0.1.0
+  description: |
+    Contract between the enrollment form and the backend. One write
+    endpoint: a complete enrollment submission. Append-only; there is no
+    read/edit API in the MVP. Implements data-requirements.md; field names
+    are camelCase on the wire and snake_case in PostgreSQL (schema.sql).
+
+    Validation happens in two layers with the same rules: the client for
+    UX (including "Verify Format"), the server authoritatively. Rules that
+    JSON Schema cannot express are listed per field in `description` and
+    collected under POST /enrollments.
+
+paths:
+  /enrollments:
+    post:
+      operationId: createEnrollment
+      summary: Submit one complete enrollment
+      description: |
+        Cross-field rules enforced by the server (same order the client
+        checks them):
+
+        1. `attestation.confirmed` must be true.
+        2. `organization.sectorOtherDescription` is required iff
+           `organization.sector` is `other`, and must be absent otherwise.
+        3. `services[].service` values must be unique. `DS` requires `VS`
+           also present. `DS` is allowed only when the organization is
+           eligible: sector in the Lifeline Services group OR
+           customerSegment in {FEDERAL, STATE, LOCAL, TRIBAL, TERRITORIAL}
+           (working assumption #8).
+        4. Every `appliesTo` value must reference a submitted service.
+           `all` expands to all submitted services.
+        5. Technical POCs: 1 to 3. Each POC applies to at least one
+           service; each submitted service is covered by at least one POC
+           (coverage rule is a working assumption).
+        6. Distribution emails: after expanding `all`, each submitted
+           service is covered by exactly one distribution email.
+        7. Scan start `date` is required iff `option` is `specific_date`,
+           must be today or later and at most 1 month from today, judged
+           in the submitted `timezone` (IANA name) at validation time.
+        8. Asset entries per service: 1 to 1000 (working assumption #9).
+           `entries` must equal the result of parsing `rawText`; the
+           server re-parses `rawText` and rejects on any line error or
+           mismatch. Formats per service:
+           - VS (`ipv4`): each entry is IPv4 CIDR (`198.51.100.0/24`),
+             range (`198.51.100.1-198.51.100.200`, start <= end), or a
+             single address. Private (RFC 1918), loopback, link-local,
+             multicast, and reserved ranges are rejected (working
+             assumption: targets must be public-facing).
+           - WAS (`url`): absolute URL, scheme http or https, host is a
+             valid DNS name (not an IP literal).
+           - DS (`domain`): bare DNS name, at least two labels, no
+             scheme, path, port, or whitespace. IDN/punycode accepted.
+           Normalization stored in `entries`: CIDR in canonical network
+           form, single IPs as `/32`, URLs with lowercase scheme/host,
+           domains lowercase.
+        9. Whole payload at most 1 MiB; `signature.drawnData` at most
+           256 KiB.
+
+        Idempotency: `idempotencyKey` is generated client-side per
+        submission attempt (UUID). A retry with the same key and an
+        identical payload returns 200 with the original record; the same
+        key with a different payload returns 409. A new key always
+        creates a new enrollment - duplicate-looking content is accepted
+        and left for downstream triage.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnrollmentSubmission'
+      responses:
+        '201':
+          description: Enrollment stored.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnrollmentReceipt'
+        '200':
+          description: Idempotent replay; returns the original receipt.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnrollmentReceipt'
+        '400':
+          description: Validation failure.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ValidationProblem'
+        '409':
+          description: Idempotency key reused with a different payload.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+
+  /healthz:
+    get:
+      operationId: health
+      summary: Liveness/readiness probe
+      responses:
+        '200':
+          description: Service healthy (includes database reachability).
+
+components:
+  schemas:
+    EnrollmentSubmission:
+      type: object
+      additionalProperties: false
+      required:
+        - idempotencyKey
+        - attestation
+        - acceptanceLetterVersion
+        - submitter
+        - organization
+        - services
+        - technicalPocs
+        - distributionEmails
+        - passwordDeliveryMethod
+        - signature
+      properties:
+        idempotencyKey:
+          type: string
+          format: uuid
+        attestation:
+          type: object
+          additionalProperties: false
+          required: [confirmed, version]
+          properties:
+            confirmed:
+              const: true
+            version:
+              type: string
+              maxLength: 64
+        acceptanceLetterVersion:
+          type: string
+          maxLength: 64
+        submitter:
+          $ref: '#/components/schemas/Person'
+        organization:
+          $ref: '#/components/schemas/Organization'
+        services:
+          type: array
+          minItems: 1
+          maxItems: 3
+          items:
+            $ref: '#/components/schemas/ServiceRequest'
+        technicalPocs:
+          type: array
+          minItems: 1
+          maxItems: 3
+          items:
+            $ref: '#/components/schemas/TechnicalPoc'
+        distributionEmails:
+          type: array
+          minItems: 1
+          maxItems: 3
+          items:
+            $ref: '#/components/schemas/DistributionEmail'
+        passwordDeliveryMethod:
+          type: string
+          enum: [technical_poc_email, distribution_email]
+        signature:
+          $ref: '#/components/schemas/Signature'
+
+    Person:
+      type: object
+      additionalProperties: false
+      required: [firstName, lastName, email, phone]
+      properties:
+        firstName:
+          type: string
+          minLength: 1
+          maxLength: 250
+        lastName:
+          type: string
+          minLength: 1
+          maxLength: 250
+        email:
+          type: string
+          format: email
+          maxLength: 250
+          description: >-
+            Submitter email should be an organizational address; the
+            client warns on common free-mail domains but the server does
+            not reject (working assumption #14).
+        phone:
+          type: string
+          pattern: '^\d{3}-\d{3}-\d{4}$'
+          description: US-masked per wireframe; revisit for international.
+
+    Organization:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - website
+        - employeeSize
+        - customerSegment
+        - address
+        - sector
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 250
+        website:
+          type: string
+          format: uri
+          maxLength: 500
+          description: Absolute URL, http or https.
+        employeeSize:
+          type: string
+          description: ID from the employee_size lookup (seeded in schema.sql).
+          enum: ['1-49', '50-249', '250-999', '1000-4999', '5000+']
+        customerSegment:
+          type: string
+          description: ID from the customer_segment lookup; mirrors cyhy-db AgencyType.
+          enum: [FEDERAL, STATE, LOCAL, TRIBAL, TERRITORIAL, PRIVATE]
+        address:
+          type: object
+          additionalProperties: false
+          required: [line1, city, county, stateTerritory, zipPostal, country]
+          properties:
+            line1: { type: string, minLength: 1, maxLength: 250 }
+            line2: { type: string, maxLength: 250 }
+            city: { type: string, minLength: 1, maxLength: 100 }
+            county: { type: string, minLength: 1, maxLength: 100 }
+            stateTerritory: { type: string, minLength: 1, maxLength: 100 }
+            zipPostal: { type: string, minLength: 1, maxLength: 20 }
+            country:
+              type: string
+              minLength: 1
+              maxLength: 100
+              description: >-
+                Non-US values accepted and stored; blocking is an open
+                policy question (open item #12).
+        sector:
+          type: string
+          maxLength: 64
+          description: >-
+            ID from the sector lookup (seeded in schema.sql). Not an enum
+            here because the taxonomy is seed data under revision; the
+            server validates against the lookup table.
+        sectorOtherDescription:
+          type: string
+          minLength: 1
+          maxLength: 1000
+          description: Required iff sector is "other" (cross-field rule 2).
+
+    ServiceRequest:
+      type: object
+      additionalProperties: false
+      required: [service, scanStart, assets]
+      properties:
+        service:
+          type: string
+          enum: [VS, WAS, DS]
+        scanStart:
+          type: object
+          additionalProperties: false
+          required: [option, timezone]
+          properties:
+            option:
+              type: string
+              enum: [right_away, specific_date]
+            date:
+              type: string
+              format: date
+              description: Required iff option is specific_date (cross-field rule 7).
+            timezone:
+              type: string
+              maxLength: 64
+              description: IANA timezone name, e.g. America/New_York.
+        assets:
+          type: object
+          additionalProperties: false
+          required: [entryMethod, rawText, entries]
+          properties:
+            entryMethod:
+              type: string
+              enum: [manual, file_import]
+            sourceFileName:
+              type: string
+              maxLength: 250
+              description: Set iff entryMethod is file_import.
+            rawText:
+              type: string
+              minLength: 1
+              maxLength: 262144
+              description: Asset list exactly as entered (comma or newline separated).
+            entries:
+              type: array
+              minItems: 1
+              maxItems: 1000
+              items:
+                type: string
+                maxLength: 500
+              description: >-
+                Normalized entries; must match the server's parse of
+                rawText (cross-field rule 8).
+
+    TechnicalPoc:
+      type: object
+      additionalProperties: false
+      required: [firstName, lastName, email, phone, appliesTo]
+      properties:
+        firstName: { type: string, minLength: 1, maxLength: 250 }
+        lastName: { type: string, minLength: 1, maxLength: 250 }
+        jobTitle:
+          type: string
+          maxLength: 250
+          description: Optional; spreadsheet lists it, wireframe omits it (open item #6).
+        email: { type: string, format: email, maxLength: 250 }
+        phone:
+          type: string
+          pattern: '^\d{3}-\d{3}-\d{4}$'
+        appliesTo:
+          $ref: '#/components/schemas/AppliesTo'
+
+    DistributionEmail:
+      type: object
+      additionalProperties: false
+      required: [email, appliesTo]
+      properties:
+        email: { type: string, format: email, maxLength: 250 }
+        appliesTo:
+          $ref: '#/components/schemas/AppliesTo'
+
+    AppliesTo:
+      type: array
+      minItems: 1
+      uniqueItems: true
+      items:
+        type: string
+        enum: [all, VS, WAS, DS]
+      description: >-
+        "all" expands to every submitted service and must then be the only
+        element. Every named service must be in the submission
+        (cross-field rule 4).
+
+    Signature:
+      type: object
+      additionalProperties: false
+      required: [method]
+      properties:
+        method:
+          type: string
+          enum: [typed, drawn]
+        typedName:
+          type: string
+          minLength: 1
+          maxLength: 250
+          description: Required iff method is typed. Label is "Full Legal Name" (working assumption #3).
+        drawnData:
+          type: string
+          maxLength: 262144
+          description: >-
+            Required iff method is drawn. A data: URL (image/svg+xml or
+            image/png), at most 256 KiB.
+      oneOf:
+        - required: [typedName]
+          properties:
+            method: { const: typed }
+          not: { required: [drawnData] }
+        - required: [drawnData]
+          properties:
+            method: { const: drawn }
+          not: { required: [typedName] }
+
+    EnrollmentReceipt:
+      type: object
+      additionalProperties: false
+      required: [id, referenceNumber, submittedAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        referenceNumber:
+          type: string
+          description: Human-readable handle shown to the submitter, e.g. CYHY-2026-00042.
+        submittedAt:
+          type: string
+          format: date-time
+
+    Problem:
+      type: object
+      description: RFC 9457 problem details.
+      required: [title, status]
+      properties:
+        type: { type: string, format: uri }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+
+    ValidationProblem:
+      allOf:
+        - $ref: '#/components/schemas/Problem'
+        - type: object
+          required: [errors]
+          properties:
+            errors:
+              type: array
+              minItems: 1
+              items:
+                type: object
+                additionalProperties: false
+                required: [path, code, message]
+                properties:
+                  path:
+                    type: string
+                    description: JSON Pointer to the failing field, e.g. /services/0/assets/entries/12.
+                  code:
+                    type: string
+                    description: Stable machine code, e.g. asset_format_invalid, ds_not_eligible, applies_to_unknown_service.
+                  message:
+                    type: string
+                  line:
+                    type: integer
+                    description: 1-based line within rawText for per-entry asset errors.
