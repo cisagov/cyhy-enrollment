@@ -47,21 +47,26 @@ def split_raw(raw_text: str) -> list[str]:
 
 
 def _public(net_or_addr) -> bool:
-    return net_or_addr.is_global
+    # is_global alone is not enough: Python reports some IPv6 multicast
+    # (e.g. ff02::1) as global.
+    return net_or_addr.is_global and not net_or_addr.is_multicast
 
 
 def parse_vs_entry(entry: str) -> str:
-    """Normalize one VS entry (CIDR, dash range, or single IPv4).
+    """Normalize one VS entry (IPv4/IPv6 CIDR, dash range, or address).
 
     Raises ValueError with a user-facing message on any problem.
+    IPv6 never contains "-", so dash-splitting for ranges stays safe.
     """
     if "-" in entry:
         start_s, _, end_s = entry.partition("-")
         try:
-            start = ipaddress.IPv4Address(start_s.strip())
-            end = ipaddress.IPv4Address(end_s.strip())
-        except ipaddress.AddressValueError:
-            raise ValueError("not a valid IPv4 range (start-end)") from None
+            start = ipaddress.ip_address(start_s.strip())
+            end = ipaddress.ip_address(end_s.strip())
+        except ValueError:
+            raise ValueError("not a valid IP range (start-end)") from None
+        if start.version != end.version:
+            raise ValueError("range endpoints must be the same IP version")
         if start > end:
             raise ValueError("range start is greater than range end")
         if not (_public(start) and _public(end)):
@@ -69,15 +74,16 @@ def parse_vs_entry(entry: str) -> str:
         return f"{start}-{end}"
     try:
         if "/" in entry:
-            net = ipaddress.IPv4Network(entry, strict=True)
+            net = ipaddress.ip_network(entry, strict=True)
         else:
-            net = ipaddress.IPv4Network(f"{entry}/32")
+            addr = ipaddress.ip_address(entry)
+            net = ipaddress.ip_network(f"{addr}/{addr.max_prefixlen}")
     except ipaddress.NetmaskValueError:
         raise ValueError("invalid CIDR prefix length") from None
     except ValueError as exc:
         if "has host bits set" in str(exc):
             raise ValueError("CIDR has host bits set") from None
-        raise ValueError("not a valid IPv4 address or CIDR") from None
+        raise ValueError("not a valid IP address or CIDR") from None
     if not _public(net):
         raise ValueError("non-public address space")
     return str(net)
@@ -118,7 +124,7 @@ def parse_ds_entry(entry: str) -> str:
     return lowered
 
 
-_PARSERS = {"ipv4": parse_vs_entry, "url": parse_was_entry, "domain": parse_ds_entry}
+_PARSERS = {"ip": parse_vs_entry, "url": parse_was_entry, "domain": parse_ds_entry}
 
 
 def parse_assets(asset_kind: str, raw_text: str) -> tuple[list[str], list[tuple[int, str]]]:

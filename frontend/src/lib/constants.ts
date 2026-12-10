@@ -22,11 +22,12 @@ export const SERVICES: ServiceMeta[] = [
     label: 'Vulnerability Scanning',
     description:
       'Recurring scans of your public-facing networks for known vulnerabilities.',
-    assetKind: 'ipv4',
-    assetLabel: 'Public-facing networks (IPv4)',
+    assetKind: 'ip',
+    assetLabel: 'Public-facing networks (IPv4 or IPv6)',
     assetHint:
-      'CIDR (198.51.100.0/24), range (198.51.100.1-198.51.100.200), or ' +
-      'single IP -- one per line or comma-separated.',
+      'CIDR (198.51.100.0/24, 2600:1f18::/32), range ' +
+      '(198.51.100.1-198.51.100.200), or single IP -- one per line or ' +
+      'comma-separated.',
   },
   {
     id: 'WAS',

@@ -40,17 +40,20 @@ export interface paths {
          *        `entries` must equal the result of parsing `rawText`; the
          *        server re-parses `rawText` and rejects on any line error or
          *        mismatch. Formats per service:
-         *        - VS (`ipv4`): each entry is IPv4 CIDR (`198.51.100.0/24`),
-         *          range (`198.51.100.1-198.51.100.200`, start <= end), or a
-         *          single address. Private (RFC 1918), loopback, link-local,
-         *          multicast, and reserved ranges are rejected (working
-         *          assumption: targets must be public-facing).
+         *        - VS (`ip`): each entry is an IPv4 or IPv6 CIDR
+         *          (`198.51.100.0/24`, `2600:1f18::/32`), range
+         *          (`198.51.100.1-198.51.100.200`, start <= end, same IP
+         *          version), or a single address. Non-global and multicast
+         *          address space is rejected (working assumption: targets must
+         *          be public-facing; authoritative check is Python ipaddress
+         *          `is_global and not is_multicast`).
          *        - WAS (`url`): absolute URL, scheme http or https, host is a
          *          valid DNS name (not an IP literal).
          *        - DS (`domain`): bare DNS name, at least two labels, no
          *          scheme, path, port, or whitespace. IDN/punycode accepted.
          *        Normalization stored in `entries`: CIDR in canonical network
-         *        form, single IPs as `/32`, URLs with lowercase scheme/host,
+         *        form, single IPs as `/32` (`/128` for IPv6, RFC 5952
+         *        compressed), URLs with lowercase scheme/host,
          *        domains lowercase.
          *     9. Whole payload at most 1 MiB; `signature.drawnData` at most
          *        256 KiB.

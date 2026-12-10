@@ -18,7 +18,7 @@ watchEffect(() => {
 const bounds = scanDateBounds()
 const verify = reactive<Record<string, ParseResult | null>>({})
 
-function runVerify(id: string, kind: 'ipv4' | 'url' | 'domain', raw: string) {
+function runVerify(id: string, kind: 'ip' | 'url' | 'domain', raw: string) {
   verify[id] = parseAssets(kind, raw)
 }
 

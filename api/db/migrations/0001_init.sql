@@ -19,7 +19,7 @@ CREATE TABLE service (
     id          text PRIMARY KEY,          -- 'VS' | 'WAS' | 'DS'
     label       text NOT NULL,
     asset_kind  text NOT NULL              -- what "Verify Format" expects
-                CHECK (asset_kind IN ('ipv4', 'url', 'domain'))
+                CHECK (asset_kind IN ('ip', 'url', 'domain'))
 );
 
 CREATE TABLE sector (
@@ -200,7 +200,7 @@ CREATE TABLE distribution_email_service (
 ---------------------------------------------------------------------------
 
 INSERT INTO service (id, label, asset_kind) VALUES
-    ('VS',  'Vulnerability Scanning',    'ipv4'),
+    ('VS',  'Vulnerability Scanning',    'ip'),
     ('WAS', 'Web Application Scanning',  'url'),
     ('DS',  'Domain Scanning',           'domain');
 

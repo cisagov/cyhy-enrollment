@@ -3,7 +3,7 @@
 // server rejects with asset_entries_mismatch. The server is authoritative;
 // this exists so "Verify Format" works without a round trip.
 
-export type AssetKind = 'ipv4' | 'url' | 'domain'
+export type AssetKind = 'ip' | 'url' | 'domain'
 
 export interface LineError {
   line: number // 1-based, matching the server's problem+json
@@ -34,9 +34,97 @@ function parseIpv4(s: string): number | null {
   return ((octets[0] << 24) | (octets[1] << 16) | (octets[2] << 8) | octets[3]) >>> 0
 }
 
-// Not globally routable (approximation of Python's `not is_global`; the
-// server has the authoritative list).
-const NON_GLOBAL: Array<[number, number]> = [
+function parseIpv6(s: string): bigint | null {
+  if (!/^[0-9a-fA-F:.]+$/.test(s)) return null
+  const halves = s.split('::')
+  if (halves.length > 2) return null
+
+  const sideGroups = (side: string, v4AllowedAtEnd: boolean): number[] | null => {
+    if (side === '') return []
+    const out: number[] = []
+    const parts = side.split(':')
+    for (const [i, g] of parts.entries()) {
+      if (g.includes('.')) {
+        // Embedded IPv4 (e.g. ::ffff:8.8.8.8): final group only.
+        if (!v4AllowedAtEnd || i !== parts.length - 1) return null
+        const v4 = parseIpv4(g)
+        if (v4 === null) return null
+        out.push(v4 >>> 16, v4 & 0xffff)
+      } else {
+        if (!/^[0-9a-fA-F]{1,4}$/.test(g)) return null
+        out.push(parseInt(g, 16))
+      }
+    }
+    return out
+  }
+
+  const left = sideGroups(halves[0], halves.length === 1)
+  const right = halves.length === 2 ? sideGroups(halves[1], true) : []
+  if (left === null || right === null) return null
+  let groups: number[]
+  if (halves.length === 2) {
+    if (left.length + right.length > 7) return null
+    groups = [...left, ...Array(8 - left.length - right.length).fill(0), ...right]
+  } else {
+    if (left.length !== 8) return null
+    groups = left
+  }
+  return groups.reduce((acc, g) => (acc << 16n) | BigInt(g), 0n)
+}
+
+/** RFC 5952 canonical form, matching CPython's str(IPv6Address). */
+function ipv6ToString(v: bigint): string {
+  const groups: number[] = []
+  for (let i = 7; i >= 0; i--) groups.push(Number((v >> BigInt(i * 16)) & 0xffffn))
+  // Longest zero run of length >= 2; leftmost wins ties (CPython behavior).
+  let best = -1
+  let bestLen = 1
+  let cur = -1
+  let curLen = 0
+  for (let i = 0; i <= 8; i++) {
+    if (i < 8 && groups[i] === 0) {
+      if (cur < 0) cur = i
+      curLen++
+    } else {
+      if (curLen > bestLen) {
+        best = cur
+        bestLen = curLen
+      }
+      cur = -1
+      curLen = 0
+    }
+  }
+  const hex = (g: number) => g.toString(16)
+  if (best < 0) return groups.map(hex).join(':')
+  return `${groups.slice(0, best).map(hex).join(':')}::${groups
+    .slice(best + bestLen)
+    .map(hex)
+    .join(':')}`
+}
+
+type Ip = { version: 4; v4: number } | { version: 6; v6: bigint }
+
+function parseIp(s: string): Ip | null {
+  if (s.includes(':')) {
+    const v6 = parseIpv6(s)
+    return v6 === null ? null : { version: 6, v6 }
+  }
+  const v4 = parseIpv4(s)
+  return v4 === null ? null : { version: 4, v4 }
+}
+
+function ipValue(ip: Ip): bigint {
+  return ip.version === 4 ? BigInt(ip.v4) : ip.v6
+}
+
+function ipToString(ip: Ip): string {
+  if (ip.version === 6) return ipv6ToString(ip.v6)
+  return [24, 16, 8, 0].map((sh) => (ip.v4 >>> sh) & 255).join('.')
+}
+
+// Not globally routable (approximation of the server's authoritative
+// `is_global and not is_multicast` check from Python's ipaddress).
+const NON_GLOBAL_V4: Array<[number, number]> = [
   ['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8],
   ['169.254.0.0', 16], ['172.16.0.0', 12], ['192.0.0.0', 24],
   ['192.0.2.0', 24], ['192.168.0.0', 16], ['198.18.0.0', 15],
@@ -44,40 +132,67 @@ const NON_GLOBAL: Array<[number, number]> = [
   ['240.0.0.0', 4],
 ].map(([net, bits]) => [parseIpv4(net as string)!, bits as number])
 
-function isPublic(addr: number): boolean {
-  return !NON_GLOBAL.some(([net, bits]) => ((addr ^ net) >>> (32 - bits)) === 0)
+const NON_GLOBAL_V6: Array<[bigint, number]> = (
+  [
+    ['::', 127],           // unspecified + loopback
+    ['::ffff:0.0.0.0', 96], // IPv4-mapped: enter the IPv4 directly
+    ['100::', 64],          // discard-only
+    ['2001::', 32],         // Teredo
+    ['2001:db8::', 32],     // documentation
+    ['3fff::', 20],         // documentation (RFC 9637)
+    ['2002::', 16],         // 6to4
+    ['fc00::', 7],          // unique-local
+    ['fe80::', 10],         // link-local
+    ['ff00::', 8],          // multicast
+  ] as Array<[string, number]>
+).map(([net, bits]) => [parseIpv6(net)!, bits])
+
+function isPublic(ip: Ip): boolean {
+  if (ip.version === 4)
+    return !NON_GLOBAL_V4.some(
+      ([net, bits]) => ((ip.v4 ^ net) >>> (32 - bits)) === 0,
+    )
+  return !NON_GLOBAL_V6.some(
+    ([net, bits]) => (ip.v6 ^ net) >> BigInt(128 - bits) === 0n,
+  )
 }
 
-function ipToString(addr: number): string {
-  return [24, 16, 8, 0].map((sh) => (addr >>> sh) & 255).join('.')
-}
-
-/** VS: IPv4 CIDR, dash range, or single address; public space only. */
+/** VS: IPv4/IPv6 CIDR, dash range, or single address; public space only. */
 export function parseVsEntry(entry: string): string {
   if (entry.includes('-')) {
-    const [startS, endS] = entry.split('-', 2).map((s) => s.trim())
-    const start = parseIpv4(startS ?? '')
-    const end = parseIpv4(endS ?? '')
+    // IPv6 never contains "-", so splitting on the first dash is safe.
+    const dash = entry.indexOf('-')
+    const start = parseIp(entry.slice(0, dash).trim())
+    const end = parseIp(entry.slice(dash + 1).trim())
     if (start === null || end === null)
-      throw new Error('not a valid IPv4 range (start-end)')
-    if (start > end) throw new Error('range start is greater than range end')
+      throw new Error('not a valid IP range (start-end)')
+    if (start.version !== end.version)
+      throw new Error('range endpoints must be the same IP version')
+    if (ipValue(start) > ipValue(end))
+      throw new Error('range start is greater than range end')
     if (!isPublic(start) || !isPublic(end))
       throw new Error('range includes non-public address space')
     return `${ipToString(start)}-${ipToString(end)}`
   }
   let addrS = entry
-  let prefix = 32
+  let prefixS: string | null = null
   if (entry.includes('/')) {
-    const [a, p] = entry.split('/', 2)
-    addrS = a ?? ''
-    prefix = Number(p)
-    if (!Number.isInteger(prefix) || prefix < 0 || prefix > 32)
+    const slash = entry.indexOf('/')
+    addrS = entry.slice(0, slash)
+    prefixS = entry.slice(slash + 1)
+  }
+  const addr = parseIp(addrS)
+  if (addr === null) throw new Error('not a valid IP address or CIDR')
+  const maxPrefix = addr.version === 4 ? 32 : 128
+  let prefix = maxPrefix
+  if (prefixS !== null) {
+    prefix = /^\d+$/.test(prefixS) ? Number(prefixS) : -1
+    if (prefix < 0 || prefix > maxPrefix)
       throw new Error('invalid CIDR prefix length')
   }
-  const addr = parseIpv4(addrS)
-  if (addr === null) throw new Error('not a valid IPv4 address or CIDR')
-  const hostMask = prefix === 32 ? 0 : (2 ** (32 - prefix) - 1)
-  if ((addr & hostMask) >>> 0 !== 0) throw new Error('CIDR has host bits set')
+  const hostMask = (1n << BigInt(maxPrefix - prefix)) - 1n
+  if ((ipValue(addr) & hostMask) !== 0n)
+    throw new Error('CIDR has host bits set')
   if (!isPublic(addr)) throw new Error('non-public address space')
   return `${ipToString(addr)}/${prefix}`
 }
@@ -108,7 +223,7 @@ export function parseDsEntry(entry: string): string {
 }
 
 const PARSERS: Record<AssetKind, (e: string) => string> = {
-  ipv4: parseVsEntry,
+  ip: parseVsEntry,
   url: parseWasEntry,
   domain: parseDsEntry,
 }

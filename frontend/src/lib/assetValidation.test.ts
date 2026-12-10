@@ -16,9 +16,25 @@ describe('VS parser', () => {
     expect(parseVsEntry('1.1.1.1 - 1.1.1.9')).toBe('1.1.1.1-1.1.1.9')
   })
 
+  it('normalizes IPv6 like Python ipaddress (shared vectors)', () => {
+    expect(parseVsEntry('2600:1f18::/32')).toBe('2600:1f18::/32')
+    expect(parseVsEntry('2606:4700::1111')).toBe('2606:4700::1111/128')
+    expect(parseVsEntry('2606:4700:0:0:0:0:0:1111')).toBe('2606:4700::1111/128')
+    expect(parseVsEntry('2606:4700::AAAA')).toBe('2606:4700::aaaa/128')
+    expect(parseVsEntry('2606:4700::1 - 2606:4700::ff')).toBe(
+      '2606:4700::1-2606:4700::ff',
+    )
+    // RFC 5952 compression: longest zero run wins, leftmost on ties.
+    expect(parseVsEntry('2600:0:0:2:0:0:0:4')).toBe('2600:0:0:2::4/128')
+    expect(parseVsEntry('2600:0:0:2:0:0:3:4')).toBe('2600::2:0:0:3:4/128')
+  })
+
   it.each([
     '10.0.0.0/8', '127.0.0.1', '198.51.100.1', '8.8.8.1/24',
-    '8.8.8.8/33', '2001:db8::1', '1.1.1.9-1.1.1.1', 'bogus',
+    '8.8.8.8/33', '1.1.1.9-1.1.1.1', 'bogus',
+    'fe80::1', 'fc00::1', '2001:db8::1', '::1', 'ff02::1',
+    '::ffff:8.8.8.8', '2600:1f18::1/32', '2606:4700::1/129',
+    '2606:4700::1-8.8.8.8', '1:::2',
   ])('rejects %s', (bad) => {
     expect(() => parseVsEntry(bad)).toThrow()
   })
@@ -54,7 +70,7 @@ describe('DS parser', () => {
 
 describe('parseAssets', () => {
   it('splits on commas and newlines and reports 1-based lines', () => {
-    const { entries, errors } = parseAssets('ipv4', '8.8.8.0/24, bogus\n10.0.0.1')
+    const { entries, errors } = parseAssets('ip', '8.8.8.0/24, bogus\n10.0.0.1')
     expect(entries).toEqual(['8.8.8.0/24'])
     expect(errors.map((e) => e.line)).toEqual([2, 3])
   })

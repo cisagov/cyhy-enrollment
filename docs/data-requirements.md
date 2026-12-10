@@ -153,7 +153,8 @@ Passwords themselves are never stored in the enrollment data.
 Asset types are strictly per service and must not be mixed. Formats per
 the wireframes (slide 13/15 asset cards):
 
-- **VS** ("Public Facing Networks"): **IPv4 only**, three accepted
+- **VS** ("Public Facing Networks"): **IPv4 and IPv6** (deliberate
+  extension — the wireframe says IPv4 only), three accepted
   formats — CIDR (`198.51.100.0/24`), IP range
   (`198.51.100.1-198.51.100.200`), single IP (`198.51.100.1`). Entries
   separated by comma or line break.

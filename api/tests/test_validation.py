@@ -14,7 +14,7 @@ from cyhy_enrollment_api.validation import (
     validate_submission,
 )
 
-ASSET_KINDS = {"VS": "ipv4", "WAS": "url", "DS": "domain"}
+ASSET_KINDS = {"VS": "ip", "WAS": "url", "DS": "domain"}
 SECTOR_WATER = {"group_label": "Physical Infrastructure", "is_other": False}
 SECTOR_LIFELINE = {"group_label": "Lifeline Services", "is_other": False}
 SECTOR_OTHER = {"group_label": "Additional Options", "is_other": True}
@@ -75,15 +75,37 @@ class TestVsParser:
         assert parse_vs_entry("1.1.1.1") == "1.1.1.1/32"
         assert parse_vs_entry("1.1.1.1 - 1.1.1.9") == "1.1.1.1-1.1.1.9"
 
+    def test_ipv6(self):
+        # Vectors shared verbatim with the client mirror
+        # (frontend/src/lib/assetValidation.test.ts) -- keep in sync.
+        assert parse_vs_entry("2600:1f18::/32") == "2600:1f18::/32"
+        assert parse_vs_entry("2606:4700::1111") == "2606:4700::1111/128"
+        assert parse_vs_entry("2606:4700:0:0:0:0:0:1111") == "2606:4700::1111/128"
+        assert parse_vs_entry("2606:4700::AAAA") == "2606:4700::aaaa/128"
+        assert (parse_vs_entry("2606:4700::1 - 2606:4700::ff")
+                == "2606:4700::1-2606:4700::ff")
+        # RFC 5952 compression: longest zero run wins, leftmost on ties.
+        assert parse_vs_entry("2600:0:0:2:0:0:0:4") == "2600:0:0:2::4/128"
+        assert parse_vs_entry("2600:0:0:2:0:0:3:4") == "2600::2:0:0:3:4/128"
+
     @pytest.mark.parametrize("bad", [
         "10.0.0.0/8",          # private
         "127.0.0.1",           # loopback
         "198.51.100.1",        # TEST-NET-2, not globally routable
         "8.8.8.1/24",          # host bits set
         "8.8.8.8/33",          # bad prefix
-        "2001:db8::/32",       # not IPv4
         "1.1.1.9-1.1.1.1",     # inverted range
         "bogus",
+        "fe80::1",             # link-local
+        "fc00::1",             # unique-local
+        "2001:db8::1",         # documentation
+        "::1",                 # loopback
+        "ff02::1",             # multicast (Python calls it global!)
+        "::ffff:8.8.8.8",      # IPv4-mapped: enter the IPv4 directly
+        "2600:1f18::1/32",     # host bits set (v6)
+        "2606:4700::1/129",    # bad prefix (v6)
+        "2606:4700::1-8.8.8.8",  # mixed versions
+        "1:::2",               # malformed
     ])
     def test_rejects(self, bad):
         with pytest.raises(ValueError):
@@ -120,7 +142,7 @@ class TestDsParser:
 
 
 def test_parse_assets_reports_lines():
-    entries, errors = parse_assets("ipv4", "8.8.8.0/24, bogus\n10.0.0.1")
+    entries, errors = parse_assets("ip", "8.8.8.0/24, bogus\n10.0.0.1")
     assert entries == ["8.8.8.0/24"]
     assert [line for line, _ in errors] == [2, 3]
 
