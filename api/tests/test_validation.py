@@ -88,6 +88,13 @@ class TestVsParser:
         assert parse_vs_entry("2600:0:0:2:0:0:0:4") == "2600:0:0:2::4/128"
         assert parse_vs_entry("2600:0:0:2:0:0:3:4") == "2600::2:0:0:3:4/128"
 
+    def test_v4_mapped_guidance(self):
+        with pytest.raises(
+            ValueError,
+            match=r"enter the IPv4 address directly \(8\.8\.8\.8\)",
+        ):
+            parse_vs_entry("::ffff:8.8.8.8")
+
     @pytest.mark.parametrize("bad", [
         "10.0.0.0/8",          # private
         "127.0.0.1",           # loopback

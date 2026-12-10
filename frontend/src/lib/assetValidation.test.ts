@@ -69,9 +69,13 @@ describe('DS parser', () => {
 })
 
 describe('parseAssets', () => {
-  it('reports the exact non-public message for v4-mapped addresses', () => {
+  it('tells users to unwrap IPv4-mapped addresses', () => {
     expect(parseAssets('ip', '::ffff:8.8.8.8').errors).toEqual([
-      { line: 1, message: '"::ffff:8.8.8.8": non-public address space' },
+      {
+        line: 1,
+        message:
+          '"::ffff:8.8.8.8": IPv4-mapped address; enter the IPv4 address directly (8.8.8.8)',
+      },
     ])
   })
 

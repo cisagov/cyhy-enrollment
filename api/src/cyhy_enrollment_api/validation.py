@@ -52,6 +52,16 @@ def _public(net_or_addr) -> bool:
     return net_or_addr.is_global and not net_or_addr.is_multicast
 
 
+def _reject_v4_mapped(addr) -> None:
+    # ::ffff:8.8.8.8 is public space, just written wrong; say so instead
+    # of the misleading "non-public" error.
+    mapped = getattr(addr, "ipv4_mapped", None)
+    if mapped is not None:
+        raise ValueError(
+            f"IPv4-mapped address; enter the IPv4 address directly ({mapped})"
+        )
+
+
 def parse_vs_entry(entry: str) -> str:
     """Normalize one VS entry (IPv4/IPv6 CIDR, dash range, or address).
 
@@ -65,6 +75,8 @@ def parse_vs_entry(entry: str) -> str:
             end = ipaddress.ip_address(end_s.strip())
         except ValueError:
             raise ValueError("not a valid IP range (start-end)") from None
+        _reject_v4_mapped(start)
+        _reject_v4_mapped(end)
         if start.version != end.version:
             raise ValueError("range endpoints must be the same IP version")
         if start > end:
@@ -84,6 +96,7 @@ def parse_vs_entry(entry: str) -> str:
         if "has host bits set" in str(exc):
             raise ValueError("CIDR has host bits set") from None
         raise ValueError("not a valid IP address or CIDR") from None
+    _reject_v4_mapped(net.network_address)
     if not _public(net):
         raise ValueError("non-public address space")
     return str(net)

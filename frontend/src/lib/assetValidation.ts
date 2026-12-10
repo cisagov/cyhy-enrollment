@@ -147,6 +147,18 @@ const NON_GLOBAL_V6: Array<[bigint, number]> = (
   ] as Array<[string, number]>
 ).map(([net, bits]) => [parseIpv6(net)!, bits])
 
+function rejectV4Mapped(ip: Ip): void {
+  // ::ffff:8.8.8.8 is public space, just written wrong; say so instead
+  // of the misleading "non-public" error (mirrors _reject_v4_mapped).
+  if (ip.version === 6 && ip.v6 >> 32n === 0xffffn) {
+    const v4 = Number(ip.v6 & 0xffffffffn)
+    const dotted = [24, 16, 8, 0].map((sh) => (v4 >>> sh) & 255).join('.')
+    throw new Error(
+      `IPv4-mapped address; enter the IPv4 address directly (${dotted})`,
+    )
+  }
+}
+
 function isPublic(ip: Ip): boolean {
   if (ip.version === 4)
     return !NON_GLOBAL_V4.some(
@@ -166,6 +178,8 @@ export function parseVsEntry(entry: string): string {
     const end = parseIp(entry.slice(dash + 1).trim())
     if (start === null || end === null)
       throw new Error('not a valid IP range (start-end)')
+    rejectV4Mapped(start)
+    rejectV4Mapped(end)
     if (start.version !== end.version)
       throw new Error('range endpoints must be the same IP version')
     if (ipValue(start) > ipValue(end))
@@ -193,6 +207,7 @@ export function parseVsEntry(entry: string): string {
   const hostMask = (1n << BigInt(maxPrefix - prefix)) - 1n
   if ((ipValue(addr) & hostMask) !== 0n)
     throw new Error('CIDR has host bits set')
+  rejectV4Mapped(addr)
   if (!isPublic(addr)) throw new Error('non-public address space')
   return `${ipToString(addr)}/${prefix}`
 }
