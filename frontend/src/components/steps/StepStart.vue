@@ -1,0 +1,39 @@
+<script setup lang="ts">
+import { ATTESTATION_TEXT } from '../../lib/constants'
+import { draft } from '../../lib/enrollment'
+import FieldInput from '../FieldInput.vue'
+</script>
+
+<template>
+  <section>
+    <h2>Enroll in Cyber Hygiene</h2>
+    <p>
+      Request CISA's no-cost Cyber Hygiene scanning services for your
+      organization. Enrollment takes about 5-10 minutes. Have your
+      organization's details and a list of its internet-facing assets
+      (IP ranges, web applications, domains) ready.
+    </p>
+
+    <div class="card">
+      <h3>Your information</h3>
+      <p class="hint">
+        You are the point of contact for this enrollment. Use your
+        organizational email address.
+      </p>
+      <div class="grid2">
+        <FieldInput v-model="draft.submitter.firstName" label="First name" required autocomplete="given-name" />
+        <FieldInput v-model="draft.submitter.lastName" label="Last name" required autocomplete="family-name" />
+        <FieldInput v-model="draft.submitter.email" label="Email" type="email" required placeholder="you@agency.gov" autocomplete="email" />
+        <FieldInput v-model="draft.submitter.phone" label="Phone number" required placeholder="555-555-0100" autocomplete="tel" />
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Authorization</h3>
+      <label class="check">
+        <input v-model="draft.attestationConfirmed" type="checkbox" />
+        <span>{{ ATTESTATION_TEXT }}</span>
+      </label>
+    </div>
+  </section>
+</template>

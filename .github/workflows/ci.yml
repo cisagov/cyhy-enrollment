@@ -56,4 +56,5 @@ jobs:
         run: |
           npm run gen:api
           git diff --exit-code src/api/types.ts
+      - run: npm test
       - run: npm run build
