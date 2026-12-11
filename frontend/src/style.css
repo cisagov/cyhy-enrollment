@@ -159,7 +159,8 @@ body {
 }
 
 .info-tip { position: relative; display: inline-block; margin-left: 0.35rem; }
-.info-tip__button { color: #005ea2; vertical-align: middle; line-height: 1; }
+.info-tip__button { color: #005ea2; line-height: 1; }
+.info-tip__button svg { vertical-align: -0.18em; }
 .info-tip__panel {
   position: absolute;
   left: 0;
