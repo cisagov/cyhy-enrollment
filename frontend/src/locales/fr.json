@@ -23,7 +23,8 @@
     "dotgovTitle": "Les sites Web officiels utilisent .gov",
     "dotgovBody": "Un site Web {gov} appartient à une organisation officielle du gouvernement des États-Unis.",
     "httpsTitle": "Les sites Web .gov sécurisés utilisent HTTPS",
-    "httpsBody": "Un {lock} ou {https} signifie que vous êtes connecté(e) en toute sécurité au site Web .gov. Ne partagez des renseignements sensibles que sur des sites Web officiels et sécurisés."
+    "httpsBody": "Un {lock} ou {https} signifie que vous êtes connecté(e) en toute sécurité au site Web .gov. Ne partagez des renseignements sensibles que sur des sites Web officiels et sécurisés.",
+    "lock": "cadenas"
   },
   "footer": {
     "domain": "cyhy-enrollment (développement)",

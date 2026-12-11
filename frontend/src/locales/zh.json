@@ -23,7 +23,8 @@
     "dotgovTitle": "官方网站使用 .gov",
     "dotgovBody": "{gov} 网站属于美国的官方政府组织。",
     "httpsTitle": "安全的 .gov 网站使用 HTTPS",
-    "httpsBody": "{lock}（锁形图标）或 {https} 表示您已安全连接到 .gov 网站。请仅在官方的安全网站上共享敏感信息。"
+    "httpsBody": "{lock}（锁形图标）或 {https} 表示您已安全连接到 .gov 网站。请仅在官方的安全网站上共享敏感信息。",
+    "lock": "锁"
   },
   "footer": {
     "domain": "cyhy-enrollment（开发环境）",

@@ -23,7 +23,8 @@
     "dotgovTitle": "Official websites use .gov",
     "dotgovBody": "A {gov} website belongs to an official government organization in the United States.",
     "httpsTitle": "Secure .gov websites use HTTPS",
-    "httpsBody": "A {lock} or {https} means you've safely connected to the .gov website. Share sensitive information only on official, secure websites."
+    "httpsBody": "A {lock} or {https} means you've safely connected to the .gov website. Share sensitive information only on official, secure websites.",
+    "lock": "lock"
   },
   "footer": {
     "domain": "cyhy-enrollment (development)",

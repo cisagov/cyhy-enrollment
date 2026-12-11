@@ -68,7 +68,7 @@ const contentId = useId()
               <p>
                 <strong>{{ t('banner.httpsTitle') }}</strong><br />
                 <i18n-t scope="global" keypath="banner.httpsBody">
-                  <template #lock><strong>lock</strong></template>
+                  <template #lock><strong>{{ t('banner.lock') }}</strong></template>
                   <template #https><strong>https://</strong></template>
                 </i18n-t>
               </p>
