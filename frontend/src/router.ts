@@ -17,11 +17,11 @@ import StepStart from './components/steps/StepStart.vue'
 import { furthestValidStep, receipt } from './lib/enrollment'
 
 export const STEPS = [
-  { path: '/start', name: 'start', label: 'Start', component: StepStart },
-  { path: '/organization', name: 'organization', label: 'Organization', component: StepOrganization },
-  { path: '/services', name: 'services', label: 'Services', component: StepServices },
-  { path: '/details', name: 'details', label: 'Service details', component: StepDetails },
-  { path: '/review', name: 'review', label: 'Review & sign', component: StepReview },
+  { path: '/start', name: 'start', labelKey: 'steps.start', component: StepStart },
+  { path: '/organization', name: 'organization', labelKey: 'steps.organization', component: StepOrganization },
+  { path: '/services', name: 'services', labelKey: 'steps.services', component: StepServices },
+  { path: '/details', name: 'details', labelKey: 'steps.details', component: StepDetails },
+  { path: '/review', name: 'review', labelKey: 'steps.review', component: StepReview },
 ] as const
 
 export function createAppRouter(

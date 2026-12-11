@@ -76,7 +76,7 @@ function clear() {
       @pointerleave="end"
     ></canvas>
     <button type="button" class="usa-button usa-button--unstyled" @click="clear">
-      Clear signature
+      {{ $t('review.clear') }}
     </button>
   </div>
 </template>

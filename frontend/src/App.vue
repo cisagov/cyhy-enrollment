@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import { SubmissionError, submitEnrollment } from './api/client'
 import GovBanner from './components/GovBanner.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import StepIndicator from './components/StepIndicator.vue'
+import { OMB_CONTROL_NUMBER, OMB_EXPIRATION } from './lib/constants'
 import {
   buildSubmission,
   clearStoredDraft,
@@ -15,9 +17,9 @@ import {
   stepValidators,
   submitting,
 } from './lib/enrollment'
-import { OMB_CONTROL_NUMBER, OMB_EXPIRATION } from './lib/constants'
 import { STEPS } from './router'
 
+const { t } = useI18n({ useScope: 'global' })
 const route = useRoute()
 const router = useRouter()
 
@@ -69,9 +71,7 @@ async function submit() {
         path: e.path, message: e.message, line: e.line,
       }))
     } else {
-      serverErrors.value = [
-        { path: '', message: 'Submission failed; please try again.' },
-      ]
+      serverErrors.value = [{ path: '', message: t('validation.submitFailed') }]
     }
   } finally {
     submitting.value = false
@@ -87,18 +87,15 @@ async function submit() {
       <div class="usa-logo site-logo">
         <img class="site-seal" src="/cisa-seal.svg" alt="CISA seal" />
         <div>
-          <em class="usa-logo__text">CyHy Enrollment</em>
-          <span class="agency-name">
-            Cybersecurity and Infrastructure Security Agency
-          </span>
+          <em class="usa-logo__text">{{ t('app.title') }}</em>
+          <span class="agency-name">{{ t('app.agency') }}</span>
         </div>
       </div>
     </div>
   </header>
 
   <div class="omb-bar">
-    OMB Control No. {{ OMB_CONTROL_NUMBER }} &middot;
-    Expiration date {{ OMB_EXPIRATION }}
+    {{ t('app.omb', { number: OMB_CONTROL_NUMBER, date: OMB_EXPIRATION }) }}
   </div>
 
   <main v-if="onReceipt" class="wizard-main">
@@ -106,7 +103,7 @@ async function submit() {
   </main>
 
   <main v-else class="wizard-main">
-    <StepIndicator :steps="STEPS.map((s) => s.label)" :current="current" />
+    <StepIndicator :steps="STEPS.map((s) => t(s.labelKey))" :current="current" />
 
     <!-- novalidate: our validators own all messaging; the browser's
          built-in constraint popups (ASCII-only email, etc.) would
@@ -133,10 +130,10 @@ async function submit() {
           class="usa-button usa-button--outline"
           @click="back"
         >
-          Back
+          {{ t('app.back') }}
         </button>
         <button type="submit" class="usa-button" :disabled="submitting">
-          {{ isLast ? (submitting ? 'Submitting…' : 'Submit enrollment') : 'Next' }}
+          {{ isLast ? (submitting ? t('app.submitting') : t('app.submit')) : t('app.next') }}
         </button>
       </div>
     </form>

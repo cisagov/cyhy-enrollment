@@ -1,0 +1,269 @@
+{
+  "app": {
+    "title": "CyHy Enrollment",
+    "agency": "Cybersecurity and Infrastructure Security Agency",
+    "omb": "OMB Control No. {number} · Expiration date {date}",
+    "next": "Next",
+    "back": "Back",
+    "submit": "Submit enrollment",
+    "submitting": "Submitting…"
+  },
+  "steps": {
+    "start": "Start",
+    "organization": "Organization",
+    "services": "Services",
+    "details": "Service details",
+    "review": "Review & sign"
+  },
+  "banner": {
+    "official": "An official website of the United States government",
+    "how": "Here's how you know",
+    "dotgovTitle": "Official websites use .gov",
+    "dotgovBody": "A {gov} website belongs to an official government organization in the United States.",
+    "httpsTitle": "Secure .gov websites use HTTPS",
+    "httpsBody": "A {lock} or {https} means you've safely connected to the .gov website. Share sensitive information only on official, secure websites."
+  },
+  "footer": {
+    "domain": "cyhy-enrollment (development)",
+    "official": "An official website of the",
+    "agencyLink": "Cybersecurity and Infrastructure Security Agency",
+    "links": {
+      "about": "About CISA",
+      "accessibility": "Accessibility",
+      "foia": "FOIA requests",
+      "nofear": "No FEAR Act data",
+      "oig": "Office of Inspector General",
+      "privacy": "Privacy policy"
+    },
+    "usagov": "Looking for U.S. government information and services?",
+    "usagovLink": "Visit USA.gov"
+  },
+  "start": {
+    "title": "Enroll in Cyber Hygiene",
+    "intro": "Request CISA's no-cost Cyber Hygiene scanning services for your organization.",
+    "expectTitle": "What to expect",
+    "expectBody": "Enrollment is five short steps and takes about 5–10 minutes. You will identify your organization, choose scanning services, list the internet-facing assets to scan, and sign a service acceptance letter. After you submit, CISA reviews the enrollment and follows up by email before any scanning begins.",
+    "readyTitle": "What to have ready",
+    "ready": [
+      "Your contact information, using your organizational email address",
+      "Your organization's details and headquarters address",
+      "Technical point of contact name(s), email, and phone",
+      "Public IP addresses or ranges for vulnerability scanning",
+      "Public web application URLs and domains, if requesting those services"
+    ],
+    "yourInfo": "Your information",
+    "yourInfoHint": "You are the point of contact for this enrollment. Use your organizational email address.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "phone": "Phone number",
+    "authTitle": "Authorization",
+    "attestation": "I confirm that I am authorized to enroll this organization in CISA Cyber Hygiene services and that the information I provide is accurate to the best of my knowledge.",
+    "authHelp": "Not sure whether you are authorized? See the {link}, or share this page's address with the person in your organization who is.",
+    "authHelpLink": "Cyber Hygiene services overview"
+  },
+  "org": {
+    "title": "Organization profile",
+    "identityTitle": "Organization identity",
+    "name": "Organization name",
+    "website": "Organization website",
+    "employees": "Number of employees",
+    "segment": "Customer segment",
+    "select": "Select",
+    "hqTitle": "Headquarters location",
+    "hqHint": "Provide your organization's primary business address, not your personal work location.",
+    "line1": "Address line 1",
+    "line2": "Address line 2",
+    "city": "City",
+    "county": "County",
+    "state": "State / territory",
+    "zip": "ZIP / postal code",
+    "country": "Country",
+    "sectorTitle": "Critical infrastructure sector",
+    "sectorHint": "Choose the sector that best matches your organization's primary mission.",
+    "otherLabel": "Describe your sector"
+  },
+  "servicesPage": {
+    "title": "Service selection",
+    "intro": "CISA recommends enrolling in all scanning services your organization is eligible for. Select at least one.",
+    "new": "NEW",
+    "dsHidden": "Domain Scanning is shown only to eligible organizations (based on sector and customer segment)."
+  },
+  "details": {
+    "title": "Service details",
+    "verify": "Verify format",
+    "verifyOk": "✓ {n} asset looks valid. | ✓ {n} assets look valid.",
+    "line": "Line {n}: {msg}",
+    "scanLegend": "When should scans begin?",
+    "rightAway": "Right away",
+    "specificDate": "Specific date",
+    "scanDateAria": "Scan start date",
+    "pocTitle": "Technical points of contact",
+    "pocHint": "Who CISA coordinates with for service delivery (up to 3). A technical POC does not receive reports unless also listed for report distribution.",
+    "poc": "POC {n}",
+    "useMyInfo": "Use my information",
+    "remove": "Remove",
+    "jobTitle": "Job title",
+    "appliesTo": "Applies to",
+    "appliesToSingle": "Applies to {service}",
+    "addPoc": "+ Add POC",
+    "distroTitle": "Report distribution",
+    "distroHint": "Reports are delivered to a single address; we recommend a distribution list. This address applies to all selected services.",
+    "distroEmail": "Distribution email",
+    "pwdLegend": "How should report passwords be delivered?"
+  },
+  "review": {
+    "title": "Review & sign",
+    "warning": "Review carefully: changes cannot be made here after submission. To change a submitted enrollment, contact CyHy support.",
+    "letterTitle": "Acceptance letter",
+    "sections": {
+      "you": "Your information",
+      "org": "Organization",
+      "contacts": "Contacts"
+    },
+    "rows": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "website": "Website",
+      "employees": "Employees",
+      "segment": "Segment",
+      "sector": "Sector",
+      "hq": "HQ address",
+      "scanStart": "Scan start",
+      "assets": "Assets",
+      "tpoc": "Technical POC {n}",
+      "distro": "Distribution email",
+      "pwd": "Password delivery"
+    },
+    "signTitle": "Sign",
+    "signHint": "Your signature executes the acceptance letter above on behalf of your organization.",
+    "signature": "Signature",
+    "typed": "Typed",
+    "drawn": "Drawn",
+    "fullLegalName": "Full legal name",
+    "clear": "Clear signature"
+  },
+  "confirm": {
+    "received": "Enrollment received",
+    "refIs": "Your reference number:",
+    "keep": "Keep this number — it is how you reference this enrollment when contacting CISA.",
+    "nextTitle": "What happens next",
+    "review": "CISA reviews your enrollment; services typically begin within three business days of completed sign-up.",
+    "reports": "Your first reports arrive within about two weeks of the scanning start date. Report passwords are delivered separately through the delivery method you selected.",
+    "contact": "Questions? Contact {email} and include your reference number."
+  },
+  "letter": {
+    "intro": "The organization identified in this enrollment (\"the Organization\") requests CISA's technical assistance to detect vulnerabilities and configuration issues through the Cyber Hygiene services selected in this enrollment, and agrees to the following:",
+    "terms": [
+      "The Organization has authority to authorize scanning and evaluation of the public-facing networks, systems, and domains submitted in this enrollment, and authorizes CISA to conduct such scanning;",
+      "The Organization agrees to promptly update or change the information used to identify the assets to be scanned pursuant to this authorization;",
+      "The Organization agrees to comply with any notification or authorization requirement that any third party operating or maintaining its public-facing assets may impose on external vulnerability scanning, and to request modification of scanning if external scanning of those resources is later prohibited;",
+      "The Organization accepts that, while CISA will use best efforts to conduct scans in a way that minimizes risk, scanning activity creates some risk of degradation in performance to the Organization's systems and networks;",
+      "The Organization agrees that CISA may share gathered data with other federal agencies with cybersecurity responsibilities, with the Multi-State Information Sharing and Analysis Center, and with the Election Infrastructure Information Sharing and Analysis Center;",
+      "The Organization accepts that CISA may modify or discontinue the service at any time;",
+      "The Organization acknowledges that use of the service is governed exclusively by federal law and that CISA provides no warranties of any kind, including that scanning may detect only a limited range of vulnerabilities or configuration issues and that there is no guarantee that all issues present will be detected;",
+      "The Organization accepts that, at CISA's sole discretion, CISA may suspend or terminate the service."
+    ],
+    "closing": "By signing below, the undersigned certifies that they are authorized to make these certifications on the Organization's behalf."
+  },
+  "options": {
+    "sizes": {
+      "1-49": "1-49",
+      "50-249": "50-249",
+      "250-999": "250-999",
+      "1000-4999": "1,000-4,999",
+      "5000+": "5,000+"
+    },
+    "segments": {
+      "FEDERAL": "Federal Government",
+      "STATE": "State Government",
+      "LOCAL": "Local Government",
+      "TRIBAL": "Tribal Government",
+      "TERRITORIAL": "Territorial Government",
+      "PRIVATE": "Private Sector"
+    },
+    "sectorGroups": {
+      "government": "Government & Public Services",
+      "physical": "Physical Infrastructure",
+      "industrial": "Industrial & Energy",
+      "digital": "Digital & Communications",
+      "lifeline": "Lifeline Services",
+      "additional": "Additional Options"
+    },
+    "sectors": {
+      "election-infrastructure": "Election Infrastructure",
+      "emergency-services": "Emergency Services",
+      "government-facilities": "Government Facilities",
+      "nuclear": "Nuclear Reactors, Materials, & Waste",
+      "commercial-facilities": "Commercial Facilities",
+      "dams": "Dams",
+      "transportation-systems": "Transportation Systems",
+      "water-wastewater": "Water & Wastewater Systems",
+      "chemical": "Chemical",
+      "critical-manufacturing": "Critical Manufacturing",
+      "defense-industrial-base": "Defense Industrial Base",
+      "energy": "Energy",
+      "communications": "Communications",
+      "information-technology": "Information Technology",
+      "financial-services": "Financial Services",
+      "food-agriculture": "Food & Agriculture",
+      "healthcare-public-health": "Healthcare & Public Health",
+      "other": "Other"
+    },
+    "services": {
+      "VS": {
+        "label": "Vulnerability Scanning",
+        "description": "Recurring scans of your public-facing networks for known vulnerabilities.",
+        "assetLabel": "Public-facing networks (IPv4 or IPv6)",
+        "assetHint": "CIDR (198.51.100.0/24, 2600:1f18::/32), range (198.51.100.1-198.51.100.200), or single IP -- one per line or comma-separated."
+      },
+      "WAS": {
+        "label": "Web Application Scanning",
+        "description": "Scans of your publicly accessible web applications for common flaws.",
+        "assetLabel": "Public web applications",
+        "assetHint": "Full URLs, e.g. https://portal.agency.gov -- one per line."
+      },
+      "DS": {
+        "label": "Domain Scanning",
+        "description": "DNS enumeration and scanning of your public domains. Requires Vulnerability Scanning; available to eligible organizations.",
+        "assetLabel": "Public domains",
+        "assetHint": "Bare domains without http(s)://, e.g. agency.gov -- one per line."
+      }
+    },
+    "passwordDelivery": {
+      "technical_poc_email": "Technical point of contact email",
+      "distribution_email": "Distribution email"
+    }
+  },
+  "validation": {
+    "attestation": "Confirm the authorization statement.",
+    "yourName": "Enter your first and last name.",
+    "email": "Enter a valid email address.",
+    "phone": "Enter a phone number as 555-555-0100.",
+    "orgName": "Enter the organization name.",
+    "website": "Enter the website as a full URL (https://...).",
+    "size": "Select the number of employees.",
+    "segment": "Select a customer segment.",
+    "address": "Complete the headquarters address.",
+    "sector": "Select a critical infrastructure sector.",
+    "sectorOther": "Describe your sector when selecting Other.",
+    "serviceMin": "Select at least one service.",
+    "dsEligible": "This organization is not eligible for Domain Scanning.",
+    "assetsRequired": "{service}: enter at least one asset.",
+    "assetErrors": "{service}: fix {n} asset format error. | {service}: fix {n} asset format errors.",
+    "scanDate": "{service}: pick a start date between today and one month out.",
+    "pocMin": "Add at least one technical point of contact.",
+    "pocWho": "Technical POC {n}",
+    "pocName": "{who}: enter a name.",
+    "pocEmail": "{who}: enter a valid email.",
+    "pocPhone": "{who}: enter a phone as 555-555-0100.",
+    "pocService": "{who}: assign at least one service.",
+    "pocCover": "No technical POC covers {service}.",
+    "distro": "Enter a valid distribution email address.",
+    "pwd": "Choose how report passwords should be delivered.",
+    "signTyped": "Type your full legal name to sign.",
+    "signDrawn": "Draw your signature to sign.",
+    "submitFailed": "Submission failed; please try again."
+  }
+}

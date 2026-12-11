@@ -111,6 +111,7 @@ describe('label lookups', () => {
     expect(c.employeeSizeLabelOf('1000-4999')).toBe('1,000-4,999')
     expect(c.sectorLabelOf('commercial-facilities')).toBe('Commercial Facilities')
     expect(c.sectorLabelOf('unknown-id')).toBe('unknown-id')
-    expect(c.PASSWORD_DELIVERY_LABELS.distribution_email).toBe('Distribution email')
+    expect(c.passwordDeliveryLabelOf('distribution_email')).toBe('Distribution email')
+    expect(c.serviceLabelOf('VS')).toBe('Vulnerability Scanning')
   })
 })

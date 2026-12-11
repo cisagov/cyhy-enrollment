@@ -1,39 +1,40 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import {
-  ACCEPTANCE_LETTER,
-  PASSWORD_DELIVERY_LABELS,
-  SERVICES,
   employeeSizeLabelOf,
+  passwordDeliveryLabelOf,
   sectorLabelOf,
   segmentLabelOf,
+  serviceLabelOf,
 } from '../../lib/constants'
 import { draft, serverErrors } from '../../lib/enrollment'
 import SignaturePad from '../SignaturePad.vue'
 
+const { t, tm, rt } = useI18n({ useScope: 'global' })
 const uid = useId()
 const open = ref<string>('')
 const sections = computed(() => [
   {
     id: 'submitter',
-    title: 'Your information',
+    title: t('review.sections.you'),
     rows: [
-      ['Name', `${draft.submitter.firstName} ${draft.submitter.lastName}`],
-      ['Email', draft.submitter.email],
-      ['Phone', draft.submitter.phone],
+      [t('review.rows.name'), `${draft.submitter.firstName} ${draft.submitter.lastName}`],
+      [t('review.rows.email'), draft.submitter.email],
+      [t('review.rows.phone'), draft.submitter.phone],
     ],
   },
   {
     id: 'organization',
-    title: 'Organization',
+    title: t('review.sections.org'),
     rows: [
-      ['Name', draft.organization.name],
-      ['Website', draft.organization.website],
-      ['Employees', employeeSizeLabelOf(draft.organization.employeeSize)],
-      ['Segment', segmentLabelOf(draft.organization.customerSegment)],
+      [t('review.rows.name'), draft.organization.name],
+      [t('review.rows.website'), draft.organization.website],
+      [t('review.rows.employees'), employeeSizeLabelOf(draft.organization.employeeSize)],
+      [t('review.rows.segment'), segmentLabelOf(draft.organization.customerSegment)],
       [
-        'Sector',
+        t('review.rows.sector'),
         sectorLabelOf(draft.organization.sector) +
           (draft.organization.sector === 'other' &&
           draft.organization.sectorOtherDescription
@@ -41,7 +42,7 @@ const sections = computed(() => [
             : ''),
       ],
       [
-        'HQ address',
+        t('review.rows.hq'),
         [
           draft.organization.address.line1,
           draft.organization.address.city,
@@ -53,31 +54,27 @@ const sections = computed(() => [
   },
   ...draft.selectedServices.map((id) => ({
     id: `svc-${id}`,
-    title: SERVICES.find((s) => s.id === id)!.label,
+    title: serviceLabelOf(id),
     rows: [
       [
-        'Scan start',
+        t('review.rows.scanStart'),
         draft.details[id].scanOption === 'right_away'
-          ? 'Right away'
+          ? t('details.rightAway')
           : draft.details[id].scanDate,
       ],
-      ['Assets', draft.details[id].assetsRaw],
+      [t('review.rows.assets'), draft.details[id].assetsRaw],
     ] as Array<[string, string]>,
   })),
   {
     id: 'contacts',
-    title: 'Contacts',
+    title: t('review.sections.contacts'),
     rows: [
       ...draft.technicalPocs.map((p, i): [string, string] => [
-        `Technical POC ${i + 1}`,
+        t('review.rows.tpoc', { n: i + 1 }),
         `${p.firstName} ${p.lastName} <${p.email}> (${p.appliesTo.join(', ')})`,
       ]),
-      ['Distribution email', draft.distributionEmail],
-      [
-        'Password delivery',
-        PASSWORD_DELIVERY_LABELS[draft.passwordDeliveryMethod] ??
-          draft.passwordDeliveryMethod,
-      ],
+      [t('review.rows.distro'), draft.distributionEmail],
+      [t('review.rows.pwd'), passwordDeliveryLabelOf(draft.passwordDeliveryMethod)],
     ],
   },
 ])
@@ -85,26 +82,21 @@ const sections = computed(() => [
 
 <template>
   <section>
-    <h2>Review &amp; sign</h2>
+    <h2>{{ t('review.title') }}</h2>
     <div class="usa-alert usa-alert--warning usa-alert--slim">
       <div class="usa-alert__body">
-        <p class="usa-alert__text">
-          Review carefully: changes cannot be made here after submission.
-          To change a submitted enrollment, contact CyHy support.
-        </p>
+        <p class="usa-alert__text">{{ t('review.warning') }}</p>
       </div>
     </div>
 
     <div class="card">
-      <h3>Acceptance letter</h3>
+      <h3>{{ t('review.letterTitle') }}</h3>
       <div class="letter usa-prose">
-        <p>{{ ACCEPTANCE_LETTER.intro }}</p>
+        <p>{{ t('letter.intro') }}</p>
         <ul>
-          <li v-for="(term, i) in ACCEPTANCE_LETTER.terms" :key="i">
-            {{ term }}
-          </li>
+          <li v-for="(term, i) in tm('letter.terms')" :key="i">{{ rt(term) }}</li>
         </ul>
-        <p>{{ ACCEPTANCE_LETTER.closing }}</p>
+        <p>{{ t('letter.closing') }}</p>
       </div>
     </div>
 
@@ -132,14 +124,11 @@ const sections = computed(() => [
     </div>
 
     <div class="card">
-      <h3>Sign</h3>
-      <p class="usa-hint">
-        Your signature executes the acceptance letter above on behalf of
-        your organization.
-      </p>
+      <h3>{{ t('review.signTitle') }}</h3>
+      <p class="usa-hint">{{ t('review.signHint') }}</p>
       <fieldset class="usa-fieldset">
         <legend class="usa-legend">
-          Signature
+          {{ t('review.signature') }}
           <abbr title="required" class="usa-hint usa-hint--required">*</abbr>
         </legend>
         <div class="usa-radio checkbox-inline">
@@ -151,7 +140,9 @@ const sections = computed(() => [
             value="typed"
             name="sig"
           />
-          <label class="usa-radio__label" :for="`${uid}-sig-typed`">Typed</label>
+          <label class="usa-radio__label" :for="`${uid}-sig-typed`">
+            {{ t('review.typed') }}
+          </label>
         </div>
         <div class="usa-radio checkbox-inline">
           <input
@@ -162,12 +153,14 @@ const sections = computed(() => [
             value="drawn"
             name="sig"
           />
-          <label class="usa-radio__label" :for="`${uid}-sig-drawn`">Drawn</label>
+          <label class="usa-radio__label" :for="`${uid}-sig-drawn`">
+            {{ t('review.drawn') }}
+          </label>
         </div>
       </fieldset>
       <div v-if="draft.signature.method === 'typed'" class="usa-form-group">
         <label class="usa-label" :for="`${uid}-sig-name`">
-          Full legal name
+          {{ t('review.fullLegalName') }}
           <abbr title="required" class="usa-hint usa-hint--required">*</abbr>
         </label>
         <input :id="`${uid}-sig-name`" v-model="draft.signature.typedName" class="usa-input" type="text" />

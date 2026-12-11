@@ -5,14 +5,16 @@
 import { computed, reactive, ref, watch } from 'vue'
 
 import type { EnrollmentReceipt, EnrollmentSubmission } from '../api/client'
+import { t } from '../i18n'
 import { parseAssets } from './assetValidation'
 import {
   ACCEPTANCE_LETTER_VERSION,
   ATTESTATION_VERSION,
   DS_ELIGIBLE_SEGMENTS,
-  LIFELINE_GROUP,
+  LIFELINE_GROUP_ID,
   SERVICES,
   sectorGroupOf,
+  serviceLabelOf,
   type ServiceId,
 } from './constants'
 
@@ -121,7 +123,7 @@ export function clearStoredDraft() {
 
 export const dsEligible = computed(
   () =>
-    sectorGroupOf(draft.organization.sector) === LIFELINE_GROUP ||
+    sectorGroupOf(draft.organization.sector) === LIFELINE_GROUP_ID ||
     DS_ELIGIBLE_SEGMENTS.has(draft.organization.customerSegment),
 )
 
@@ -165,35 +167,36 @@ export function scanDateBounds(): { min: string; max: string } {
 export function validateStart(): string[] {
   const e: string[] = []
   const s = draft.submitter
-  if (!draft.attestationConfirmed) e.push('Confirm the authorization statement.')
-  if (!s.firstName.trim() || !s.lastName.trim()) e.push('Enter your first and last name.')
-  if (!EMAIL_RE.test(s.email)) e.push('Enter a valid email address.')
-  if (!PHONE_RE.test(s.phone)) e.push('Enter a phone number as 555-555-0100.')
+  if (!draft.attestationConfirmed) e.push(t('validation.attestation'))
+  if (!s.firstName.trim() || !s.lastName.trim())
+    e.push(t('validation.yourName'))
+  if (!EMAIL_RE.test(s.email)) e.push(t('validation.email'))
+  if (!PHONE_RE.test(s.phone)) e.push(t('validation.phone'))
   return e
 }
 
 export function validateOrganization(): string[] {
   const e: string[] = []
   const o = draft.organization
-  if (!o.name.trim()) e.push('Enter the organization name.')
-  if (!URL_RE.test(o.website)) e.push('Enter the website as a full URL (https://...).')
-  if (!o.employeeSize) e.push('Select an employee size.')
-  if (!o.customerSegment) e.push('Select a customer segment.')
+  if (!o.name.trim()) e.push(t('validation.orgName'))
+  if (!URL_RE.test(o.website)) e.push(t('validation.website'))
+  if (!o.employeeSize) e.push(t('validation.size'))
+  if (!o.customerSegment) e.push(t('validation.segment'))
   const a = o.address
   if (!a.line1.trim() || !a.city.trim() || !a.county.trim() ||
       !a.stateTerritory.trim() || !a.zipPostal.trim() || !a.country.trim())
-    e.push('Complete the headquarters address.')
-  if (!o.sector) e.push('Select a critical infrastructure sector.')
+    e.push(t('validation.address'))
+  if (!o.sector) e.push(t('validation.sector'))
   if (o.sector === 'other' && !o.sectorOtherDescription.trim())
-    e.push('Describe your sector when selecting Other.')
+    e.push(t('validation.sectorOther'))
   return e
 }
 
 export function validateServices(): string[] {
   const e: string[] = []
-  if (draft.selectedServices.length === 0) e.push('Select at least one service.')
+  if (draft.selectedServices.length === 0) e.push(t('validation.serviceMin'))
   if (draft.selectedServices.includes('DS') && !dsEligible.value)
-    e.push('This organization is not eligible for Domain Scanning.')
+    e.push(t('validation.dsEligible'))
   return e
 }
 
@@ -201,34 +204,37 @@ export function validateDetails(): string[] {
   const e: string[] = []
   for (const id of draft.selectedServices) {
     const meta = SERVICES.find((s) => s.id === id)!
+    const service = serviceLabelOf(id)
     const d = draft.details[id]
     const { entries, errors } = parseAssets(meta.assetKind, d.assetsRaw)
     if (!d.assetsRaw.trim() || entries.length === 0)
-      e.push(`${meta.label}: enter at least one asset.`)
+      e.push(t('validation.assetsRequired', { service }))
     if (errors.length > 0)
-      e.push(`${meta.label}: fix ${errors.length} asset format error(s).`)
+      e.push(
+        t('validation.assetErrors', { service, n: errors.length }, errors.length),
+      )
     if (d.scanOption === 'specific_date') {
       const { min, max } = scanDateBounds()
       if (!d.scanDate || d.scanDate < min || d.scanDate > max)
-        e.push(`${meta.label}: pick a start date between today and one month out.`)
+        e.push(t('validation.scanDate', { service }))
     }
   }
   const pocs = draft.technicalPocs
-  if (pocs.length === 0) e.push('Add at least one technical point of contact.')
+  if (pocs.length === 0) e.push(t('validation.pocMin'))
   for (const [i, p] of pocs.entries()) {
-    const who = `Technical POC ${i + 1}`
-    if (!p.firstName.trim() || !p.lastName.trim()) e.push(`${who}: enter a name.`)
-    if (!EMAIL_RE.test(p.email)) e.push(`${who}: enter a valid email.`)
-    if (!PHONE_RE.test(p.phone)) e.push(`${who}: enter a phone as 555-555-0100.`)
-    if (p.appliesTo.length === 0) e.push(`${who}: assign at least one service.`)
+    const who = t('validation.pocWho', { n: i + 1 })
+    if (!p.firstName.trim() || !p.lastName.trim())
+      e.push(t('validation.pocName', { who }))
+    if (!EMAIL_RE.test(p.email)) e.push(t('validation.pocEmail', { who }))
+    if (!PHONE_RE.test(p.phone)) e.push(t('validation.pocPhone', { who }))
+    if (p.appliesTo.length === 0) e.push(t('validation.pocService', { who }))
   }
   const covered = new Set(pocs.flatMap((p) => p.appliesTo))
   for (const id of draft.selectedServices)
-    if (!covered.has(id)) e.push(`No technical POC covers ${id}.`)
-  if (!EMAIL_RE.test(draft.distributionEmail))
-    e.push('Enter a valid distribution email address.')
-  if (!draft.passwordDeliveryMethod)
-    e.push('Choose how report passwords should be delivered.')
+    if (!covered.has(id))
+      e.push(t('validation.pocCover', { service: serviceLabelOf(id) }))
+  if (!EMAIL_RE.test(draft.distributionEmail)) e.push(t('validation.distro'))
+  if (!draft.passwordDeliveryMethod) e.push(t('validation.pwd'))
   return e
 }
 
@@ -256,8 +262,8 @@ export function validateSignature(): string[] {
   const e: string[] = []
   const s = draft.signature
   if (s.method === 'typed' && !s.typedName.trim())
-    e.push('Type your full legal name to sign.')
-  if (s.method === 'drawn' && !s.drawnData) e.push('Draw your signature to sign.')
+    e.push(t('validation.signTyped'))
+  if (s.method === 'drawn' && !s.drawnData) e.push(t('validation.signDrawn'))
   return e
 }
 

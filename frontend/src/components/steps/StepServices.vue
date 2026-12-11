@@ -1,19 +1,18 @@
 <script setup lang="ts">
 import { useId } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { SERVICES } from '../../lib/constants'
 import { draft, dsEligible, toggleService } from '../../lib/enrollment'
 
+const { t } = useI18n({ useScope: 'global' })
 const uid = useId()
 </script>
 
 <template>
   <section>
-    <h2>Service selection</h2>
-    <p>
-      CISA recommends enrolling in all scanning services your organization
-      is eligible for. Select at least one.
-    </p>
+    <h2>{{ t('servicesPage.title') }}</h2>
+    <p>{{ t('servicesPage.intro') }}</p>
     <template v-for="s in SERVICES" :key="s.id">
       <div v-if="s.id !== 'DS' || dsEligible" class="usa-checkbox">
         <input
@@ -24,15 +23,16 @@ const uid = useId()
           @change="toggleService(s.id)"
         />
         <label class="usa-checkbox__label" :for="`${uid}-${s.id}`">
-          {{ s.label }}
-          <span v-if="s.id === 'DS'" class="usa-tag usa-tag--new">NEW</span>
-          <span class="usa-checkbox__label-description">{{ s.description }}</span>
+          {{ t(`options.services.${s.id}.label`) }}
+          <span v-if="s.id === 'DS'" class="usa-tag usa-tag--new">
+            {{ t('servicesPage.new') }}
+          </span>
+          <span class="usa-checkbox__label-description">
+            {{ t(`options.services.${s.id}.description`) }}
+          </span>
         </label>
       </div>
     </template>
-    <p v-if="!dsEligible" class="usa-hint">
-      Domain Scanning is shown only to eligible organizations (based on
-      sector and customer segment).
-    </p>
+    <p v-if="!dsEligible" class="usa-hint">{{ t('servicesPage.dsHidden') }}</p>
   </section>
 </template>

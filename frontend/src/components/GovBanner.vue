@@ -2,16 +2,15 @@
 // Official government banner with the "Here's how you know" disclosure
 // (pending federal website standard). Toggle is Vue-driven; no USWDS JS.
 import { ref, useId } from 'vue'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n({ useScope: 'global' })
 const open = ref(false)
 const contentId = useId()
 </script>
 
 <template>
-  <section
-    class="usa-banner"
-    aria-label="Official website of the United States government"
-  >
+  <section class="usa-banner" :aria-label="t('banner.official')">
     <div class="usa-accordion">
       <header class="usa-banner__header" :class="{ 'usa-banner__header--expanded': open }">
         <div class="usa-banner__inner">
@@ -24,10 +23,8 @@ const contentId = useId()
             />
           </div>
           <div class="grid-col-fill tablet:grid-col-auto" aria-hidden="true">
-            <p class="usa-banner__header-text">
-              An official website of the United States government
-            </p>
-            <p class="usa-banner__header-action">Here's how you know</p>
+            <p class="usa-banner__header-text">{{ t('banner.official') }}</p>
+            <p class="usa-banner__header-action">{{ t('banner.how') }}</p>
           </div>
           <button
             type="button"
@@ -36,7 +33,7 @@ const contentId = useId()
             :aria-controls="contentId"
             @click="open = !open"
           >
-            <span class="usa-banner__button-text">Here's how you know</span>
+            <span class="usa-banner__button-text">{{ t('banner.how') }}</span>
           </button>
         </div>
       </header>
@@ -52,9 +49,10 @@ const contentId = useId()
             />
             <div class="usa-media-block__body">
               <p>
-                <strong>Official websites use .gov</strong><br />
-                A <strong>.gov</strong> website belongs to an official
-                government organization in the United States.
+                <strong>{{ t('banner.dotgovTitle') }}</strong><br />
+                <i18n-t scope="global" keypath="banner.dotgovBody">
+                  <template #gov><strong>.gov</strong></template>
+                </i18n-t>
               </p>
             </div>
           </div>
@@ -68,10 +66,11 @@ const contentId = useId()
             />
             <div class="usa-media-block__body">
               <p>
-                <strong>Secure .gov websites use HTTPS</strong><br />
-                A <strong>lock</strong> or <strong>https://</strong> means
-                you've safely connected to the .gov website. Share sensitive
-                information only on official, secure websites.
+                <strong>{{ t('banner.httpsTitle') }}</strong><br />
+                <i18n-t scope="global" keypath="banner.httpsBody">
+                  <template #lock><strong>lock</strong></template>
+                  <template #https><strong>https://</strong></template>
+                </i18n-t>
               </p>
             </div>
           </div>

@@ -1,3 +1,18 @@
+<script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n({ useScope: 'global' })
+
+const LINKS: Array<[string, string]> = [
+  ['footer.links.about', 'https://www.cisa.gov/about'],
+  ['footer.links.accessibility', 'https://www.dhs.gov/accessibility'],
+  ['footer.links.foia', 'https://www.cisa.gov/foia'],
+  ['footer.links.nofear', 'https://www.cisa.gov/cisa-no-fear-act-reporting'],
+  ['footer.links.oig', 'https://www.oig.dhs.gov/'],
+  ['footer.links.privacy', 'https://www.cisa.gov/privacy-policy'],
+]
+</script>
+
 <template>
   <footer class="usa-identifier">
     <section
@@ -15,12 +30,10 @@
           </a>
         </div>
         <section class="usa-identifier__identity" aria-label="Agency description">
-          <p class="usa-identifier__identity-domain">cyhy-enrollment (development)</p>
+          <p class="usa-identifier__identity-domain">{{ t('footer.domain') }}</p>
           <p class="usa-identifier__identity-disclaimer">
-            An official website of the
-            <a href="https://www.cisa.gov/">
-              Cybersecurity and Infrastructure Security Agency
-            </a>
+            {{ t('footer.official') }}
+            <a href="https://www.cisa.gov/">{{ t('footer.agencyLink') }}</a>
           </p>
         </section>
       </div>
@@ -32,19 +45,12 @@
       <div class="usa-identifier__container">
         <ul class="usa-identifier__required-links-list">
           <li
-            v-for="[label, href] in [
-              ['About CISA', 'https://www.cisa.gov/about'],
-              ['Accessibility', 'https://www.dhs.gov/accessibility'],
-              ['FOIA requests', 'https://www.cisa.gov/foia'],
-              ['No FEAR Act data', 'https://www.cisa.gov/cisa-no-fear-act-reporting'],
-              ['Office of Inspector General', 'https://www.oig.dhs.gov/'],
-              ['Privacy policy', 'https://www.cisa.gov/privacy-policy'],
-            ]"
-            :key="label"
+            v-for="[key, href] in LINKS"
+            :key="key"
             class="usa-identifier__required-links-item"
           >
             <a :href="href" class="usa-identifier__required-link usa-link">
-              {{ label }}
+              {{ t(key) }}
             </a>
           </li>
         </ul>
@@ -56,9 +62,9 @@
     >
       <div class="usa-identifier__container">
         <div class="usa-identifier__usagov-description">
-          Looking for U.S. government information and services?
+          {{ t('footer.usagov') }}
         </div>
-        <a href="https://www.usa.gov/" class="usa-link">Visit USA.gov</a>
+        <a href="https://www.usa.gov/" class="usa-link">{{ t('footer.usagovLink') }}</a>
       </div>
     </section>
   </footer>
