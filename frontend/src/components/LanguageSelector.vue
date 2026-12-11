@@ -14,6 +14,7 @@ import {
   type Locale,
 } from '../i18n'
 
+const isPair = (LOCALES as readonly string[]).length === 2
 const open = ref(false)
 const other = computed<Locale>(
   () => LOCALES.find((l) => l !== currentLocale()) ?? 'en',
@@ -27,7 +28,7 @@ function choose(locale: Locale) {
 
 <template>
   <button
-    v-if="LOCALES.length === 2"
+    v-if="isPair"
     type="button"
     class="usa-button usa-button--unstyled"
     :lang="other"
@@ -36,7 +37,15 @@ function choose(locale: Locale) {
     {{ LOCALE_NAMES[other] }}
   </button>
 
-  <div v-else class="lang-menu">
+  <div
+    v-else
+    class="lang-menu"
+    @keydown.escape.stop="open = false"
+    @focusout="(e: FocusEvent) => {
+      const to = e.relatedTarget as Node | null
+      if (!to || !(e.currentTarget as Node).contains(to)) open = false
+    }"
+  >
     <button
       type="button"
       class="usa-button usa-button--unstyled"

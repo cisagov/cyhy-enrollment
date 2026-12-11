@@ -1,0 +1,280 @@
+{
+  "app": {
+    "title": "Inscription à CyHy",
+    "agency": "Agence de cybersécurité et de sécurité des infrastructures",
+    "htmlTitle": "Inscrivez-vous à Cyber Hygiene {'|'} CISA",
+    "metaDesc": "Inscrivez votre organisation aux services d'analyse Cyber Hygiene sans frais de la CISA : analyse des vulnérabilités, des applications Web et des domaines.",
+    "omb": "N° de contrôle OMB {number} · Date d'expiration {date}",
+    "next": "Suivant",
+    "back": "Retour",
+    "submit": "Soumettre l'inscription",
+    "submitting": "Envoi en cours…"
+  },
+  "steps": {
+    "start": "Début",
+    "organization": "Organisation",
+    "services": "Services",
+    "details": "Détails des services",
+    "review": "Vérifier et signer"
+  },
+  "banner": {
+    "official": "Un site Web officiel du gouvernement des États-Unis",
+    "how": "Voici comment le vérifier",
+    "dotgovTitle": "Les sites Web officiels utilisent .gov",
+    "dotgovBody": "Un site Web {gov} appartient à une organisation officielle du gouvernement des États-Unis.",
+    "httpsTitle": "Les sites Web .gov sécurisés utilisent HTTPS",
+    "httpsBody": "Un {lock} ou {https} signifie que vous êtes connecté(e) en toute sécurité à un site Web .gov. Ne partagez des renseignements sensibles que sur des sites Web officiels et sécurisés."
+  },
+  "footer": {
+    "domain": "cyhy-enrollment (développement)",
+    "official": "Un site Web officiel de",
+    "agencyLink": "l'Agence de cybersécurité et de sécurité des infrastructures",
+    "links": {
+      "about": "À propos de la CISA",
+      "accessibility": "Accessibilité",
+      "foia": "Demandes FOIA",
+      "nofear": "Données de la loi No FEAR",
+      "oig": "Bureau de l'inspecteur général",
+      "privacy": "Politique de confidentialité"
+    },
+    "usagov": "Vous cherchez des renseignements et des services du gouvernement des États-Unis?",
+    "usagovLink": "Visitez USA.gov"
+  },
+  "start": {
+    "title": "Inscrivez-vous à Cyber Hygiene",
+    "intro": "Demandez pour votre organisation les services d'analyse Cyber Hygiene sans frais de la CISA.",
+    "expectTitle": "À quoi s'attendre",
+    "expectBody": "L'inscription comprend cinq étapes courtes et prend de 5 à 10 minutes. Vous identifierez votre organisation, choisirez les services d'analyse, énumérerez les actifs exposés à Internet qui seront analysés et signerez une lettre d'acceptation du service. Après la soumission, la CISA examine l'inscription et fait un suivi par courriel avant de commencer toute analyse.",
+    "readyTitle": "Ce qu'il faut avoir sous la main",
+    "ready": [
+      "Vos coordonnées, avec votre adresse courriel professionnelle",
+      "Les renseignements sur votre organisation et l'adresse de son siège social",
+      "Le nom, le courriel et le téléphone du ou des contacts techniques",
+      "Les adresses ou plages IP publiques pour l'analyse des vulnérabilités",
+      "Les URL d'applications Web publiques et les domaines, si vous demandez ces services"
+    ],
+    "yourInfo": "Vos renseignements",
+    "yourInfoHint": "Vous êtes le point de contact de cette inscription. Utilisez votre adresse courriel professionnelle.",
+    "firstName": "Prénom",
+    "lastName": "Nom de famille",
+    "email": "Courriel",
+    "phone": "Numéro de téléphone",
+    "authTitle": "Autorisation",
+    "attestation": "Je confirme que je suis autorisé(e) à inscrire cette organisation aux services Cyber Hygiene de la CISA et que les renseignements que je fournis sont exacts au meilleur de ma connaissance.",
+    "authHelp": "Vous ne savez pas si vous êtes autorisé(e)? Consultez l'{link} ou partagez l'adresse de cette page avec la personne de votre organisation qui l'est.",
+    "authHelpLink": "aperçu des services Cyber Hygiene"
+  },
+  "org": {
+    "title": "Profil de l'organisation",
+    "identityTitle": "Identité de l'organisation",
+    "name": "Nom de l'organisation",
+    "website": "Site Web de l'organisation",
+    "employees": "Nombre d'employés",
+    "segment": "Segment de clientèle",
+    "select": "Sélectionnez",
+    "hqTitle": "Emplacement du siège social",
+    "hqHint": "Indiquez l'adresse principale des bureaux de votre organisation, et non votre lieu de travail personnel.",
+    "line1": "Adresse, ligne 1",
+    "line2": "Adresse, ligne 2",
+    "city": "Ville",
+    "county": "Comté",
+    "state": "État ou territoire",
+    "zip": "Code postal",
+    "country": "Pays",
+    "sectorTitle": "Secteur d'infrastructure critique",
+    "sectorHint": "Choisissez le secteur qui correspond le mieux à la mission principale de votre organisation.",
+    "otherLabel": "Décrivez votre secteur"
+  },
+  "servicesPage": {
+    "title": "Sélection des services",
+    "intro": "La CISA recommande de s'inscrire à tous les services d'analyse auxquels votre organisation est admissible. Sélectionnez-en au moins un.",
+    "new": "NOUVEAU",
+    "dsHidden": "L'Analyse des domaines n'est présentée qu'aux organisations admissibles (selon le secteur et le segment de clientèle)."
+  },
+  "details": {
+    "title": "Détails des services",
+    "verify": "Vérifier le format",
+    "verifyOk": "✓ {n} actif semble valide. | ✓ {n} actifs semblent valides.",
+    "line": "Ligne {n} : {msg}",
+    "scanLegend": "Quand les analyses doivent-elles commencer?",
+    "rightAway": "Immédiatement",
+    "specificDate": "Date précise",
+    "scanDateAria": "Date de début de l'analyse",
+    "pocTitle": "Contacts techniques",
+    "pocHint": "La ou les personnes avec qui la CISA coordonne la prestation du service (jusqu'à 3). Un contact technique ne reçoit pas les rapports à moins d'être aussi inscrit pour la distribution des rapports.",
+    "poc": "Contact {n}",
+    "useMyInfo": "Utiliser mes renseignements",
+    "remove": "Supprimer",
+    "jobTitle": "Titre du poste",
+    "appliesTo": "S'applique à",
+    "appliesToSingle": "S'applique à {service}",
+    "addPoc": "+ Ajouter un contact",
+    "distroTitle": "Distribution des rapports",
+    "distroHint": "Les rapports sont livrés à une seule adresse; nous recommandons une liste de distribution. Cette adresse s'applique à tous les services sélectionnés.",
+    "distroEmail": "Courriel de distribution",
+    "pwdLegend": "Comment les mots de passe des rapports doivent-ils être livrés?"
+  },
+  "review": {
+    "title": "Vérifier et signer",
+    "warning": "Vérifiez attentivement : aucun changement ne peut être fait ici après la soumission. Pour modifier une inscription soumise, communiquez avec l'équipe de soutien de CyHy.",
+    "letterTitle": "Lettre d'acceptation",
+    "sections": {
+      "you": "Vos renseignements",
+      "org": "Organisation",
+      "contacts": "Contacts"
+    },
+    "rows": {
+      "name": "Nom",
+      "email": "Courriel",
+      "phone": "Téléphone",
+      "website": "Site Web",
+      "employees": "Employés",
+      "segment": "Segment",
+      "sector": "Secteur",
+      "hq": "Adresse du siège",
+      "scanStart": "Début de l'analyse",
+      "assets": "Actifs",
+      "tpoc": "Contact technique {n}",
+      "distro": "Courriel de distribution",
+      "pwd": "Livraison des mots de passe"
+    },
+    "signTitle": "Signer",
+    "signHint": "Votre signature formalise la lettre d'acceptation ci-dessus au nom de votre organisation.",
+    "signature": "Signature",
+    "typed": "Tapée",
+    "drawn": "Dessinée",
+    "fullLegalName": "Nom légal complet",
+    "clear": "Effacer la signature"
+  },
+  "confirm": {
+    "received": "Inscription reçue",
+    "refIs": "Votre numéro de référence :",
+    "keep": "Conservez ce numéro; c'est ainsi que vous ferez référence à cette inscription lorsque vous communiquerez avec la CISA.",
+    "nextTitle": "Prochaines étapes",
+    "review": "La CISA examine votre inscription; les services commencent généralement dans les trois jours ouvrables suivant la fin de l'inscription.",
+    "reports": "Vos premiers rapports arrivent environ deux semaines après la date de début de l'analyse. Les mots de passe des rapports sont livrés séparément par le mode de livraison que vous avez choisi.",
+    "contact": "Des questions? Écrivez à {email} en indiquant votre numéro de référence."
+  },
+  "letter": {
+    "intro": "L'organisation identifiée dans la présente inscription (« l'Organisation ») demande l'assistance technique de la CISA pour détecter les vulnérabilités et les problèmes de configuration au moyen des services Cyber Hygiene sélectionnés dans la présente inscription, et accepte ce qui suit :",
+    "terms": [
+      "L'Organisation a le pouvoir d'autoriser l'analyse et l'évaluation des réseaux, des systèmes et des domaines accessibles au public soumis dans la présente inscription, et autorise la CISA à effectuer ces analyses;",
+      "L'Organisation s'engage à mettre à jour ou à modifier sans délai les renseignements servant à identifier les actifs à analyser en vertu de la présente autorisation;",
+      "L'Organisation s'engage à respecter toute exigence de notification ou d'autorisation que tout tiers exploitant ou maintenant ses actifs accessibles au public pourrait imposer à l'analyse externe des vulnérabilités, et à demander la modification des analyses si l'analyse externe de ces ressources est ultérieurement interdite;",
+      "L'Organisation accepte que, bien que la CISA fasse de son mieux pour effectuer les analyses de manière à réduire les risques au minimum, l'activité d'analyse comporte un certain risque de dégradation du rendement des systèmes et des réseaux de l'Organisation;",
+      "L'Organisation accepte que la CISA puisse communiquer les données recueillies à d'autres organismes fédéraux ayant des responsabilités en matière de cybersécurité, au Multi-State Information Sharing and Analysis Center et à l'Election Infrastructure Information Sharing and Analysis Center;",
+      "L'Organisation accepte que la CISA puisse modifier ou interrompre le service à tout moment;",
+      "L'Organisation reconnaît que l'utilisation du service est régie exclusivement par le droit fédéral et que la CISA n'offre aucune garantie de quelque nature que ce soit, y compris le fait que l'analyse peut ne détecter qu'une gamme limitée de vulnérabilités ou de problèmes de configuration et qu'il n'existe aucune garantie que tous les problèmes présents seront détectés;",
+      "L'Organisation accepte qu'à l'entière discrétion de la CISA, celle-ci puisse suspendre ou mettre fin au service."
+    ],
+    "closing": "En signant ci-dessous, le ou la soussigné(e) certifie être autorisé(e) à faire ces attestations au nom de l'Organisation."
+  },
+  "options": {
+    "sizes": {
+      "1-49": "1-49",
+      "50-249": "50-249",
+      "250-999": "250-999",
+      "1000-4999": "1 000-4 999",
+      "5000+": "5 000+"
+    },
+    "segments": {
+      "FEDERAL": "Gouvernement fédéral",
+      "STATE": "Gouvernement d'État",
+      "LOCAL": "Gouvernement local",
+      "TRIBAL": "Gouvernement tribal",
+      "TERRITORIAL": "Gouvernement territorial",
+      "PRIVATE": "Secteur privé"
+    },
+    "sectorGroups": {
+      "government": "Gouvernement et services publics",
+      "physical": "Infrastructures physiques",
+      "industrial": "Industrie et énergie",
+      "digital": "Numérique et communications",
+      "lifeline": "Services essentiels",
+      "additional": "Autres options"
+    },
+    "sectors": {
+      "election-infrastructure": "Infrastructures électorales",
+      "emergency-services": "Services d'urgence",
+      "government-facilities": "Installations gouvernementales",
+      "nuclear": "Réacteurs, matières et déchets nucléaires",
+      "commercial-facilities": "Installations commerciales",
+      "dams": "Barrages",
+      "transportation-systems": "Systèmes de transport",
+      "water-wastewater": "Réseaux d'eau et d'eaux usées",
+      "chemical": "Secteur chimique",
+      "critical-manufacturing": "Fabrication critique",
+      "defense-industrial-base": "Base industrielle de défense",
+      "energy": "Énergie",
+      "communications": "Communications",
+      "information-technology": "Technologies de l'information",
+      "financial-services": "Services financiers",
+      "food-agriculture": "Alimentation et agriculture",
+      "healthcare-public-health": "Santé publique et soins de santé",
+      "other": "Autre"
+    },
+    "services": {
+      "VS": {
+        "label": "Analyse des vulnérabilités",
+        "description": "Analyses récurrentes de vos réseaux accessibles au public à la recherche de vulnérabilités connues.",
+        "assetLabel": "Réseaux accessibles au public (IPv4 ou IPv6)",
+        "assetHint": "CIDR (198.51.100.0/24, 2600:1f18::/32), plage (198.51.100.1-198.51.100.200) ou IP individuelle; une par ligne ou séparées par des virgules."
+      },
+      "WAS": {
+        "label": "Analyse des applications Web",
+        "description": "Analyses de vos applications Web accessibles au public à la recherche de failles courantes.",
+        "assetLabel": "Applications Web publiques",
+        "assetHint": "URL complètes, p. ex. https://portal.agency.gov; une par ligne."
+      },
+      "DS": {
+        "label": "Analyse des domaines",
+        "description": "Énumération DNS et analyse de vos domaines publics. Nécessite l'Analyse des vulnérabilités; offerte aux organisations admissibles.",
+        "assetLabel": "Domaines publics",
+        "assetHint": "Domaines sans http(s)://, p. ex. agency.gov; un par ligne."
+      }
+    },
+    "passwordDelivery": {
+      "technical_poc_email": "Courriel du contact technique",
+      "distribution_email": "Courriel de distribution"
+    }
+  },
+  "validation": {
+    "attestation": "Confirmez la déclaration d'autorisation.",
+    "yourName": "Entrez votre prénom et votre nom de famille.",
+    "email": "Entrez une adresse courriel valide.",
+    "phone": "Entrez un numéro de téléphone au format 555-555-0100.",
+    "orgName": "Entrez le nom de l'organisation.",
+    "website": "Entrez le site Web sous forme d'URL complète (https://...).",
+    "size": "Sélectionnez le nombre d'employés.",
+    "segment": "Sélectionnez un segment de clientèle.",
+    "address": "Remplissez l'adresse du siège social.",
+    "sector": "Sélectionnez un secteur d'infrastructure critique.",
+    "sectorOther": "Décrivez votre secteur lorsque vous sélectionnez Autre.",
+    "serviceMin": "Sélectionnez au moins un service.",
+    "dsEligible": "Cette organisation n'est pas admissible à l'Analyse des domaines.",
+    "assetsRequired": "{service} : entrez au moins un actif.",
+    "assetErrors": "{service} : corrigez {n} erreur de format d'actif. | {service} : corrigez {n} erreurs de format d'actifs.",
+    "scanDate": "{service} : choisissez une date de début entre aujourd'hui et un mois à partir d'aujourd'hui.",
+    "pocMin": "Ajoutez au moins un contact technique.",
+    "pocWho": "Contact technique {n}",
+    "pocName": "{who} : entrez un nom.",
+    "pocEmail": "{who} : entrez un courriel valide.",
+    "pocPhone": "{who} : entrez un téléphone au format 555-555-0100.",
+    "pocService": "{who} : attribuez au moins un service.",
+    "pocCover": "Aucun contact technique ne couvre {service}.",
+    "distro": "Entrez un courriel de distribution valide.",
+    "pwd": "Choisissez comment les mots de passe des rapports doivent être livrés.",
+    "signTyped": "Tapez votre nom légal complet pour signer.",
+    "signDrawn": "Dessinez votre signature pour signer.",
+    "submitFailed": "L'envoi a échoué; veuillez réessayer."
+  },
+  "common": {
+    "moreInfo": "Plus d'informations"
+  },
+  "tooltips": {
+    "hq": "Ces renseignements permettent à la CISA de vérifier votre organisation et d'attribuer les services au bon secteur. Le siège social de votre organisation doit être situé aux États-Unis. Les organisations internationales doivent écrire à {email} pour connaître l'assistance offerte.",
+    "sector": "Les secteurs regroupent des organisations aux missions semblables afin que la CISA applique les bonnes configurations de service. Pour des définitions et de l'aide au classement de votre organisation, consultez la {link}.",
+    "sectorLink": "page des secteurs d'infrastructures critiques de la CISA",
+    "dsAssets": "Entrez les domaines accessibles au public que vous demandez et autorisez la CISA à utiliser pour l'énumération DNS et l'analyse des vulnérabilités. N'incluez pas https:// ni aucun autre protocole."
+  }
+}

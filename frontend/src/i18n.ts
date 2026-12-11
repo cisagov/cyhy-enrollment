@@ -2,17 +2,19 @@ import { createI18n } from 'vue-i18n'
 
 import en from './locales/en.json'
 import es from './locales/es.json'
+import fr from './locales/fr.json'
 
-// Single source of truth for all UI text. The Spanish catalog is a full
-// translation pending QA and legal review (attestation and acceptance
-// letter especially -- official text comes from CISA/OCC).
-export const LOCALES = ['en', 'es'] as const
+// Single source of truth for all UI text. The Spanish and French
+// catalogs are full translations pending QA and legal review (attestation
+// and acceptance letter especially -- official text comes from CISA/OCC).
+export const LOCALES = ['en', 'es', 'fr'] as const
 export type Locale = (typeof LOCALES)[number]
 
 /** Each language's name in itself (what its own speakers search for). */
 export const LOCALE_NAMES: Record<Locale, string> = {
   en: 'English',
   es: 'Español',
+  fr: 'Français',
 }
 
 const STORAGE_KEY = 'cyhy-locale'
@@ -25,7 +27,8 @@ function initialLocale(): Locale {
   } catch {
     // Storage unavailable (private mode, etc.): fall through.
   }
-  return navigator.language?.toLowerCase().startsWith('es') ? 'es' : 'en'
+  const lang = navigator.language?.toLowerCase() ?? ''
+  return LOCALES.find((l) => lang.startsWith(l)) ?? 'en'
 }
 
 export const i18n = createI18n({
@@ -33,7 +36,7 @@ export const i18n = createI18n({
   globalInjection: true,
   locale: typeof window === 'undefined' ? 'en' : initialLocale(),
   fallbackLocale: 'en',
-  messages: { en, es },
+  messages: { en, es, fr },
 })
 
 /** t/te usable outside component setup (validators, label lookups). */
