@@ -66,26 +66,6 @@ body {
 .next-steps { text-align: left; max-width: 36rem; margin: 1.5rem auto 0; }
 .usa-identifier__usagov-description { margin-right: 0.5rem; display: inline; }
 
-/* USWDS lays the required links out with CSS multicol, which Safari
-   balances differently from Chrome (items float mid-column). Grid
-   renders identically in every engine; column-major flow keeps
-   Chrome's visual. column-count does not apply to grid containers,
-   so the USWDS rules are neutralized without !important. */
-@media (min-width: 40em) {
-  .usa-identifier__required-links-list {
-    display: grid;
-    grid-auto-flow: column;
-    grid-template-rows: repeat(3, auto);
-    column-gap: 1.5rem;
-    justify-content: start;
-  }
-}
-@media (min-width: 64em) {
-  .usa-identifier__required-links-list {
-    grid-template-rows: repeat(2, auto);
-  }
-}
-
 .card {
   background: #fff;
   border: 1px solid #c9c9c9;
