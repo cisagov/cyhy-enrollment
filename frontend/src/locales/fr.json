@@ -176,7 +176,7 @@
   },
   "letter": {
     "subtitle": "Autorisation de mener des analyses continues des réseaux et systèmes accessibles au public",
-    "intro": "La Cybersecurity and Infrastructure Security Agency (CISA) du Department of Homeland Security (DHS), en vertu du titre XXII du Homeland Security Act (6 U.S.C. § 651 et seq., notamment 6 U.S.C. § 659), souhaite obtenir l'autorisation de {org} afin de mener des analyses continues de réseau et de vulnérabilités sur les réseaux et systèmes de {org} accessibles au public.",
+    "intro": "La Cybersecurity and Infrastructure Security Agency (CISA) du Department of Homeland Security (DHS), en vertu du titre XXII du Homeland Security Act (6 U.S.C. § 651 et seq., esp. 6 U.S.C. § 659), souhaite obtenir l'autorisation de {org} afin de mener des analyses continues de réseau et de vulnérabilités sur les réseaux et systèmes de {org} accessibles au public.",
     "goalsLead": "Les objectifs de ces activités sont les suivants :",
     "goals": [
       "Cataloguer les réseaux et systèmes de votre organisation accessibles au public, y compris les services en cours d'exécution et leurs niveaux de version et de correctifs",
@@ -190,21 +190,21 @@
     "conduct": [
       "Les activités de la CISA proviendront d'adresses IP ou d'autres identifiants qui seront communiqués à votre organisation.",
       "Les analyses seront ouvertement attribuables à la source d'analyse autorisée et devraient être détectées par les solutions de surveillance réseau de votre organisation. Des données seront envoyées vers les réseaux et systèmes de votre organisation correspondant aux adresses IP publiques, aux noms de domaine ou aux autres identifiants fournis par votre organisation aux fins d'analyse. Le processus a été conçu pour être aussi discret que possible : le calendrier, l'intensité et la fréquence ont été soigneusement planifiés afin de réduire au minimum le risque d'interruption de service.",
-      "Les activités menées au titre de la présente autorisation se limiteront à des analyses ; aucune tentative de connexion au réseau interne de votre organisation, de pénétration de ses systèmes ou de surveillance de son trafic réseau ne sera effectuée au titre de la présente autorisation.",
+      "Les activités menées au titre de la présente autorisation se limiteront à des analyses; aucune tentative de connexion au réseau interne de votre organisation, de pénétration de ses systèmes ou de surveillance de son trafic réseau ne sera effectuée au titre de la présente autorisation.",
       "Si un tiers, tel qu'un fournisseur de services infonuagiques, exploite ou maintient vos réseaux ou systèmes devant être analysés au titre de la présente autorisation, votre organisation veillera au respect de toute exigence de notification ou d'autorisation que ce tiers pourrait imposer aux services externes d'analyse des vulnérabilités. Si votre organisation est informée qu'un tel tiers interdit les analyses externes de vulnérabilités, vous en aviserez sans délai le point de contact de la CISA indiqué ci-dessous.",
-      "Les informations fournies dans la présente inscription concernant les contacts, la livraison des rapports et les actifs facilitent les activités menées au titre de la présente autorisation. Votre organisation peut mettre à jour ces informations de temps à autre, par écrit. Votre organisation doit informer sans délai la CISA de tout changement des informations d'identification utilisées pour analyser ses réseaux et systèmes au titre de la présente autorisation.",
+      "Les renseignements fournis dans la présente inscription concernant les contacts, la distribution des rapports et les actifs facilitent les activités menées au titre de la présente autorisation. Votre organisation peut mettre à jour ces renseignements de temps à autre, par écrit. Votre organisation doit informer sans délai la CISA de tout changement des renseignements servant à identifier ses réseaux et systèmes analysés au titre de la présente autorisation.",
       "La CISA reconnaît que la présente autorisation peut être retirée à tout moment, pour quelque motif que ce soit."
     ],
     "contact": "Le point de contact de la CISA pour cette activité peut être joint à l'adresse {email}. Toutes les notifications, mises à jour ou autres communications concernant la présente autorisation et toute activité connexe doivent être adressées à ce point de contact de la CISA.",
     "signLead": "En signant ci-dessous, vous acceptez ce qui suit :",
     "terms": [
-      "Vous avez le pouvoir d'autoriser l'analyse des réseaux et systèmes soumis au titre de la présente autorisation ;",
-      "Vous autorisez la CISA à mener les activités d'analyse décrites ci-dessus ;",
-      "Vous vous engagez à informer sans délai la CISA de tout changement des informations servant à identifier les réseaux et systèmes à analyser au titre de la présente autorisation ;",
-      "Vous vous engagez à respecter toute exigence de notification ou d'autorisation que tout tiers exploitant ou maintenant vos réseaux ou systèmes pourrait imposer aux services externes d'analyse des vulnérabilités, et à aviser la CISA si l'analyse externe est ultérieurement interdite ;",
-      "Vous acceptez que, bien que les équipes de la CISA fassent de leur mieux pour mener les analyses de manière à réduire au minimum les risques pour les systèmes et réseaux de votre organisation, les activités d'analyse décrites ci-dessus comportent un certain risque de dégradation des performances des systèmes et réseaux de votre organisation ;",
-      "Vous reconnaissez que la CISA n'offre aucune garantie, de quelque nature que ce soit, concernant quelque aspect que ce soit de l'assistance fournie au titre de la présente autorisation ; et",
-      "Vous êtes habilité(e) à effectuer les certifications ci-dessus au nom de votre organisation."
+      "Vous avez le pouvoir d'autoriser l'analyse des réseaux et systèmes soumis au titre de la présente autorisation;",
+      "Vous autorisez la CISA à mener les activités d'analyse décrites ci-dessus;",
+      "Vous vous engagez à informer sans délai la CISA de tout changement des renseignements servant à identifier les réseaux et systèmes à analyser au titre de la présente autorisation;",
+      "Vous vous engagez à respecter toute exigence de notification ou d'autorisation que tout tiers qui exploite ou maintient vos réseaux ou systèmes pourrait imposer aux services externes d'analyse des vulnérabilités, et à aviser la CISA si l'analyse externe est ultérieurement interdite;",
+      "Vous acceptez que, bien que les équipes de la CISA fassent de leur mieux pour mener les analyses de manière à réduire au minimum les risques pour les systèmes et réseaux de votre organisation, les activités d'analyse décrites ci-dessus comportent un certain risque de dégradation des performances des systèmes et réseaux de votre organisation;",
+      "Vous reconnaissez que la CISA n'offre aucune garantie, de quelque nature que ce soit, concernant quelque aspect que ce soit de l'assistance fournie au titre de la présente autorisation; et",
+      "Vous êtes habilité(e) à faire les attestations ci-dessus au nom de votre organisation."
     ],
     "dsTitle": "Autorisation de mener des analyses continues des domaines et des actifs énumérés",
     "dsParagraphs": [
