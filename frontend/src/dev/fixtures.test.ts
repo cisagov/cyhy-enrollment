@@ -47,11 +47,15 @@ describe('fillValid', () => {
 })
 
 describe('fillAssetErrors', () => {
-  it('salts VS and DS with parse errors but keeps some valid entries', () => {
+  it('selects all services and salts each with parse errors', () => {
     fillAssetErrors()
+    expect(draft.selectedServices).toEqual(['VS', 'WAS', 'DS'])
     const vs = parseAssets('ip', draft.details['VS'].assetsRaw)
     expect(vs.errors.length).toBeGreaterThanOrEqual(5)
     expect(vs.entries.length).toBeGreaterThanOrEqual(2)
+    const was = parseAssets('url', draft.details['WAS'].assetsRaw)
+    expect(was.errors.length).toBe(4)
+    expect(was.entries).toEqual(['https://portal.example-utility.org'])
     const ds = parseAssets('domain', draft.details['DS'].assetsRaw)
     expect(ds.errors.length).toBe(2)
     expect(ds.entries).toEqual(['example-utility.org'])

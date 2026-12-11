@@ -119,9 +119,9 @@ export function fillValid(opts: { services?: ServiceId[] } = {}) {
   }
 }
 
-/** Valid draft, then salt the VS assets with every classic mistake. */
+/** Valid draft with all services, each salted with classic mistakes. */
 export function fillAssetErrors() {
-  fillValid({ services: ['VS', 'DS'] })
+  fillValid({ services: ['VS', 'WAS', 'DS'] })
   draft.details['VS'].assetsRaw = [
     publicV4(),
     '10.0.0.1',
@@ -131,6 +131,13 @@ export function fillAssetErrors() {
     '1.1.1.9-1.1.1.1',
     'not-an-ip',
     publicV4(),
+  ].join('\n')
+  draft.details['WAS'].assetsRaw = [
+    'https://portal.example-utility.org',
+    'ftp://files.example-utility.org',
+    'https://admin:hunter2@portal.example-utility.org',
+    'https://8.8.8.8/login',
+    'https://portal.example-utility.org:99999',
   ].join('\n')
   draft.details['DS'].assetsRaw = [
     'example-utility.org',
