@@ -1,0 +1,271 @@
+{
+  "app": {
+    "title": "Inscripción CyHy",
+    "agency": "Agencia de Seguridad de Infraestructura y Ciberseguridad",
+    "htmlTitle": "Inscríbase en Cyber Hygiene {'|'} CISA",
+    "metaDesc": "Inscriba a su organización en los servicios gratuitos de escaneo Cyber Hygiene de CISA: escaneo de vulnerabilidades, de aplicaciones web y de dominios.",
+    "omb": "N.º de control OMB {number} · Fecha de vencimiento {date}",
+    "next": "Siguiente",
+    "back": "Atrás",
+    "submit": "Enviar inscripción",
+    "submitting": "Enviando…"
+  },
+  "steps": {
+    "start": "Inicio",
+    "organization": "Organización",
+    "services": "Servicios",
+    "details": "Detalles de los servicios",
+    "review": "Revisar y firmar"
+  },
+  "banner": {
+    "official": "Un sitio oficial del Gobierno de Estados Unidos",
+    "how": "Así es como usted puede verificarlo",
+    "dotgovTitle": "Los sitios web oficiales usan .gov",
+    "dotgovBody": "Un sitio web {gov} pertenece a una organización oficial del Gobierno de Estados Unidos.",
+    "httpsTitle": "Los sitios web seguros .gov usan HTTPS",
+    "httpsBody": "Un {lock} o {https} significa que usted se conectó de forma segura a un sitio web .gov. Comparta información sensible sólo en sitios web oficiales y seguros."
+  },
+  "footer": {
+    "domain": "cyhy-enrollment (desarrollo)",
+    "official": "Un sitio web oficial de la",
+    "agencyLink": "Agencia de Seguridad de Infraestructura y Ciberseguridad",
+    "links": {
+      "about": "Acerca de CISA",
+      "accessibility": "Accesibilidad",
+      "foia": "Solicitudes FOIA",
+      "nofear": "Datos de la Ley No FEAR",
+      "oig": "Oficina del Inspector General",
+      "privacy": "Política de privacidad"
+    },
+    "usagov": "¿Busca información y servicios del Gobierno de EE. UU.?",
+    "usagovLink": "Visite USA.gov"
+  },
+  "start": {
+    "title": "Inscríbase en Cyber Hygiene",
+    "intro": "Solicite los servicios gratuitos de escaneo Cyber Hygiene de CISA para su organización.",
+    "expectTitle": "Qué esperar",
+    "expectBody": "La inscripción consta de cinco pasos breves y toma entre 5 y 10 minutos. Usted identificará a su organización, elegirá los servicios de escaneo, enumerará los activos expuestos a internet que se escanearán y firmará una carta de aceptación del servicio. Después del envío, CISA revisa la inscripción y da seguimiento por correo electrónico antes de iniciar cualquier escaneo.",
+    "readyTitle": "Qué tener a mano",
+    "ready": [
+      "Su información de contacto, usando su correo electrónico institucional",
+      "Los datos de su organización y la dirección de su sede central",
+      "Nombre(s), correo electrónico y teléfono del contacto técnico",
+      "Direcciones o rangos de IP públicos para el escaneo de vulnerabilidades",
+      "URL de aplicaciones web públicas y dominios, si solicita esos servicios"
+    ],
+    "yourInfo": "Su información",
+    "yourInfoHint": "Usted es el punto de contacto de esta inscripción. Use su correo electrónico institucional.",
+    "firstName": "Nombre",
+    "lastName": "Apellido",
+    "email": "Correo electrónico",
+    "phone": "Número de teléfono",
+    "authTitle": "Autorización",
+    "attestation": "Confirmo que estoy autorizado(a) para inscribir a esta organización en los servicios Cyber Hygiene de CISA y que la información que proporciono es exacta a mi leal saber y entender.",
+    "authHelp": "¿No está seguro(a) de estar autorizado(a)? Consulte la {link} o comparta la dirección de esta página con la persona de su organización que lo esté.",
+    "authHelpLink": "descripción general de los servicios Cyber Hygiene"
+  },
+  "org": {
+    "title": "Perfil de la organización",
+    "identityTitle": "Identidad de la organización",
+    "name": "Nombre de la organización",
+    "website": "Sitio web de la organización",
+    "employees": "Número de empleados",
+    "segment": "Segmento de cliente",
+    "select": "Seleccione",
+    "hqTitle": "Ubicación de la sede central",
+    "hqHint": "Proporcione la dirección comercial principal de su organización, no su lugar de trabajo personal.",
+    "line1": "Dirección, línea 1",
+    "line2": "Dirección, línea 2",
+    "city": "Ciudad",
+    "county": "Condado",
+    "state": "Estado o territorio",
+    "zip": "Código postal",
+    "country": "País",
+    "sectorTitle": "Sector de infraestructura crítica",
+    "sectorHint": "Elija el sector que mejor corresponda a la misión principal de su organización.",
+    "otherLabel": "Describa su sector"
+  },
+  "servicesPage": {
+    "title": "Selección de servicios",
+    "intro": "CISA recomienda inscribirse en todos los servicios de escaneo para los que su organización sea elegible. Seleccione al menos uno.",
+    "new": "NUEVO",
+    "dsHidden": "El Escaneo de dominios se muestra únicamente a las organizaciones elegibles (según el sector y el segmento de cliente)."
+  },
+  "details": {
+    "title": "Detalles de los servicios",
+    "verify": "Verificar formato",
+    "verifyOk": "✓ {n} activo parece válido. | ✓ {n} activos parecen válidos.",
+    "line": "Línea {n}: {msg}",
+    "scanLegend": "¿Cuándo deben comenzar los escaneos?",
+    "rightAway": "De inmediato",
+    "specificDate": "Fecha específica",
+    "scanDateAria": "Fecha de inicio del escaneo",
+    "pocTitle": "Contactos técnicos",
+    "pocHint": "Con quién se coordina CISA para la prestación del servicio (hasta 3). Un contacto técnico no recibe informes a menos que también figure para la distribución de informes.",
+    "poc": "Contacto {n}",
+    "useMyInfo": "Usar mi información",
+    "remove": "Eliminar",
+    "jobTitle": "Cargo",
+    "appliesTo": "Se aplica a",
+    "appliesToSingle": "Se aplica a {service}",
+    "addPoc": "+ Agregar contacto",
+    "distroTitle": "Distribución de informes",
+    "distroHint": "Los informes se entregan a una sola dirección; recomendamos una lista de distribución. Esta dirección se aplica a todos los servicios seleccionados.",
+    "distroEmail": "Correo electrónico de distribución",
+    "pwdLegend": "¿Cómo deben entregarse las contraseñas de los informes?"
+  },
+  "review": {
+    "title": "Revisar y firmar",
+    "warning": "Revise con atención: aquí no se pueden hacer cambios después del envío. Para modificar una inscripción enviada, comuníquese con el soporte de CyHy.",
+    "letterTitle": "Carta de aceptación",
+    "sections": {
+      "you": "Su información",
+      "org": "Organización",
+      "contacts": "Contactos"
+    },
+    "rows": {
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "website": "Sitio web",
+      "employees": "Empleados",
+      "segment": "Segmento",
+      "sector": "Sector",
+      "hq": "Dirección de la sede",
+      "scanStart": "Inicio del escaneo",
+      "assets": "Activos",
+      "tpoc": "Contacto técnico {n}",
+      "distro": "Correo de distribución",
+      "pwd": "Entrega de contraseñas"
+    },
+    "signTitle": "Firmar",
+    "signHint": "Su firma ejecuta la carta de aceptación anterior en nombre de su organización.",
+    "signature": "Firma",
+    "typed": "Escrita",
+    "drawn": "Dibujada",
+    "fullLegalName": "Nombre legal completo",
+    "clear": "Borrar firma"
+  },
+  "confirm": {
+    "received": "Inscripción recibida",
+    "refIs": "Su número de referencia:",
+    "keep": "Guarde este número; es la forma de hacer referencia a esta inscripción cuando se comunique con CISA.",
+    "nextTitle": "Qué sucede después",
+    "review": "CISA revisa su inscripción; los servicios suelen comenzar dentro de los tres días hábiles posteriores a completar el registro.",
+    "reports": "Sus primeros informes llegan dentro de aproximadamente dos semanas a partir de la fecha de inicio del escaneo. Las contraseñas de los informes se entregan por separado a través del método de entrega que usted seleccionó.",
+    "contact": "¿Preguntas? Escriba a {email} e incluya su número de referencia."
+  },
+  "letter": {
+    "intro": "La organización identificada en esta inscripción (\"la Organización\") solicita la asistencia técnica de CISA para detectar vulnerabilidades y problemas de configuración mediante los servicios Cyber Hygiene seleccionados en esta inscripción, y acepta lo siguiente:",
+    "terms": [
+      "La Organización tiene autoridad para autorizar el escaneo y la evaluación de las redes, los sistemas y los dominios de acceso público presentados en esta inscripción, y autoriza a CISA a realizar dicho escaneo;",
+      "La Organización se compromete a actualizar o cambiar sin demora la información utilizada para identificar los activos que se escanearán conforme a esta autorización;",
+      "La Organización se compromete a cumplir con cualquier requisito de notificación o autorización que un tercero que opere o mantenga sus activos de acceso público imponga al escaneo externo de vulnerabilidades, y a solicitar la modificación del escaneo si posteriormente se prohíbe el escaneo externo de esos recursos;",
+      "La Organización acepta que, si bien CISA hará todo lo posible por realizar los escaneos de manera que se minimicen los riesgos, la actividad de escaneo conlleva cierto riesgo de degradación del rendimiento de los sistemas y las redes de la Organización;",
+      "La Organización acepta que CISA puede compartir los datos recopilados con otras agencias federales con responsabilidades en materia de ciberseguridad, con el Multi-State Information Sharing and Analysis Center y con el Election Infrastructure Information Sharing and Analysis Center;",
+      "La Organización acepta que CISA puede modificar o descontinuar el servicio en cualquier momento;",
+      "La Organización reconoce que el uso del servicio se rige exclusivamente por la ley federal y que CISA no ofrece garantías de ningún tipo, incluido que el escaneo puede detectar solo una gama limitada de vulnerabilidades o problemas de configuración y que no se garantiza la detección de todos los problemas presentes;",
+      "La Organización acepta que, a la entera discreción de CISA, CISA puede suspender o terminar el servicio."
+    ],
+    "closing": "Al firmar a continuación, el abajo firmante certifica que está autorizado(a) para efectuar estas certificaciones en nombre de la Organización."
+  },
+  "options": {
+    "sizes": {
+      "1-49": "1-49",
+      "50-249": "50-249",
+      "250-999": "250-999",
+      "1000-4999": "1,000-4,999",
+      "5000+": "5,000+"
+    },
+    "segments": {
+      "FEDERAL": "Gobierno federal",
+      "STATE": "Gobierno estatal",
+      "LOCAL": "Gobierno local",
+      "TRIBAL": "Gobierno tribal",
+      "TERRITORIAL": "Gobierno territorial",
+      "PRIVATE": "Sector privado"
+    },
+    "sectorGroups": {
+      "government": "Gobierno y servicios públicos",
+      "physical": "Infraestructura física",
+      "industrial": "Industria y energía",
+      "digital": "Digital y comunicaciones",
+      "lifeline": "Servicios vitales",
+      "additional": "Opciones adicionales"
+    },
+    "sectors": {
+      "election-infrastructure": "Infraestructura electoral",
+      "emergency-services": "Servicios de emergencia",
+      "government-facilities": "Instalaciones gubernamentales",
+      "nuclear": "Reactores, materiales y residuos nucleares",
+      "commercial-facilities": "Instalaciones comerciales",
+      "dams": "Presas",
+      "transportation-systems": "Sistemas de transporte",
+      "water-wastewater": "Sistemas de agua y aguas residuales",
+      "chemical": "Sector químico",
+      "critical-manufacturing": "Manufactura crítica",
+      "defense-industrial-base": "Base industrial de defensa",
+      "energy": "Energía",
+      "communications": "Comunicaciones",
+      "information-technology": "Tecnología de la información",
+      "financial-services": "Servicios financieros",
+      "food-agriculture": "Alimentación y agricultura",
+      "healthcare-public-health": "Atención médica y salud pública",
+      "other": "Otro"
+    },
+    "services": {
+      "VS": {
+        "label": "Escaneo de vulnerabilidades",
+        "description": "Escaneos recurrentes de sus redes de acceso público en busca de vulnerabilidades conocidas.",
+        "assetLabel": "Redes de acceso público (IPv4 o IPv6)",
+        "assetHint": "CIDR (198.51.100.0/24, 2600:1f18::/32), rango (198.51.100.1-198.51.100.200) o IP individual; una por línea o separadas por comas."
+      },
+      "WAS": {
+        "label": "Escaneo de aplicaciones web",
+        "description": "Escaneos de sus aplicaciones web de acceso público en busca de fallas comunes.",
+        "assetLabel": "Aplicaciones web públicas",
+        "assetHint": "URL completas, p. ej. https://portal.agency.gov; una por línea."
+      },
+      "DS": {
+        "label": "Escaneo de dominios",
+        "description": "Enumeración de DNS y escaneo de sus dominios públicos. Requiere el Escaneo de vulnerabilidades; disponible para organizaciones elegibles.",
+        "assetLabel": "Dominios públicos",
+        "assetHint": "Dominios sin http(s)://, p. ej. agency.gov; uno por línea."
+      }
+    },
+    "passwordDelivery": {
+      "technical_poc_email": "Correo electrónico del contacto técnico",
+      "distribution_email": "Correo electrónico de distribución"
+    }
+  },
+  "validation": {
+    "attestation": "Confirme la declaración de autorización.",
+    "yourName": "Escriba su nombre y apellido.",
+    "email": "Escriba un correo electrónico válido.",
+    "phone": "Escriba un número de teléfono con el formato 555-555-0100.",
+    "orgName": "Escriba el nombre de la organización.",
+    "website": "Escriba el sitio web como una URL completa (https://...).",
+    "size": "Seleccione el número de empleados.",
+    "segment": "Seleccione un segmento de cliente.",
+    "address": "Complete la dirección de la sede central.",
+    "sector": "Seleccione un sector de infraestructura crítica.",
+    "sectorOther": "Describa su sector al seleccionar Otro.",
+    "serviceMin": "Seleccione al menos un servicio.",
+    "dsEligible": "Esta organización no es elegible para el Escaneo de dominios.",
+    "assetsRequired": "{service}: ingrese al menos un activo.",
+    "assetErrors": "{service}: corrija {n} error de formato de activo. | {service}: corrija {n} errores de formato de activos.",
+    "scanDate": "{service}: elija una fecha de inicio entre hoy y un mes a partir de hoy.",
+    "pocMin": "Agregue al menos un contacto técnico.",
+    "pocWho": "Contacto técnico {n}",
+    "pocName": "{who}: escriba un nombre.",
+    "pocEmail": "{who}: escriba un correo electrónico válido.",
+    "pocPhone": "{who}: escriba un teléfono con el formato 555-555-0100.",
+    "pocService": "{who}: asigne al menos un servicio.",
+    "pocCover": "Ningún contacto técnico cubre {service}.",
+    "distro": "Escriba un correo electrónico de distribución válido.",
+    "pwd": "Elija cómo deben entregarse las contraseñas de los informes.",
+    "signTyped": "Escriba su nombre legal completo para firmar.",
+    "signDrawn": "Dibuje su firma para firmar.",
+    "submitFailed": "El envío falló; inténtelo de nuevo."
+  }
+}

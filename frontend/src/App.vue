@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import { SubmissionError, submitEnrollment } from './api/client'
+import { currentLocale, setLocale } from './i18n'
 import GovBanner from './components/GovBanner.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import StepIndicator from './components/StepIndicator.vue'
@@ -24,6 +25,9 @@ const route = useRoute()
 const router = useRouter()
 
 const current = computed(() => (route.meta.step as number | undefined) ?? 0)
+const otherLocale = computed(() =>
+  currentLocale() === 'en' ? ('es' as const) : ('en' as const),
+)
 const onReceipt = computed(() => route.name === 'submitted')
 const isLast = computed(() => current.value === STEPS.length - 1)
 const stepErrors = ref<string[]>([])
@@ -91,6 +95,14 @@ async function submit() {
           <span class="agency-name">{{ t('app.agency') }}</span>
         </div>
       </div>
+      <button
+        type="button"
+        class="usa-button usa-button--unstyled lang-toggle"
+        :lang="otherLocale"
+        @click="setLocale(otherLocale)"
+      >
+        {{ otherLocale === 'es' ? 'Español' : 'English' }}
+      </button>
     </div>
   </header>
 

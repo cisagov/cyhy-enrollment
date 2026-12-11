@@ -6,7 +6,9 @@
     "next": "Next",
     "back": "Back",
     "submit": "Submit enrollment",
-    "submitting": "Submitting…"
+    "submitting": "Submitting…",
+    "htmlTitle": "Enroll in Cyber Hygiene {'|'} CISA",
+    "metaDesc": "Enroll your organization in CISA's no-cost Cyber Hygiene scanning services: vulnerability scanning, web application scanning, and domain scanning."
   },
   "steps": {
     "start": "Start",
