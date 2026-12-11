@@ -267,5 +267,14 @@
     "signTyped": "Type your full legal name to sign.",
     "signDrawn": "Draw your signature to sign.",
     "submitFailed": "Submission failed; please try again."
+  },
+  "common": {
+    "moreInfo": "More information"
+  },
+  "tooltips": {
+    "hq": "These details let CISA verify your organization and align services to the right sector. Your organization’s headquarters must be located in the United States. International organizations should contact {email} to discuss what assistance may be available.",
+    "sector": "Sectors group organizations with similar missions so CISA can apply the right service configurations. For definitions and help mapping your organization, see the {link}.",
+    "sectorLink": "CISA Critical Infrastructure Sectors page",
+    "dsAssets": "Enter the public-facing domains you are requesting and authorizing CISA to use for DNS enumeration and vulnerability scanning. Do not include https:// or any other protocol."
   }
 }

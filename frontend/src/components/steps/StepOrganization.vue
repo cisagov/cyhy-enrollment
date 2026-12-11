@@ -14,6 +14,7 @@ import {
 } from '../../lib/constants'
 import { draft } from '../../lib/enrollment'
 import FieldInput from '../FieldInput.vue'
+import InfoTooltip from '../InfoTooltip.vue'
 
 const { t } = useI18n({ useScope: 'global' })
 const org = draft.organization
@@ -63,7 +64,16 @@ function pick(sectorId: string) {
     </div>
 
     <div class="card">
-      <h3>{{ t('org.hqTitle') }}</h3>
+      <h3>
+        {{ t('org.hqTitle') }}
+        <InfoTooltip>
+          <i18n-t scope="global" keypath="tooltips.hq">
+            <template #email>
+              <a class="usa-link" href="mailto:cisainternationalaffairs@hq.dhs.gov">cisainternationalaffairs@hq.dhs.gov</a>
+            </template>
+          </i18n-t>
+        </InfoTooltip>
+      </h3>
       <p class="usa-hint">{{ t('org.hqHint') }}</p>
       <FieldInput v-model="org.address.line1" :label="t('org.line1')" required autocomplete="address-line1" />
       <FieldInput v-model="org.address.line2" :label="t('org.line2')" autocomplete="address-line2" />
@@ -80,6 +90,13 @@ function pick(sectorId: string) {
       <h3>
         {{ t('org.sectorTitle') }}
         <abbr title="required" class="usa-hint usa-hint--required">*</abbr>
+        <InfoTooltip>
+          <i18n-t scope="global" keypath="tooltips.sector">
+            <template #link>
+              <a class="usa-link" href="https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors" target="_blank" rel="noreferrer">{{ t('tooltips.sectorLink') }}</a>
+            </template>
+          </i18n-t>
+        </InfoTooltip>
       </h3>
       <p class="usa-hint">{{ t('org.sectorHint') }}</p>
       <div class="usa-accordion usa-accordion--bordered">

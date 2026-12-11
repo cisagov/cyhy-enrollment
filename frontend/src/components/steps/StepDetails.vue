@@ -6,6 +6,7 @@ import { parseAssets, type ParseResult } from '../../lib/assetValidation'
 import { SERVICES } from '../../lib/constants'
 import { draft, scanDateBounds } from '../../lib/enrollment'
 import FieldInput from '../FieldInput.vue'
+import InfoTooltip from '../InfoTooltip.vue'
 
 const { t } = useI18n({ useScope: 'global' })
 const uid = useId()
@@ -55,6 +56,7 @@ function useMyInfo(i: number) {
         <label class="usa-label" :for="`${uid}-assets-${s.id}`">
           {{ t(`options.services.${s.id}.assetLabel`) }}
           <abbr title="required" class="usa-hint usa-hint--required">*</abbr>
+          <InfoTooltip v-if="s.id === 'DS'">{{ t('tooltips.dsAssets') }}</InfoTooltip>
         </label>
         <p class="usa-hint">{{ t(`options.services.${s.id}.assetHint`) }}</p>
         <textarea

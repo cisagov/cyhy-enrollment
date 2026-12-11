@@ -267,5 +267,14 @@
     "signTyped": "Escriba su nombre legal completo para firmar.",
     "signDrawn": "Dibuje su firma para firmar.",
     "submitFailed": "El envío falló; inténtelo de nuevo."
+  },
+  "common": {
+    "moreInfo": "Más información"
+  },
+  "tooltips": {
+    "hq": "Estos datos permiten a CISA verificar su organización y asignar los servicios al sector correcto. La sede central de su organización debe estar ubicada en Estados Unidos. Las organizaciones internacionales deben escribir a {email} para conocer la asistencia disponible.",
+    "sector": "Los sectores agrupan organizaciones con misiones similares para que CISA aplique las configuraciones de servicio adecuadas. Para ver definiciones y orientación sobre cómo clasificar su organización, consulte la {link}.",
+    "sectorLink": "página de sectores de infraestructura crítica de CISA",
+    "dsAssets": "Ingrese los dominios de acceso público que usted solicita y autoriza a CISA a usar para la enumeración de DNS y el escaneo de vulnerabilidades. No incluya https:// ni ningún otro protocolo."
   }
 }
