@@ -119,7 +119,17 @@
     "distroPlaceholder": "reports{'@'}organization.org",
     "v4Total": "{n} IPv4 address | {n} IPv4 addresses",
     "v6Total": "{n} IPv6 entry | {n} IPv6 entries",
-    "errorCount": "{n} format error | {n} format errors"
+    "errorCount": "{n} format error | {n} format errors",
+    "advisories": "{n} advisory | {n} advisories"
+  },
+  "assetWarnings": {
+    "duplicate": "duplicate of line {line}",
+    "containedIn": "contained within {value} (line {line})",
+    "overlaps": "overlaps {value} (line {line})",
+    "hugeV4": "very large block ({n} addresses); confirm this is intended",
+    "hugeV6": "very large IPv6 block; confirm this is intended",
+    "cdn": "{provider} CDN address space; scans would reach the CDN edge, not your systems",
+    "idnMapped": "stored as {ascii}"
   },
   "review": {
     "title": "Review & sign",

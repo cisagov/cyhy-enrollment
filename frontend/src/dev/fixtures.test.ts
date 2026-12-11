@@ -5,14 +5,19 @@
 
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { parseAssets } from '../lib/assetValidation'
+import { analyzeAssets, parseAssets, tokenizeAssets } from '../lib/assetValidation'
 import {
   buildSubmission,
   draft,
   resetDraft,
   stepValidators,
 } from '../lib/enrollment'
-import { fillAssetErrors, fillHuge, fillValid } from './fixtures'
+import {
+  fillAssetErrors,
+  fillAssetWarnings,
+  fillHuge,
+  fillValid,
+} from './fixtures'
 
 const allErrors = () => stepValidators.flatMap((v) => v())
 
@@ -69,6 +74,22 @@ describe('fillAssetErrors', () => {
     expect(stepValidators[1]()).toEqual([])
     expect(stepValidators[2]()).toEqual([])
     expect(stepValidators[4]()).toEqual([])
+  })
+})
+
+describe('fillAssetWarnings', () => {
+  it('passes every validator (advisories are non-blocking) yet warns everywhere', () => {
+    fillAssetWarnings()
+    expect(allErrors()).toEqual([])
+    const kinds = { VS: 'ip', WAS: 'url', DS: 'domain' } as const
+    for (const [id, kind] of Object.entries(kinds)) {
+      const warns = analyzeAssets(kind, tokenizeAssets(kind, draft.details[id as 'VS'].assetsRaw))
+      expect(warns.length, `${id} should have advisories`).toBeGreaterThan(0)
+    }
+    const vs = analyzeAssets('ip', tokenizeAssets('ip', draft.details['VS'].assetsRaw))
+    expect(vs.map((w) => w.code).sort()).toEqual([
+      'cdn', 'cdn', 'containedIn', 'duplicate', 'hugeV4',
+    ])
   })
 })
 

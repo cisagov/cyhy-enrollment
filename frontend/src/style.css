@@ -190,6 +190,7 @@ body {
 
 .asset-editor { margin-top: 0.25rem; }
 .err-summary { color: #b50909; font-weight: 600; }
+.warn-summary { color: #c05600; }
 .asset-editor--ruled { display: flex; align-items: stretch; gap: 2px; }
 .asset-editor__host { flex: 1; min-width: 0; }
 .asset-ruler {
@@ -209,4 +210,10 @@ body {
   border-radius: 1px;
   background: #b50909;
   cursor: pointer;
+}
+.asset-ruler__mark--warning {
+  background: #c05600;
+}
+.asset-ruler__mark--info {
+  background: #0076d6;
 }

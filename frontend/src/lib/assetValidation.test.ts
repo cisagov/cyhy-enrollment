@@ -147,3 +147,69 @@ describe('v4AddressCount', () => {
     expect(v4AddressCount('2600:1f18::/32')).toBeNull()
   })
 })
+
+describe('leading-zero octets (CPython parity)', () => {
+  it('rejects leading zeros everywhere an IPv4 can appear', () => {
+    expect(() => parseVsEntry('008.8.8.8')).toThrow()
+    expect(() => parseVsEntry('8.08.8.0/24')).toThrow()
+    expect(() => parseVsEntry('8.8.8.1-8.8.8.09')).toThrow()
+    expect(() => parseVsEntry('::ffff:08.8.8.8')).toThrow()
+    expect(parseVsEntry('8.8.8.8')).toBe('8.8.8.8/32')
+  })
+})
+
+describe('analyzeAssets', () => {
+  const analyze = async (kind: 'ip' | 'url' | 'domain', text: string) => {
+    const { analyzeAssets } = await import('./assetValidation')
+    return analyzeAssets(kind, tokenizeAssets(kind, text))
+  }
+
+  it('flags duplicates by normalized value, all kinds', async () => {
+    const ip = await analyze('ip', '8.8.8.8\n9.9.9.9\n8.8.8.8/32')
+    expect(ip).toMatchObject([{ index: 2, code: 'duplicate', params: { line: 1 } }])
+    const ds = await analyze('domain', 'a.org\nA.ORG')
+    expect(ds).toMatchObject([{ index: 1, code: 'duplicate' }])
+    const was = await analyze('url', 'https://a.org/x\nHTTPS://A.ORG/x')
+    expect(was).toMatchObject([{ index: 1, code: 'duplicate' }])
+  })
+
+  it('flags containment and overlap per version', async () => {
+    const w = await analyze('ip', '8.8.0.0/16\n8.8.8.0/24\n9.0.0.0-9.0.1.0\n9.0.0.255-9.0.2.0')
+    expect(w).toMatchObject([
+      { index: 1, code: 'containedIn', params: { value: '8.8.0.0/16', line: 1 } },
+      { index: 3, code: 'overlaps', params: { value: '9.0.0.0-9.0.1.0', line: 3 } },
+    ])
+    // v4 and v6 never compared against each other
+    expect(await analyze('ip', '::1:0:0/96\n8.8.8.8')).toEqual([])
+  })
+
+  it('flags very large blocks', async () => {
+    expect(await analyze('ip', '8.0.0.0/8')).toMatchObject([
+      { index: 0, code: 'hugeV4', severity: 'warning' },
+    ])
+    expect(await analyze('ip', '8.8.0.0/16')).toEqual([]) // exactly /16: fine
+    expect(await analyze('ip', '2600:1f18::/32')).toMatchObject([
+      { index: 0, code: 'hugeV6' },
+    ])
+    expect(await analyze('ip', '2600:1f18::/48')).toEqual([])
+  })
+
+  it('flags CDN edge space from the published-ranges snapshot', async () => {
+    const w = await analyze('ip', '104.16.0.1') // Cloudflare 104.16.0.0/13
+    expect(w).toMatchObject([{ index: 0, code: 'cdn', params: { provider: 'Cloudflare' } }])
+  })
+
+  it('notes IDN punycode mapping as info severity', async () => {
+    expect(await analyze('domain', 'mötorhead.com')).toMatchObject([
+      { index: 0, code: 'idnMapped', severity: 'info', params: { ascii: 'xn--mtorhead-n4a.com' } },
+    ])
+    expect(await analyze('url', 'https://mötorhead.com/tour')).toMatchObject([
+      { index: 0, code: 'idnMapped' },
+    ])
+    expect(await analyze('domain', 'plain.org')).toEqual([])
+  })
+
+  it('never warns on invalid tokens', async () => {
+    expect(await analyze('ip', 'bogus\nbogus')).toEqual([])
+  })
+})

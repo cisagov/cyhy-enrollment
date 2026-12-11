@@ -119,7 +119,17 @@
     "distroPlaceholder": "informes{'@'}organizacion.org",
     "v4Total": "{n} dirección IPv4 | {n} direcciones IPv4",
     "v6Total": "{n} entrada IPv6 | {n} entradas IPv6",
-    "errorCount": "{n} error de formato | {n} errores de formato"
+    "errorCount": "{n} error de formato | {n} errores de formato",
+    "advisories": "{n} aviso | {n} avisos"
+  },
+  "assetWarnings": {
+    "duplicate": "duplicado de la línea {line}",
+    "containedIn": "contenido dentro de {value} (línea {line})",
+    "overlaps": "se superpone con {value} (línea {line})",
+    "hugeV4": "bloque muy grande ({n} direcciones); confirme que es intencional",
+    "hugeV6": "bloque IPv6 muy grande; confirme que es intencional",
+    "cdn": "espacio de direcciones de la CDN {provider}; los escaneos llegarían al borde de la CDN, no a sus sistemas",
+    "idnMapped": "se guardará como {ascii}"
   },
   "review": {
     "title": "Revisar y firmar",

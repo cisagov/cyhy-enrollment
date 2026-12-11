@@ -146,6 +146,30 @@ export function fillAssetErrors() {
   ].join('\n')
 }
 
+/** Valid draft (passes all validators) that trips every advisory. */
+export function fillAssetWarnings() {
+  fillValid({ services: ['VS', 'WAS', 'DS'] })
+  draft.details['VS'].assetsRaw = [
+    '44.10.0.0/16', // contains the next line
+    '44.10.20.0/24',
+    '9.9.9.9',
+    '9.9.9.9/32', // duplicate of the previous (same normalized form)
+    '8.0.0.0/8', // very large block
+    '104.16.0.1', // Cloudflare edge space
+    '151.101.65.140', // Fastly edge space
+  ].join('\n')
+  draft.details['WAS'].assetsRaw = [
+    'https://portal.example-utility.org',
+    'https://portal.example-utility.org', // duplicate
+    'https://mötorhead.example/tour', // IDN note
+  ].join('\n')
+  draft.details['DS'].assetsRaw = [
+    'example-utility.org',
+    'EXAMPLE-UTILITY.ORG', // duplicate after lowercasing
+    'mötorhead.example', // IDN note
+  ].join('\n')
+}
+
 /** Valid draft with a huge VS paste; a few errors buried inside. */
 export function fillHuge(lines = 2000) {
   fillValid({ services: ['VS'] })

@@ -7,7 +7,12 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 import { clearStoredDraft, resetDraft } from '../lib/enrollment'
-import { fillAssetErrors, fillHuge, fillValid } from './fixtures'
+import {
+  fillAssetErrors,
+  fillAssetWarnings,
+  fillHuge,
+  fillValid,
+} from './fixtures'
 
 const open = ref(false)
 const router = useRouter()
@@ -41,6 +46,7 @@ function review() {
         Fill valid (all services)
       </button>
       <button type="button" @click="fillAssetErrors()">Fill asset errors</button>
+      <button type="button" @click="fillAssetWarnings()">Fill asset warnings</button>
       <button type="button" @click="fillHuge()">2000-line paste</button>
       <button type="button" @click="review">Jump to review</button>
       <button type="button" class="dev-panel__danger" @click="clear">

@@ -3,6 +3,8 @@
 // server rejects with asset_entries_mismatch. The server is authoritative;
 // this exists so "Verify Format" works without a round trip.
 
+import cdnRanges from './cdnRanges.json'
+
 export type AssetKind = 'ip' | 'url' | 'domain'
 
 export interface LineError {
@@ -29,6 +31,8 @@ const DOMAIN_RE =
 function parseIpv4(s: string): number | null {
   const m = s.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/)
   if (!m) return null
+  // CPython rejects leading-zero octets (ambiguous octal); parity.
+  if (m.slice(1).some((o) => o.length > 1 && o.startsWith('0'))) return null
   const octets = m.slice(1).map(Number)
   if (octets.some((o) => o > 255)) return null
   return ((octets[0] << 24) | (octets[1] << 16) | (octets[2] << 8) | octets[3]) >>> 0
@@ -344,6 +348,134 @@ export function tokenizeAssets(kind: AssetKind, rawText: string): AssetToken[] {
     }
   }
   return tokens
+}
+
+// ---------------------------------------------------------------------------
+// Advisory analysis: non-blocking warnings over VALID tokens. Client-only
+// advice -- the server neither computes nor stores warnings, so there is
+// no parity constraint. `code` is an i18n key under assetWarnings.*.
+// ---------------------------------------------------------------------------
+
+export interface AssetWarning {
+  index: number // index into the token array passed to analyzeAssets
+  severity: 'warning' | 'info'
+  code: string
+  params: Record<string, string | number>
+}
+
+interface Interval {
+  start: bigint
+  end: bigint
+  version: 4 | 6
+}
+
+/** Interval of a NORMALIZED VS value (CIDR, range, or published CIDR). */
+function intervalOf(value: string): Interval {
+  if (value.includes('-')) {
+    const dash = value.indexOf('-')
+    const a = parseIp(value.slice(0, dash))!
+    const b = parseIp(value.slice(dash + 1))!
+    return { start: ipValue(a), end: ipValue(b), version: a.version }
+  }
+  const slash = value.indexOf('/')
+  const ip = parseIp(slash === -1 ? value : value.slice(0, slash))!
+  const max = ip.version === 4 ? 32 : 128
+  const prefix = slash === -1 ? max : Number(value.slice(slash + 1))
+  const start = ipValue(ip)
+  return { start, end: start + (1n << BigInt(max - prefix)) - 1n, version: ip.version }
+}
+
+// Published CDN edge ranges (build-time snapshot; scripts/update-cdn-ranges.mjs).
+let cdnCache: Array<{ provider: string; iv: Interval }> | null = null
+function cdnIntervals() {
+  if (cdnCache) return cdnCache
+  cdnCache = []
+  for (const [provider, lists] of Object.entries(cdnRanges.providers))
+    for (const cidr of [...lists.v4, ...lists.v6])
+      cdnCache.push({ provider, iv: intervalOf(cidr) })
+  return cdnCache
+}
+
+const HUGE_V4 = 1n << 16n // more than a /16
+const HUGE_V6 = 1n << 80n // more than a /48
+
+/**
+ * Advisory warnings for a token list: duplicates (all kinds), IDN
+ * normalization notes (url/domain), and for IPs: very large blocks,
+ * CDN edge space, and overlap/containment between entries.
+ */
+export function analyzeAssets(kind: AssetKind, tokens: AssetToken[]): AssetWarning[] {
+  const warnings: AssetWarning[] = []
+  const firstSeen = new Map<string, number>()
+  const valid: Array<{ index: number; iv: Interval }> = []
+
+  tokens.forEach((tok, index) => {
+    if (tok.value === undefined) return
+    const prior = firstSeen.get(tok.value)
+    if (prior !== undefined) {
+      warnings.push({
+        index, severity: 'warning', code: 'duplicate',
+        params: { line: tokens[prior].line },
+      })
+      return // an exact duplicate needs no further analysis
+    }
+    firstSeen.set(tok.value, index)
+
+    if (kind !== 'ip') {
+      if (/[^\x00-\x7F]/.test(tok.raw))
+        warnings.push({
+          index, severity: 'info', code: 'idnMapped',
+          params: { ascii: tok.value },
+        })
+      return
+    }
+
+    const iv = intervalOf(tok.value)
+    const count = iv.end - iv.start + 1n
+    if (iv.version === 4 && count > HUGE_V4)
+      warnings.push({
+        index, severity: 'warning', code: 'hugeV4',
+        params: { n: Number(count).toLocaleString() },
+      })
+    else if (iv.version === 6 && count > HUGE_V6)
+      warnings.push({ index, severity: 'warning', code: 'hugeV6', params: {} })
+
+    const hit = cdnIntervals().find(
+      (c) => c.iv.version === iv.version && c.iv.start <= iv.end && iv.start <= c.iv.end,
+    )
+    if (hit)
+      warnings.push({
+        index, severity: 'warning', code: 'cdn',
+        params: { provider: hit.provider },
+      })
+
+    valid.push({ index, iv })
+  })
+
+  // Overlap/containment sweep per IP version: sorted by start, an entry
+  // that begins inside the furthest-reaching earlier interval overlaps it
+  // (containment when it also ends inside).
+  for (const version of [4, 6] as const) {
+    const sorted = valid
+      .filter((v) => v.iv.version === version)
+      .sort((a, b) => (a.iv.start < b.iv.start ? -1 : a.iv.start > b.iv.start ? 1 : 0))
+    let active: { index: number; iv: Interval } | null = null
+    for (const cur of sorted) {
+      if (active && cur.iv.start <= active.iv.end)
+        warnings.push({
+          index: cur.index,
+          severity: 'warning',
+          code: cur.iv.end <= active.iv.end ? 'containedIn' : 'overlaps',
+          params: {
+            value: tokens[active.index].value!,
+            line: tokens[active.index].line,
+          },
+        })
+      if (!active || cur.iv.end > active.iv.end) active = cur
+    }
+  }
+
+  return warnings.sort((a, b) => a.index - b.index)
 }
 
 /**

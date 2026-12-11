@@ -4,12 +4,15 @@
 // line numbers). The editor chunk is loaded lazily; until it arrives --
 // or if it never does -- a plain textarea serves as the functional
 // fallback, so the form never depends on CodeMirror to work.
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
+import { t } from '../i18n'
 import {
+  analyzeAssets,
   tokenizeAssets,
   type AssetKind,
   type AssetToken,
+  type AssetWarning,
 } from '../lib/assetValidation'
 
 const props = defineProps<{
@@ -18,7 +21,9 @@ const props = defineProps<{
   ariaLabel?: string
 }>()
 const model = defineModel<string>({ required: true })
-const emit = defineEmits<{ status: [tokens: AssetToken[]] }>()
+const emit = defineEmits<{
+  status: [tokens: AssetToken[], warnings: AssetWarning[]]
+}>()
 
 // Repeating-SVG squiggle (CodeMirror's own technique): identical in every
 // browser, unlike native wavy text-decoration. Knobs: width = period,
@@ -31,16 +36,56 @@ const squiggle = (color: string) =>
 const host = ref<HTMLElement | null>(null)
 const editorReady = ref(false)
 const tokens = ref<AssetToken[]>([])
+const warnings = ref<AssetWarning[]>([])
 const totalLines = ref(1)
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let view: any = null
 
 function report(text: string) {
   const toks = tokenizeAssets(props.kind, text)
+  const warns = analyzeAssets(props.kind, toks)
   tokens.value = toks
+  warnings.value = warns
   totalLines.value = text.split('\n').length
-  emit('status', toks)
+  emit('status', toks, warns)
+  return { toks, warns }
 }
+
+const warningText = (w: AssetWarning) => t(`assetWarnings.${w.code}`, w.params)
+
+/** Overview-ruler marks: errors (red), warnings (orange), info (blue). */
+const marks = computed(() => {
+  const out: Array<{
+    key: string
+    line: number
+    from: number
+    to: number
+    title: string
+    cls: string
+  }> = []
+  for (const tok of tokens.value)
+    if (tok.error !== undefined)
+      out.push({
+        key: `e${tok.from}`,
+        line: tok.line,
+        from: tok.from,
+        to: tok.to,
+        title: `${tok.raw}: ${tok.error}`,
+        cls: 'error',
+      })
+  for (const w of warnings.value) {
+    const tok = tokens.value[w.index]
+    out.push({
+      key: `w${tok.from}:${w.code}`,
+      line: tok.line,
+      from: tok.from,
+      to: tok.to,
+      title: `${tok.raw}: ${warningText(w)}`,
+      cls: w.severity,
+    })
+  }
+  return out
+})
 
 /** Move the cursor to a token (error-list click-jump) and focus. */
 function select(from: number, to: number) {
@@ -65,17 +110,23 @@ onMounted(async () => {
 
     const assetLinter = linter(
       (v: { state: { doc: { toString(): string } } }) => {
-        const text = v.state.doc.toString()
-        const tokens = tokenizeAssets(props.kind, text)
-        report(text)
-        return tokens
-          .filter((t) => t.error !== undefined)
-          .map((t) => ({
-            from: t.from,
-            to: t.to,
-            severity: 'error' as const,
-            message: t.error!,
-          }))
+        const { toks, warns } = report(v.state.doc.toString())
+        return [
+          ...toks
+            .filter((tok) => tok.error !== undefined)
+            .map((tok) => ({
+              from: tok.from,
+              to: tok.to,
+              severity: 'error' as const,
+              message: tok.error!,
+            })),
+          ...warns.map((w) => ({
+            from: toks[w.index].from,
+            to: toks[w.index].to,
+            severity: w.severity,
+            message: warningText(w),
+          })),
+        ]
       },
       { delay: 400 },
     )
@@ -104,6 +155,14 @@ onMounted(async () => {
       },
       '.cm-lintRange-error': {
         backgroundImage: squiggle('#b50909'),
+        paddingBottom: '2px',
+      },
+      '.cm-lintRange-warning': {
+        backgroundImage: squiggle('#c05600'),
+        paddingBottom: '2px',
+      },
+      '.cm-lintRange-info': {
+        backgroundImage: squiggle('#0076d6'),
         paddingBottom: '2px',
       },
       '.cm-tooltip': {
@@ -161,20 +220,17 @@ onBeforeUnmount(() => view?.destroy())
 <template>
   <div class="asset-editor" :class="{ 'asset-editor--ruled': editorReady }">
     <div v-show="editorReady" ref="host" class="asset-editor__host"></div>
-    <div
-      v-if="editorReady && tokens.some((t) => t.error !== undefined)"
-      class="asset-ruler"
-      aria-hidden="true"
-    >
+    <div v-if="editorReady && marks.length > 0" class="asset-ruler" aria-hidden="true">
       <button
-        v-for="tok in tokens.filter((t) => t.error !== undefined)"
-        :key="tok.from"
+        v-for="m in marks"
+        :key="m.key"
         type="button"
         class="asset-ruler__mark"
-        :style="{ top: `${((tok.line - 1) / Math.max(totalLines, 1)) * 100}%` }"
-        :title="`${tok.raw}: ${tok.error}`"
+        :class="`asset-ruler__mark--${m.cls}`"
+        :style="{ top: `${((m.line - 1) / Math.max(totalLines, 1)) * 100}%` }"
+        :title="m.title"
         tabindex="-1"
-        @click="select(tok.from, tok.to)"
+        @click="select(m.from, m.to)"
       ></button>
     </div>
     <textarea

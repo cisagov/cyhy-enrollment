@@ -2,7 +2,11 @@
 import { computed, reactive, useId, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { v4AddressCount, type AssetToken } from '../../lib/assetValidation'
+import {
+  v4AddressCount,
+  type AssetToken,
+  type AssetWarning,
+} from '../../lib/assetValidation'
 import { SERVICES } from '../../lib/constants'
 import { draft, scanDateBounds } from '../../lib/enrollment'
 import AssetEditor from '../AssetEditor.vue'
@@ -16,9 +20,11 @@ const selected = computed(() =>
 )
 const bounds = scanDateBounds()
 const status = reactive<Record<string, AssetToken[]>>({})
+const advisories = reactive<Record<string, AssetWarning[]>>({})
 
 const errorsOf = (id: string) => (status[id] ?? []).filter((t) => t.error !== undefined)
 const validCount = (id: string) => (status[id] ?? []).filter((t) => t.value !== undefined).length
+const advisoryCount = (id: string) => (advisories[id] ?? []).length
 
 /** "260 IPv4 addresses · 2 IPv6 entries" for the ip asset kind. */
 function totalsOf(id: string): string {
@@ -83,7 +89,12 @@ function useMyInfo(i: number) {
           :kind="s.assetKind"
           :placeholder="t(`options.services.${s.id}.assetHint`)"
           :aria-label="t(`options.services.${s.id}.assetLabel`)"
-          @status="status[s.id] = $event"
+          @status="
+            (toks, warns) => {
+              status[s.id] = toks
+              advisories[s.id] = warns
+            }
+          "
         />
       </div>
       <div aria-live="polite">
@@ -98,6 +109,9 @@ function useMyInfo(i: number) {
         </p>
         <p v-else-if="errorsOf(s.id).length > 0" class="err-summary">
           ✗ {{ t('details.errorCount', { n: errorsOf(s.id).length }, errorsOf(s.id).length) }}
+        </p>
+        <p v-if="advisoryCount(s.id) > 0" class="warn-summary">
+          ⚠ {{ t('details.advisories', { n: advisoryCount(s.id) }, advisoryCount(s.id)) }}
         </p>
       </div>
 

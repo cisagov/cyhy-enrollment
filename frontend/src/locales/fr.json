@@ -119,7 +119,17 @@
     "distroPlaceholder": "rapports{'@'}organisation.org",
     "v4Total": "{n} adresse IPv4 | {n} adresses IPv4",
     "v6Total": "{n} entrée IPv6 | {n} entrées IPv6",
-    "errorCount": "{n} erreur de format | {n} erreurs de format"
+    "errorCount": "{n} erreur de format | {n} erreurs de format",
+    "advisories": "{n} avis | {n} avis"
+  },
+  "assetWarnings": {
+    "duplicate": "doublon de la ligne {line}",
+    "containedIn": "contenu dans {value} (ligne {line})",
+    "overlaps": "chevauche {value} (ligne {line})",
+    "hugeV4": "bloc très étendu ({n} adresses); confirmez que c'est voulu",
+    "hugeV6": "bloc IPv6 très étendu; confirmez que c'est voulu",
+    "cdn": "espace d'adresses du CDN {provider}; les analyses atteindraient la bordure du CDN, pas vos systèmes",
+    "idnMapped": "sera enregistré sous {ascii}"
   },
   "review": {
     "title": "Vérifier et signer",

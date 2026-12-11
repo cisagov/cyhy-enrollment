@@ -119,7 +119,17 @@
     "distroPlaceholder": "baogao{'@'}organization.org",
     "v4Total": "{n} 个 IPv4 地址",
     "v6Total": "{n} 个 IPv6 条目",
-    "errorCount": "{n} 个格式错误"
+    "errorCount": "{n} 个格式错误",
+    "advisories": "{n} 条提示"
+  },
+  "assetWarnings": {
+    "duplicate": "与第 {line} 行重复",
+    "containedIn": "包含于 {value}（第 {line} 行）",
+    "overlaps": "与 {value}（第 {line} 行）重叠",
+    "hugeV4": "地址块非常大（{n} 个地址）；请确认无误",
+    "hugeV6": "IPv6 地址块非常大；请确认无误",
+    "cdn": "{provider} CDN 地址段；扫描将到达 CDN 边缘节点，而非您的系统",
+    "idnMapped": "将存储为 {ascii}"
   },
   "review": {
     "title": "审核并签署",
