@@ -118,7 +118,8 @@
     "pwdLegend": "Comment les mots de passe des rapports doivent-ils être transmis?",
     "distroPlaceholder": "rapports{'@'}organisation.org",
     "v4Total": "{n} adresse IPv4 | {n} adresses IPv4",
-    "v6Total": "{n} entrée IPv6 | {n} entrées IPv6"
+    "v6Total": "{n} entrée IPv6 | {n} entrées IPv6",
+    "errorCount": "{n} erreur de format | {n} erreurs de format"
   },
   "review": {
     "title": "Vérifier et signer",

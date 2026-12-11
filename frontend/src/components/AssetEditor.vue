@@ -22,11 +22,16 @@ const emit = defineEmits<{ status: [tokens: AssetToken[]] }>()
 
 const host = ref<HTMLElement | null>(null)
 const editorReady = ref(false)
+const tokens = ref<AssetToken[]>([])
+const totalLines = ref(1)
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let view: any = null
 
 function report(text: string) {
-  emit('status', tokenizeAssets(props.kind, text))
+  const toks = tokenizeAssets(props.kind, text)
+  tokens.value = toks
+  totalLines.value = text.split('\n').length
+  emit('status', toks)
 }
 
 /** Move the cursor to a token (error-list click-jump) and focus. */
@@ -43,7 +48,7 @@ defineExpose({ select })
 onMounted(async () => {
   report(model.value)
   try {
-    const [{ EditorView, keymap, lineNumbers, placeholder }, { linter }, { history, defaultKeymap, historyKeymap }] =
+    const [{ EditorView, keymap, lineNumbers, placeholder }, { linter, lintKeymap }, { history, defaultKeymap, historyKeymap }] =
       await Promise.all([
         import('@codemirror/view'),
         import('@codemirror/lint'),
@@ -73,7 +78,9 @@ onMounted(async () => {
         borderRadius: '4px',
         backgroundColor: '#fff',
         fontSize: '0.95rem',
+        maxHeight: '16rem',
       },
+      '.cm-scroller': { overflow: 'auto' },
       '&.cm-focused': { outline: '3px solid #83b4e3' },
       '.cm-content': {
         fontFamily:
@@ -107,7 +114,7 @@ onMounted(async () => {
       extensions: [
         lineNumbers(),
         history(),
-        keymap.of([...defaultKeymap, ...historyKeymap]),
+        keymap.of([...defaultKeymap, ...historyKeymap, ...lintKeymap]),
         EditorView.lineWrapping,
         ...(props.placeholder ? [placeholder(props.placeholder)] : []),
         ...(props.ariaLabel
@@ -145,8 +152,24 @@ onBeforeUnmount(() => view?.destroy())
 </script>
 
 <template>
-  <div class="asset-editor">
-    <div v-show="editorReady" ref="host"></div>
+  <div class="asset-editor" :class="{ 'asset-editor--ruled': editorReady }">
+    <div v-show="editorReady" ref="host" class="asset-editor__host"></div>
+    <div
+      v-if="editorReady && tokens.some((t) => t.error !== undefined)"
+      class="asset-ruler"
+      aria-hidden="true"
+    >
+      <button
+        v-for="tok in tokens.filter((t) => t.error !== undefined)"
+        :key="tok.from"
+        type="button"
+        class="asset-ruler__mark"
+        :style="{ top: `${((tok.line - 1) / Math.max(totalLines, 1)) * 100}%` }"
+        :title="`${tok.raw}: ${tok.error}`"
+        tabindex="-1"
+        @click="select(tok.from, tok.to)"
+      ></button>
+    </div>
     <textarea
       v-if="!editorReady"
       class="usa-textarea"

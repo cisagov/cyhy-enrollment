@@ -118,7 +118,8 @@
     "pwdLegend": "¿Cómo deben entregarse las contraseñas de los informes?",
     "distroPlaceholder": "informes{'@'}organizacion.org",
     "v4Total": "{n} dirección IPv4 | {n} direcciones IPv4",
-    "v6Total": "{n} entrada IPv6 | {n} entradas IPv6"
+    "v6Total": "{n} entrada IPv6 | {n} entradas IPv6",
+    "errorCount": "{n} error de formato | {n} errores de formato"
   },
   "review": {
     "title": "Revisar y firmar",

@@ -118,7 +118,8 @@
     "pwdLegend": "How should report passwords be delivered?",
     "distroPlaceholder": "reports{'@'}organization.org",
     "v4Total": "{n} IPv4 address | {n} IPv4 addresses",
-    "v6Total": "{n} IPv6 entry | {n} IPv6 entries"
+    "v6Total": "{n} IPv6 entry | {n} IPv6 entries",
+    "errorCount": "{n} format error | {n} format errors"
   },
   "review": {
     "title": "Review & sign",

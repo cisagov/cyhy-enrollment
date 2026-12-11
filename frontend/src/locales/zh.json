@@ -118,7 +118,8 @@
     "pwdLegend": "报告密码应如何发送？",
     "distroPlaceholder": "baogao{'@'}organization.org",
     "v4Total": "{n} 个 IPv4 地址",
-    "v6Total": "{n} 个 IPv6 条目"
+    "v6Total": "{n} 个 IPv6 条目",
+    "errorCount": "{n} 个格式错误"
   },
   "review": {
     "title": "审核并签署",

@@ -16,7 +16,6 @@ const selected = computed(() =>
 )
 const bounds = scanDateBounds()
 const status = reactive<Record<string, AssetToken[]>>({})
-const editors: Record<string, InstanceType<typeof AssetEditor> | null> = {}
 
 const errorsOf = (id: string) => (status[id] ?? []).filter((t) => t.error !== undefined)
 const validCount = (id: string) => (status[id] ?? []).filter((t) => t.value !== undefined).length
@@ -39,9 +38,6 @@ function totalsOf(id: string): string {
   return parts.join(' · ')
 }
 
-function jump(id: string, tok: AssetToken) {
-  editors[id]?.select(tok.from, tok.to)
-}
 
 // With a single selected service, POC assignment is implicit.
 watchEffect(() => {
@@ -83,7 +79,6 @@ function useMyInfo(i: number) {
         </label>
         <p class="usa-hint">{{ t(`options.services.${s.id}.assetHint`) }}</p>
         <AssetEditor
-          :ref="(el) => (editors[s.id] = el as InstanceType<typeof AssetEditor> | null)"
           v-model="draft.details[s.id].assetsRaw"
           :kind="s.assetKind"
           :placeholder="t(`options.services.${s.id}.assetHint`)"
@@ -101,24 +96,9 @@ function useMyInfo(i: number) {
             · {{ totalsOf(s.id) }}
           </span>
         </p>
-        <div
-          v-else-if="errorsOf(s.id).length > 0"
-          class="usa-alert usa-alert--error usa-alert--slim"
-        >
-          <div class="usa-alert__body">
-            <ul class="usa-list">
-              <li v-for="tok in errorsOf(s.id)" :key="tok.from">
-                <button
-                  type="button"
-                  class="usa-button usa-button--unstyled error-jump"
-                  @click="jump(s.id, tok)"
-                >
-                  {{ t('details.line', { n: tok.line, msg: `\"${tok.raw}\": ${tok.error}` }) }}
-                </button>
-              </li>
-            </ul>
-          </div>
-        </div>
+        <p v-else-if="errorsOf(s.id).length > 0" class="err-summary">
+          ✗ {{ t('details.errorCount', { n: errorsOf(s.id).length }, errorsOf(s.id).length) }}
+        </p>
       </div>
 
       <fieldset class="usa-fieldset scan-start">

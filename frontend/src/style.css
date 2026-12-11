@@ -189,4 +189,24 @@ body {
 .info-tip__panel a { color: #a9c8e8; }
 
 .asset-editor { margin-top: 0.25rem; }
-.error-jump { text-align: left; color: #b50909; text-decoration: underline; }
+.err-summary { color: #b50909; font-weight: 600; }
+.asset-editor--ruled { display: flex; align-items: stretch; gap: 2px; }
+.asset-editor__host { flex: 1; min-width: 0; }
+.asset-ruler {
+  position: relative;
+  width: 10px;
+  border-radius: 3px;
+  background: #f0f0f0;
+}
+.asset-ruler__mark {
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  width: 8px;
+  height: 4px;
+  padding: 0;
+  border: none;
+  border-radius: 1px;
+  background: #b50909;
+  cursor: pointer;
+}
