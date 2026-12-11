@@ -1,0 +1,152 @@
+// Dev-only draft generators for demos and manual testing. This module is
+// imported solely from the DevPanel, whose import is guarded by
+// import.meta.env.DEV -- none of this ships in production builds.
+
+import {
+  DS_ELIGIBLE_SEGMENTS,
+  EMPLOYEE_SIZE_IDS,
+  LIFELINE_GROUP_ID,
+  sectorGroupOf,
+  type ServiceId,
+} from '../lib/constants'
+import { draft } from '../lib/enrollment'
+
+const pick = <T>(arr: readonly T[]): T =>
+  arr[Math.floor(Math.random() * arr.length)]
+const n = (max: number) => Math.floor(Math.random() * max)
+
+const ORGS = [
+  ['Blue Harbor Water Authority', 'water-wastewater', 'LOCAL'],
+  ['Granite State Election Board', 'election-infrastructure', 'STATE'],
+  ['Cascade Valley Health Network', 'healthcare-public-health', 'PRIVATE'],
+  ['Ironworks Manufacturing LLC', 'critical-manufacturing', 'PRIVATE'],
+  ['Mesa County Emergency Services', 'emergency-services', 'LOCAL'],
+  ['Tidewater Port Logistics', 'transportation-systems', 'TERRITORIAL'],
+] as const
+
+const FIRST = ['Alex', 'Jordan', 'Sam', 'Riley', 'Casey', 'Quinn']
+const LAST = ['Rivera', 'Chen', 'Okafor', 'Novak', 'Delgado', 'Byrne']
+const CITIES = [
+  ['Springfield', 'Sangamon', 'IL', '62701'],
+  ['Augusta', 'Kennebec', 'ME', '04330'],
+  ['Carson City', 'Ormsby', 'NV', '89701'],
+  ['San Juan', 'San Juan', 'PR', '00901'],
+] as const
+
+function publicV4(): string {
+  // First octets chosen so no second octet can produce reserved space.
+  return `${pick([8, 9, 44, 64, 96, 128, 160])}.${n(224)}.${n(254) + 1}.0/24`
+}
+
+function phone(): string {
+  return `555-${100 + n(900)}-${1000 + n(9000)}`
+}
+
+/** A fully submittable draft (passes every step validator). */
+export function fillValid(opts: { services?: ServiceId[] } = {}) {
+  const services = opts.services ?? (['VS', 'WAS'] as ServiceId[])
+  // DS demos need a DS-eligible org (SLTT segment or lifeline sector).
+  const candidates = services.includes('DS')
+    ? ORGS.filter(
+        ([, sector, segment]) =>
+          DS_ELIGIBLE_SEGMENTS.has(segment) ||
+          sectorGroupOf(sector) === LIFELINE_GROUP_ID,
+      )
+    : ORGS
+  const [org, sector, segment] = pick(candidates)
+  const [city, county, state, zip] = pick(CITIES)
+  const slug = org.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-+$/, '')
+  const first = pick(FIRST)
+  const last = pick(LAST)
+
+  draft.attestationConfirmed = true
+  Object.assign(draft.submitter, {
+    firstName: first,
+    lastName: last,
+    email: `${first.toLowerCase()}.${last.toLowerCase()}@${slug}.org`,
+    phone: phone(),
+  })
+  Object.assign(draft.organization, {
+    name: org,
+    website: `https://www.${slug}.org`,
+    employeeSize: pick(EMPLOYEE_SIZE_IDS),
+    customerSegment: segment,
+    sector,
+    sectorOtherDescription: '',
+  })
+  Object.assign(draft.organization.address, {
+    line1: `${100 + n(9900)} Main St`,
+    line2: '',
+    city,
+    county,
+    stateTerritory: state,
+    zipPostal: zip,
+    country: 'United States of America',
+  })
+
+  draft.selectedServices = [...services]
+  for (const id of services) {
+    draft.details[id] = {
+      scanOption: 'right_away',
+      scanDate: '',
+      assetsRaw:
+        id === 'VS'
+          ? [publicV4(), publicV4(), `2606:4700::${(n(0xffff)).toString(16)}`].join('\n')
+          : id === 'WAS'
+            ? [`https://portal.${slug}.org`, `https://login.${slug}.org`].join('\n')
+            : [`${slug}.org`, `mail.${slug}.org`].join('\n'),
+    }
+  }
+  draft.technicalPocs = [
+    {
+      firstName: pick(FIRST),
+      lastName: pick(LAST),
+      jobTitle: 'Network Administrator',
+      email: `noc@${slug}.org`,
+      phone: phone(),
+      appliesTo: [...services],
+    },
+  ]
+  draft.distributionEmail = `security-reports@${slug}.org`
+  draft.passwordDeliveryMethod = pick([
+    'technical_poc_email',
+    'distribution_email',
+  ])
+  draft.signature = {
+    method: 'typed',
+    typedName: `${first} ${last}`,
+    drawnData: '',
+  }
+}
+
+/** Valid draft, then salt the VS assets with every classic mistake. */
+export function fillAssetErrors() {
+  fillValid({ services: ['VS', 'DS'] })
+  draft.details['VS'].assetsRaw = [
+    publicV4(),
+    '10.0.0.1',
+    '192.168.1.0/24',
+    '::ffff:8.8.8.8',
+    '8.8.8.1/24',
+    '1.1.1.9-1.1.1.1',
+    'not-an-ip',
+    publicV4(),
+  ].join('\n')
+  draft.details['DS'].assetsRaw = [
+    'example-utility.org',
+    'https://with-a-scheme.org',
+    'localhost',
+  ].join('\n')
+}
+
+/** Valid draft with a huge VS paste; a few errors buried inside. */
+export function fillHuge(lines = 2000) {
+  fillValid({ services: ['VS'] })
+  const rows: string[] = []
+  for (let i = 0; i < lines; i++)
+    rows.push(`8.${8 + Math.floor(i / 65000)}.${Math.floor(i / 250) % 250}.${(i % 250) + 1}`)
+  rows[Math.floor(lines * 0.05)] = '172.16.0.1'
+  rows[Math.floor(lines * 0.5)] = 'garbage-line'
+  rows[Math.floor(lines * 0.95)] = '300.300.300.300'
+  draft.details['VS'].assetsRaw = rows.join('\n')
+}

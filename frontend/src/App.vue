@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, defineAsyncComponent, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -19,6 +19,13 @@ import {
   submitting,
 } from './lib/enrollment'
 import { STEPS } from './router'
+
+// import.meta.env.DEV is replaced statically at build time, so in
+// production this is `false ? ... : null` and the dev chunk (DevPanel +
+// fixtures) is eliminated from the bundle entirely.
+const DevPanel = import.meta.env.DEV
+  ? defineAsyncComponent(() => import('./dev/DevPanel.vue'))
+  : null
 
 const { t } = useI18n({ useScope: 'global' })
 const route = useRoute()
@@ -142,4 +149,6 @@ async function submit() {
   </main>
 
   <SiteFooter />
+
+  <component :is="DevPanel" v-if="DevPanel" />
 </template>
