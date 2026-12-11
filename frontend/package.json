@@ -8,6 +8,7 @@
     "build": "vue-tsc -b && vite build",
     "preview": "vite preview",
     "gen:api": "openapi-typescript ../api/openapi.yaml -o src/api/types.ts",
+    "update:cdn": "node scripts/update-cdn-ranges.mjs",
     "test": "vitest run",
     "sync:uswds": "rm -rf public/uswds && mkdir -p public/uswds && cp -R node_modules/@uswds/uswds/dist/fonts node_modules/@uswds/uswds/dist/img public/uswds/",
     "predev": "npm run sync:uswds",
