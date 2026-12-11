@@ -14,7 +14,11 @@ const uid = useId()
     <h2>{{ t('servicesPage.title') }}</h2>
     <p>{{ t('servicesPage.intro') }}</p>
     <template v-for="s in SERVICES" :key="s.id">
-      <div v-if="s.id !== 'DS' || dsEligible" class="usa-checkbox">
+      <div
+        v-if="s.id !== 'DS' || dsEligible"
+        class="usa-checkbox"
+        :class="`svc-tile--${s.id}`"
+      >
         <input
           :id="`${uid}-${s.id}`"
           class="usa-checkbox__input usa-checkbox__input--tile"

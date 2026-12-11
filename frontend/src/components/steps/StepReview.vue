@@ -11,9 +11,17 @@ import {
   sectorLabelOf,
   segmentLabelOf,
   serviceLabelOf,
+  type ServiceId,
 } from '../../lib/constants'
 import { draft, serverErrors } from '../../lib/enrollment'
+import ServicePill from '../ServicePill.vue'
 import SignaturePad from '../SignaturePad.vue'
+
+interface ReviewRow {
+  k: string
+  v: string
+  svc?: ServiceId[]
+}
 
 const { t, tm, rt } = useI18n({ useScope: 'global' })
 const uid = useId()
@@ -26,49 +34,53 @@ const flatSections = computed(() => [
     id: 'submitter',
     title: t('review.sections.you'),
     rows: [
-      [t('review.rows.name'), `${draft.submitter.firstName} ${draft.submitter.lastName}`],
-      [t('review.rows.email'), draft.submitter.email],
-      [t('review.rows.phone'), draft.submitter.phone],
-    ],
+      { k: t('review.rows.name'), v: `${draft.submitter.firstName} ${draft.submitter.lastName}` },
+      { k: t('review.rows.email'), v: draft.submitter.email },
+      { k: t('review.rows.phone'), v: draft.submitter.phone },
+    ] as ReviewRow[],
   },
   {
     id: 'organization',
     title: t('review.sections.org'),
     rows: [
-      [t('review.rows.name'), draft.organization.name],
-      [t('review.rows.website'), draft.organization.website],
-      [t('review.rows.employees'), employeeSizeLabelOf(draft.organization.employeeSize)],
-      [t('review.rows.segment'), segmentLabelOf(draft.organization.customerSegment)],
-      [
-        t('review.rows.sector'),
-        sectorLabelOf(draft.organization.sector) +
+      { k: t('review.rows.name'), v: draft.organization.name },
+      { k: t('review.rows.website'), v: draft.organization.website },
+      { k: t('review.rows.employees'), v: employeeSizeLabelOf(draft.organization.employeeSize) },
+      { k: t('review.rows.segment'), v: segmentLabelOf(draft.organization.customerSegment) },
+      {
+        k: t('review.rows.sector'),
+        v:
+          sectorLabelOf(draft.organization.sector) +
           (draft.organization.sector === 'other' &&
           draft.organization.sectorOtherDescription
             ? ` - ${draft.organization.sectorOtherDescription}`
             : ''),
-      ],
-      [
-        t('review.rows.hq'),
-        [
+      },
+      {
+        k: t('review.rows.hq'),
+        v: [
           draft.organization.address.line1,
           draft.organization.address.city,
           draft.organization.address.stateTerritory,
           draft.organization.address.zipPostal,
         ].filter(Boolean).join(', '),
-      ],
-    ],
+      },
+    ] as ReviewRow[],
   },
   {
     id: 'contacts',
     title: t('review.sections.contacts'),
     rows: [
-      ...draft.technicalPocs.map((p, i): [string, string] => [
-        t('review.rows.tpoc', { n: i + 1 }),
-        `${p.firstName} ${p.lastName} <${p.email}> (${p.appliesTo.join(', ')})`,
-      ]),
-      [t('review.rows.distro'), draft.distributionEmail],
-      [t('review.rows.pwd'), passwordDeliveryLabelOf(draft.passwordDeliveryMethod)],
-    ],
+      ...draft.technicalPocs.map(
+        (p, i): ReviewRow => ({
+          k: t('review.rows.tpoc', { n: i + 1 }),
+          v: `${p.firstName} ${p.lastName} <${p.email}>`,
+          svc: [...p.appliesTo],
+        }),
+      ),
+      { k: t('review.rows.distro'), v: draft.distributionEmail },
+      { k: t('review.rows.pwd'), v: passwordDeliveryLabelOf(draft.passwordDeliveryMethod) },
+    ] as ReviewRow[],
   },
 ])
 
@@ -89,20 +101,21 @@ const serviceSections = computed(() =>
         if (n === null) v6++
         else v4 += n
       }
-    const summary = [
+    const metas = [
       t('review.entryCount', { n: entries.length }, entries.length),
       ...(v4 > 0 ? [t('details.v4Total', { n: v4.toLocaleString() }, v4)] : []),
       ...(v6 > 0 ? [t('details.v6Total', { n: v6 }, v6)] : []),
       start,
-    ].join(' · ')
+    ]
     return {
       id: `svc-${id}`,
+      svcId: id,
       title: serviceLabelOf(id),
-      summary,
+      metas,
       rows: [
-        [t('review.rows.scanStart'), start],
-        [t('review.rows.assets'), entries.join('\n')],
-      ] as Array<[string, string]>,
+        { k: t('review.rows.scanStart'), v: start },
+        { k: t('review.rows.assets'), v: entries.join('\n') },
+      ] as ReviewRow[],
     }
   }),
 )
@@ -142,9 +155,14 @@ const serviceSections = computed(() =>
     <div v-for="s in flatSections" :key="s.id" class="card">
       <h3>{{ s.title }}</h3>
       <dl class="review">
-        <template v-for="[k, v] in s.rows" :key="k">
-          <dt>{{ k }}</dt>
-          <dd>{{ v || '-' }}</dd>
+        <template v-for="r in s.rows" :key="r.k">
+          <dt>{{ r.k }}</dt>
+          <dd>
+            {{ r.v || '-' }}
+            <template v-if="r.svc">
+              <ServicePill v-for="sid in r.svc" :key="sid" :service="sid" />
+            </template>
+          </dd>
         </template>
       </dl>
     </div>
@@ -154,19 +172,22 @@ const serviceSections = computed(() =>
         <h4 class="usa-accordion__heading">
           <button
             type="button"
-            class="usa-accordion__button"
+            class="usa-accordion__button svc-accent"
+            :class="`svc-accent--${s.svcId}`"
             :aria-expanded="open === s.id"
             @click="open = open === s.id ? '' : s.id"
           >
             {{ s.title }}
-            <span class="svc-summary">{{ s.summary }}</span>
+            <span class="svc-summary">
+              <span v-for="(m, i) in s.metas" :key="i" class="meta-pill">{{ m }}</span>
+            </span>
           </button>
         </h4>
         <div v-show="open === s.id" class="usa-accordion__content">
           <dl class="review">
-            <template v-for="[k, v] in s.rows" :key="k">
-              <dt>{{ k }}</dt>
-              <dd>{{ v || '-' }}</dd>
+            <template v-for="r in s.rows" :key="r.k">
+              <dt>{{ r.k }}</dt>
+              <dd>{{ r.v || '-' }}</dd>
             </template>
           </dl>
         </div>

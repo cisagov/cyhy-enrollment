@@ -78,7 +78,12 @@ function useMyInfo(i: number) {
   <section>
     <h2>{{ t('details.title') }}</h2>
 
-    <div v-for="s in selected" :key="s.id" class="card">
+    <div
+      v-for="s in selected"
+      :key="s.id"
+      class="card svc-accent"
+      :class="`svc-accent--${s.id}`"
+    >
       <h3>{{ t(`options.services.${s.id}.label`) }}</h3>
 
       <div class="usa-form-group">

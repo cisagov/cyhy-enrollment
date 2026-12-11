@@ -149,12 +149,50 @@ body {
 .review-accordion { margin: 1rem 0; }
 .letter-subtitle { margin: 0 0 0.5rem; color: #5c5c5c; }
 .letter-ds-title { margin-top: 1.5rem; font-size: 1rem; }
-.svc-summary {
-  display: block;
+/* Service color language (USWDS hues): VS blue, WAS green, DS violet.
+   The same hue follows a service across pills, tiles, cards, and the
+   review accordions. */
+.svc-pill {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-left: 0.25rem;
+}
+.svc-pill--VS { background: #d9e8f6; color: #0b4778; }
+.svc-pill--WAS { background: #dbebde; color: #154c21; }
+.svc-pill--DS { background: #ebe3f9; color: #54278f; }
+
+.svc-accent { border-left: 0.25rem solid transparent; }
+.svc-accent--VS { border-left-color: #2378c3; }
+.svc-accent--WAS { border-left-color: #2e8540; }
+.svc-accent--DS { border-left-color: #8168b3; }
+
+.svc-tile--VS .usa-checkbox__label { box-shadow: inset 0.25rem 0 0 #2378c3; }
+.svc-tile--WAS .usa-checkbox__label { box-shadow: inset 0.25rem 0 0 #2e8540; }
+.svc-tile--DS .usa-checkbox__label { box-shadow: inset 0.25rem 0 0 #8168b3; }
+
+/* Neutral metric pills inside the review service summaries. */
+.meta-pill {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  /* White on the accordion's gray; gray-on-gray reads as plain text. */
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  color: #3d4551;
+  font-size: 0.85rem;
   font-weight: normal;
-  font-size: 0.9rem;
-  color: #5c5c5c;
-  margin-top: 0.15rem;
+  line-height: 1.5;
+}
+.svc-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  font-weight: normal;
+  margin-top: 0.3rem;
 }
 
 .sigpad { margin-top: 1.5rem; }
