@@ -120,7 +120,6 @@ body {
 
 .scan-start { margin-top: 1.5rem; }
 .date-input { max-width: 12rem; margin-left: 2rem; }
-.date-echo { margin: 0.25rem 0 0 2rem; }
 
 .nav-buttons {
   display: flex;

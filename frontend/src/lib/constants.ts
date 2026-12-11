@@ -92,7 +92,7 @@ export const ACCEPTANCE_LETTER_VERSION = 'draft-3'
 
 // Placeholder pending Paperwork Reduction Act clearance.
 export const OMB_CONTROL_NUMBER = '1670-0042'
-export const OMB_EXPIRATION = '12/31/2028'
+export const OMB_EXPIRATION = '2028-12-31'
 
 // Published intake channel (cisa.gov/cyber-hygiene-services, Dec 2026).
 export const SUPPORT_EMAIL = 'vulnerability@cisa.dhs.gov'

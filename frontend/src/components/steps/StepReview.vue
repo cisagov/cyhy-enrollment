@@ -9,7 +9,6 @@ import {
   segmentLabelOf,
   serviceLabelOf,
 } from '../../lib/constants'
-import { displayDate } from '../../lib/dates'
 import { draft, serverErrors } from '../../lib/enrollment'
 import SignaturePad from '../SignaturePad.vue'
 
@@ -61,7 +60,7 @@ const sections = computed(() => [
         t('review.rows.scanStart'),
         draft.details[id].scanOption === 'right_away'
           ? t('details.rightAway')
-          : displayDate(draft.details[id].scanDate),
+          : draft.details[id].scanDate,
       ],
       [t('review.rows.assets'), draft.details[id].assetsRaw],
     ] as Array<[string, string]>,
