@@ -64,7 +64,7 @@
     "attestation": "本人确认有权为该组织注册 CISA Cyber Hygiene 服务，并确认所提供的信息尽本人所知准确无误。",
     "authHelp": "不确定自己是否有权注册？请参阅{link}，或将本页面地址转发给贵组织中有权注册的人员。",
     "authHelpLink": "Cyber Hygiene 服务概览",
-    "emailPlaceholder": "you{'@'}organization.org"
+    "emailPlaceholder": "zhangsan{'@'}organization.org"
   },
   "org": {
     "title": "组织资料",
@@ -115,7 +115,7 @@
     "distroHint": "报告仅发送至一个地址；建议使用分发列表邮箱。该地址适用于所有已选服务。",
     "distroEmail": "分发电子邮件",
     "pwdLegend": "报告密码应如何发送？",
-    "distroPlaceholder": "reports{'@'}organization.org"
+    "distroPlaceholder": "baogao{'@'}organization.org"
   },
   "review": {
     "title": "审核并签署",
