@@ -81,11 +81,17 @@ const serviceSections = computed(() =>
     const start =
       d.scanOption === 'right_away' ? t('details.rightAway') : d.scanDate
     let v4 = 0
+    let v6 = 0
     if (meta.assetKind === 'ip')
-      for (const v of entries) v4 += v4AddressCount(v) ?? 0
+      for (const v of entries) {
+        const n = v4AddressCount(v)
+        if (n === null) v6++
+        else v4 += n
+      }
     const summary = [
       t('review.entryCount', { n: entries.length }, entries.length),
       ...(v4 > 0 ? [t('details.v4Total', { n: v4.toLocaleString() }, v4)] : []),
+      ...(v6 > 0 ? [t('details.v6Total', { n: v6 }, v6)] : []),
       start,
     ].join(' · ')
     return {
