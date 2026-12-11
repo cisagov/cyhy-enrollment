@@ -1,9 +1,9 @@
 {
   "app": {
-    "title": "Inscripción CyHy",
+    "title": "Inscripción en CyHy",
     "agency": "Agencia de Seguridad de Infraestructura y Ciberseguridad",
     "htmlTitle": "Inscríbase en Cyber Hygiene {'|'} CISA",
-    "metaDesc": "Inscriba a su organización en los servicios gratuitos de escaneo Cyber Hygiene de CISA: escaneo de vulnerabilidades, de aplicaciones web y de dominios.",
+    "metaDesc": "Inscriba a su organización en los servicios sin costo de escaneo Cyber Hygiene de CISA: escaneo de vulnerabilidades, de aplicaciones web y de dominios.",
     "omb": "N.º de control OMB {number} · Fecha de vencimiento {date}",
     "next": "Siguiente",
     "back": "Atrás",
@@ -42,7 +42,7 @@
   },
   "start": {
     "title": "Inscríbase en Cyber Hygiene",
-    "intro": "Solicite los servicios gratuitos de escaneo Cyber Hygiene de CISA para su organización.",
+    "intro": "Solicite para su organización los servicios sin costo de escaneo Cyber Hygiene de CISA.",
     "expectTitle": "Qué esperar",
     "expectBody": "La inscripción consta de cinco pasos breves y toma entre 5 y 10 minutos. Usted identificará a su organización, elegirá los servicios de escaneo, enumerará los activos expuestos a internet que se escanearán y firmará una carta de aceptación del servicio. Después del envío, CISA revisa la inscripción y da seguimiento por correo electrónico antes de iniciar cualquier escaneo.",
     "readyTitle": "Qué tener a mano",
@@ -73,7 +73,7 @@
     "segment": "Segmento de cliente",
     "select": "Seleccione",
     "hqTitle": "Ubicación de la sede central",
-    "hqHint": "Proporcione la dirección comercial principal de su organización, no su lugar de trabajo personal.",
+    "hqHint": "Proporcione la dirección principal de las oficinas de su organización, no su lugar de trabajo personal.",
     "line1": "Dirección, línea 1",
     "line2": "Dirección, línea 2",
     "city": "Ciudad",
@@ -116,7 +116,7 @@
   },
   "review": {
     "title": "Revisar y firmar",
-    "warning": "Revise con atención: aquí no se pueden hacer cambios después del envío. Para modificar una inscripción enviada, comuníquese con el soporte de CyHy.",
+    "warning": "Revise con atención: aquí no se pueden hacer cambios después del envío. Para modificar una inscripción enviada, comuníquese con el equipo de soporte de CyHy.",
     "letterTitle": "Carta de aceptación",
     "sections": {
       "you": "Su información",
@@ -135,11 +135,11 @@
       "scanStart": "Inicio del escaneo",
       "assets": "Activos",
       "tpoc": "Contacto técnico {n}",
-      "distro": "Correo de distribución",
+      "distro": "Correo electrónico de distribución",
       "pwd": "Entrega de contraseñas"
     },
     "signTitle": "Firmar",
-    "signHint": "Su firma ejecuta la carta de aceptación anterior en nombre de su organización.",
+    "signHint": "Su firma formaliza la carta de aceptación anterior en nombre de su organización.",
     "signature": "Firma",
     "typed": "Escrita",
     "drawn": "Dibujada",
@@ -151,20 +151,20 @@
     "refIs": "Su número de referencia:",
     "keep": "Guarde este número; es la forma de hacer referencia a esta inscripción cuando se comunique con CISA.",
     "nextTitle": "Qué sucede después",
-    "review": "CISA revisa su inscripción; los servicios suelen comenzar dentro de los tres días hábiles posteriores a completar el registro.",
+    "review": "CISA revisa su inscripción; los servicios suelen comenzar dentro de los tres días hábiles posteriores a completarse la inscripción.",
     "reports": "Sus primeros informes llegan dentro de aproximadamente dos semanas a partir de la fecha de inicio del escaneo. Las contraseñas de los informes se entregan por separado a través del método de entrega que usted seleccionó.",
-    "contact": "¿Preguntas? Escriba a {email} e incluya su número de referencia."
+    "contact": "¿Tiene preguntas? Escriba a {email} e incluya su número de referencia."
   },
   "letter": {
     "intro": "La organización identificada en esta inscripción (\"la Organización\") solicita la asistencia técnica de CISA para detectar vulnerabilidades y problemas de configuración mediante los servicios Cyber Hygiene seleccionados en esta inscripción, y acepta lo siguiente:",
     "terms": [
       "La Organización tiene autoridad para autorizar el escaneo y la evaluación de las redes, los sistemas y los dominios de acceso público presentados en esta inscripción, y autoriza a CISA a realizar dicho escaneo;",
       "La Organización se compromete a actualizar o cambiar sin demora la información utilizada para identificar los activos que se escanearán conforme a esta autorización;",
-      "La Organización se compromete a cumplir con cualquier requisito de notificación o autorización que un tercero que opere o mantenga sus activos de acceso público imponga al escaneo externo de vulnerabilidades, y a solicitar la modificación del escaneo si posteriormente se prohíbe el escaneo externo de esos recursos;",
+      "La Organización se compromete a cumplir con todo requisito de notificación o autorización que cualquier tercero que opere o mantenga sus activos de acceso público pueda imponer al escaneo externo de vulnerabilidades, y a solicitar la modificación del escaneo si posteriormente se prohíbe el escaneo externo de esos recursos;",
       "La Organización acepta que, si bien CISA hará todo lo posible por realizar los escaneos de manera que se minimicen los riesgos, la actividad de escaneo conlleva cierto riesgo de degradación del rendimiento de los sistemas y las redes de la Organización;",
       "La Organización acepta que CISA puede compartir los datos recopilados con otras agencias federales con responsabilidades en materia de ciberseguridad, con el Multi-State Information Sharing and Analysis Center y con el Election Infrastructure Information Sharing and Analysis Center;",
       "La Organización acepta que CISA puede modificar o descontinuar el servicio en cualquier momento;",
-      "La Organización reconoce que el uso del servicio se rige exclusivamente por la ley federal y que CISA no ofrece garantías de ningún tipo, incluido que el escaneo puede detectar solo una gama limitada de vulnerabilidades o problemas de configuración y que no se garantiza la detección de todos los problemas presentes;",
+      "La Organización reconoce que el uso del servicio se rige exclusivamente por la ley federal y que CISA no ofrece garantías de ningún tipo, lo que incluye que el escaneo puede detectar solo una gama limitada de vulnerabilidades o problemas de configuración y que no hay garantía de que se detecten todos los problemas presentes;",
       "La Organización acepta que, a la entera discreción de CISA, CISA puede suspender o terminar el servicio."
     ],
     "closing": "Al firmar a continuación, el abajo firmante certifica que está autorizado(a) para efectuar estas certificaciones en nombre de la Organización."
