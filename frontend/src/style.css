@@ -147,6 +147,8 @@ body {
 .review dt { font-weight: 600; }
 .review dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .review-accordion { margin: 1rem 0; }
+.letter-subtitle { margin: 0 0 0.5rem; color: #5c5c5c; }
+.letter-ds-title { margin-top: 1.5rem; font-size: 1rem; }
 .svc-summary {
   display: block;
   font-weight: normal;

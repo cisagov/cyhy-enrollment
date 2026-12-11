@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { parseAssets, v4AddressCount } from '../../lib/assetValidation'
 import {
   SERVICES,
+  SUPPORT_EMAIL,
   employeeSizeLabelOf,
   passwordDeliveryLabelOf,
   sectorLabelOf,
@@ -118,12 +119,23 @@ const serviceSections = computed(() =>
 
     <div class="card">
       <h3>{{ t('review.letterTitle') }}</h3>
+      <p class="letter-subtitle"><em>{{ t('letter.subtitle') }}</em></p>
       <div class="letter usa-prose">
-        <p>{{ t('letter.intro') }}</p>
+        <p>{{ t('letter.intro', { org: draft.organization.name }) }}</p>
+        <p>{{ t('letter.goalsLead') }}</p>
+        <ol>
+          <li v-for="(g, i) in tm('letter.goals')" :key="`g${i}`">{{ rt(g) }}</li>
+        </ol>
+        <p v-for="(p, i) in tm('letter.conduct')" :key="`c${i}`">{{ rt(p) }}</p>
+        <p>{{ t('letter.contact', { email: SUPPORT_EMAIL }) }}</p>
+        <p>{{ t('letter.signLead') }}</p>
         <ul>
-          <li v-for="(term, i) in tm('letter.terms')" :key="i">{{ rt(term) }}</li>
+          <li v-for="(term, i) in tm('letter.terms')" :key="`t${i}`">{{ rt(term) }}</li>
         </ul>
-        <p>{{ t('letter.closing') }}</p>
+        <template v-if="draft.selectedServices.includes('DS')">
+          <h4 class="letter-ds-title">{{ t('letter.dsTitle') }}</h4>
+          <p v-for="(p, i) in tm('letter.dsParagraphs')" :key="`d${i}`">{{ rt(p) }}</p>
+        </template>
       </div>
     </div>
 

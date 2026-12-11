@@ -174,20 +174,7 @@
     "reports": "Vos premiers rapports arrivent environ deux semaines après la date de début de l'analyse. Les mots de passe des rapports sont envoyés séparément selon le mode de transmission que vous avez choisi.",
     "contact": "Des questions? Écrivez à {email} en indiquant votre numéro de référence."
   },
-  "letter": {
-    "intro": "L'organisation identifiée dans la présente inscription (« l'Organisation ») demande l'assistance technique de la CISA pour détecter les vulnérabilités et les problèmes de configuration au moyen des services Cyber Hygiene sélectionnés dans la présente inscription, et accepte ce qui suit :",
-    "terms": [
-      "L'Organisation a le pouvoir d'autoriser l'analyse et l'évaluation des réseaux, des systèmes et des domaines accessibles au public soumis dans la présente inscription, et autorise la CISA à effectuer ces analyses;",
-      "L'Organisation s'engage à mettre à jour ou à modifier sans délai les renseignements servant à identifier les actifs à analyser en vertu de la présente autorisation;",
-      "L'Organisation s'engage à respecter toute exigence de notification ou d'autorisation que tout tiers qui exploite ses actifs accessibles au public ou en assure la maintenance pourrait imposer à l'égard de l'analyse externe des vulnérabilités, et à demander la modification des analyses si l'analyse externe de ces ressources est ultérieurement interdite;",
-      "L'Organisation accepte que, bien que la CISA déploie ses meilleurs efforts pour effectuer les analyses de manière à réduire les risques au minimum, l'activité d'analyse comporte un certain risque de dégradation du rendement des systèmes et des réseaux de l'Organisation;",
-      "L'Organisation accepte que la CISA puisse communiquer les données recueillies à d'autres organismes fédéraux ayant des responsabilités en matière de cybersécurité, au Multi-State Information Sharing and Analysis Center et à l'Election Infrastructure Information Sharing and Analysis Center;",
-      "L'Organisation accepte que la CISA puisse modifier le service ou cesser de l'offrir à tout moment;",
-      "L'Organisation reconnaît que l'utilisation du service est régie exclusivement par le droit fédéral et que la CISA n'offre aucune garantie de quelque nature que ce soit, étant notamment entendu que l'analyse peut ne détecter qu'un éventail limité de vulnérabilités ou de problèmes de configuration et que rien ne garantit que tous les problèmes présents seront détectés;",
-      "L'Organisation accepte qu'à l'entière discrétion de la CISA, celle-ci puisse suspendre ou mettre fin au service."
-    ],
-    "closing": "En signant ci-dessous, la personne soussignée certifie être autorisée à faire les présentes attestations au nom de l'Organisation."
-  },
+  "letter": {},
   "options": {
     "sizes": {
       "1-49": "1-49",

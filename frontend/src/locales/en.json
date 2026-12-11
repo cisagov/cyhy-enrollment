@@ -175,18 +175,44 @@
     "contact": "Questions? Contact {email} and include your reference number."
   },
   "letter": {
-    "intro": "The organization identified in this enrollment (\"the Organization\") requests CISA's technical assistance to detect vulnerabilities and configuration issues through the Cyber Hygiene services selected in this enrollment, and agrees to the following:",
-    "terms": [
-      "The Organization has authority to authorize scanning and evaluation of the public-facing networks, systems, and domains submitted in this enrollment, and authorizes CISA to conduct such scanning;",
-      "The Organization agrees to promptly update or change the information used to identify the assets to be scanned pursuant to this authorization;",
-      "The Organization agrees to comply with any notification or authorization requirement that any third party operating or maintaining its public-facing assets may impose on external vulnerability scanning, and to request modification of scanning if external scanning of those resources is later prohibited;",
-      "The Organization accepts that, while CISA will use best efforts to conduct scans in a way that minimizes risk, scanning activity creates some risk of degradation in performance to the Organization's systems and networks;",
-      "The Organization agrees that CISA may share gathered data with other federal agencies with cybersecurity responsibilities, with the Multi-State Information Sharing and Analysis Center, and with the Election Infrastructure Information Sharing and Analysis Center;",
-      "The Organization accepts that CISA may modify or discontinue the service at any time;",
-      "The Organization acknowledges that use of the service is governed exclusively by federal law and that CISA provides no warranties of any kind, including that scanning may detect only a limited range of vulnerabilities or configuration issues and that there is no guarantee that all issues present will be detected;",
-      "The Organization accepts that, at CISA's sole discretion, CISA may suspend or terminate the service."
+    "subtitle": "Authorization to Conduct Continuous Scans of Public-Facing Networks and Systems",
+    "intro": "The Cybersecurity and Infrastructure Security Agency (CISA) of the Department of Homeland Security (DHS), under authority of Title XXII of the Homeland Security Act (6 U.S.C. § 651 et seq., esp. 6 U.S.C. § 659) would like to gain authorization from {org} to conduct continuous network and vulnerability scanning of {org}'s publicly accessible networks and systems.",
+    "goalsLead": "The goals of these activities are to:",
+    "goals": [
+      "Catalog your organization's publicly accessible networks and systems, including services running and version/patch levels",
+      "Identify vulnerabilities on your organization's publicly accessible networks and systems",
+      "Identify potential configuration issues with your organization's public facing networks and systems",
+      "Maintain tactical awareness of the operational risks and cyber health of individual entities",
+      "Inform the government's common operational view of cyberspace",
+      "Integrate relevant information, analysis, and vulnerability assessments, in order to identify priorities for protective and support measures regarding potential or actual threats",
+      "Provide \"early warning\" of specific, actionable vulnerabilities to your organization"
     ],
-    "closing": "By signing below, the undersigned certifies that they are authorized to make these certifications on the Organization's behalf."
+    "conduct": [
+      "CISA activities will originate from IP addresses or other identifiers that will be made known to your organization.",
+      "Scanning will be openly attributable to the authorized scanning source, and should be detected by your organization's network monitoring solutions. Data will be sent to your organization's networks and systems corresponding to the public facing IP addresses, domain names, or other identifiers provided by your organization for scanning. The process has been designed to be as unobtrusive as possible: scheduling, intensity and frequency have been carefully planned to minimize the possibility of service disruption.",
+      "Activities under this authorization will be limited to scanning; no attempts to connect to your organization's internal network, penetrate your organization's systems, or monitor your organization's network traffic will be made under this authorization.",
+      "If a third-party, such as a cloud service provider, operates or maintains your networks or systems to be scanned pursuant to this authorization, your organization will ensure compliance with any notification or authorization requirement that such third party may impose on external vulnerability scanning services. If your organization is informed that any such third party prohibits external vulnerability scans, you will promptly notify the CISA point of contact listed below.",
+      "The contact, report delivery, and asset information provided in this enrollment facilitates the activities performed under this authorization. Your organization may provide updates to this information from time to time, in writing. Your organization must promptly update CISA of changes to the identifying information used to scan your networks and systems pursuant to this authorization.",
+      "CISA acknowledges that this authorization may be withdrawn at any time for any reason."
+    ],
+    "contact": "The CISA Point of Contact for this activity can be reached at {email}. All notifications, updates, or other communications regarding this authorization and any related activity should be sent to this CISA Point of Contact.",
+    "signLead": "By signing below, you agree to the following:",
+    "terms": [
+      "You have authority to authorize scanning of the networks and systems submitted pursuant to this authorization;",
+      "You authorize CISA to conduct the scanning activities described above;",
+      "You agree to promptly update CISA of changes to the information used to identify the networks and systems to be scanned pursuant to this authorization;",
+      "You agree to comply with any notification or authorization requirement that any third-party that operates or maintains your networks or systems may impose on external vulnerability scanning services, notifying CISA if external scanning is later prohibited;",
+      "You accept that, while CISA teams will use their best efforts to conduct scans in a way that minimizes risk to your organization's systems and networks, the scanning activities described above create some risk of degradation in performance to your organization's systems and networks;",
+      "You acknowledge that CISA provides no warranties of any kind relating to any aspect of the assistance provided under this authorization; and",
+      "You are authorized to make the above certifications on your organization's behalf."
+    ],
+    "dsTitle": "Authorization to Conduct Continuous Scans of Domains and Enumerated Assets",
+    "dsParagraphs": [
+      "By electing to enroll in the CISA Cyber Hygiene Vulnerability Scanning Domain Scanning capability, your organization acknowledges and agrees to the following:",
+      "Your organization attests that it owns the domains provided in this enrollment and has the legal authority to permit CISA to conduct security-related scanning activities on assets associated with those domains. As part of the Domain Scanning capability, CISA will perform ongoing DNS enumerations to identify IP addresses associated with the domains your organization provides. Any IP addresses discovered through this process will be automatically added to your organization's authorized scan scope and will be subject to the same vulnerability assessment scans applied to the IP addresses submitted for Vulnerability Scanning.",
+      "By signing this enrollment, your organization affirms that it understands and authorizes CISA Cyber Hygiene to (1) perform ongoing DNS enumerations of the domains provided, and (2) conduct vulnerability assessment scans on any IP addresses determined to be associated with those domains.",
+      "All requirements, responsibilities, and conditions outlined in this agreement apply equally to this addendum and the Domain Scanning capability."
+    ]
   },
   "options": {
     "sizes": {

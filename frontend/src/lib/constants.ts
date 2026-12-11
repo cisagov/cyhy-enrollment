@@ -88,7 +88,11 @@ export function sortedSectorIds(group: { sectorIds: string[] }): string[] {
 // catalogs; a future locale needs its own reviewed legal text, and the
 // submission should then also record the locale it was signed in.
 export const ATTESTATION_VERSION = 'draft-1'
-export const ACCEPTANCE_LETTER_VERSION = 'draft-3'
+// Web adaptation of the paper form "CYBER HYGIENE: Authorization to
+// Conduct Continuous Scans" DOCUMENT VERSION 6 (06/02/2026), incl. its
+// Appendix B Domain Scanning terms; "draft" until QA/legal sign off on
+// the adaptation.
+export const ACCEPTANCE_LETTER_VERSION = 'v6-draft-1'
 
 // Placeholder pending Paperwork Reduction Act clearance.
 export const OMB_CONTROL_NUMBER = '1670-0042'
