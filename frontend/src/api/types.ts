@@ -119,7 +119,7 @@ export interface components {
              * @default en
              * @enum {string}
              */
-            signedLocale: "en" | "es";
+            signedLocale: "en" | "es" | "fr";
         };
         Person: {
             firstName: string;

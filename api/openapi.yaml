@@ -174,7 +174,7 @@ components:
           $ref: '#/components/schemas/Signature'
         signedLocale:
           type: string
-          enum: [en, es]
+          enum: [en, es, fr]
           default: en
           description: >-
             Locale the attestation and acceptance letter were displayed in
