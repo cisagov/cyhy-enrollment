@@ -49,7 +49,8 @@ body {
 .lang-menu__list {
   position: absolute;
   right: 0;
-  z-index: 10;
+  /* Above USWDS step-indicator counters (z-index 100). */
+  z-index: 200;
   margin: 0.25rem 0 0;
   padding: 0.25rem 0;
   list-style: none;
