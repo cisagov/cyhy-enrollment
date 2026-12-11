@@ -66,8 +66,8 @@ def insert_enrollment(
                 submitter_first_name, submitter_last_name,
                 submitter_email, submitter_phone,
                 signature_method, signature_typed_name, signature_drawn_data,
-                signed_at, password_delivery_method
-            ) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, now(), %s)
+                signed_at, password_delivery_method, signed_locale
+            ) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, now(), %s, %s)
             RETURNING id, reference_number, submitted_at
             """,
             (
@@ -78,6 +78,7 @@ def insert_enrollment(
                 sub.submitter.email, sub.submitter.phone,
                 sub.signature.method, sub.signature.typed_name,
                 sub.signature.drawn_data, sub.password_delivery_method,
+                sub.signed_locale,
             ),
         ).fetchone()
         eid = receipt["id"]

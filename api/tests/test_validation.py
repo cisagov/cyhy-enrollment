@@ -188,6 +188,12 @@ class TestEmailNormalization:
     def test_ascii_email_unchanged(self):
         assert payload().submitter.email == "pat@example.org"
 
+    def test_signed_locale_defaults_and_roundtrips(self):
+        assert payload().signed_locale == "en"
+        data = payload().model_dump(by_alias=True)
+        data["signedLocale"] = "es"
+        assert EnrollmentSubmission.model_validate(data).signed_locale == "es"
+
     def test_unicode_mailbox_name_rejected(self):
         data = payload().model_dump(by_alias=True)
         data["submitter"]["email"] = "lëmmy@mötorhead.net"

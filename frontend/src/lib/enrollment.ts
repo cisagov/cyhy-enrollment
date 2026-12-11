@@ -5,7 +5,7 @@
 import { computed, reactive, ref, watch } from 'vue'
 
 import type { EnrollmentReceipt, EnrollmentSubmission } from '../api/client'
-import { t } from '../i18n'
+import { currentLocale, t } from '../i18n'
 import { parseAssets } from './assetValidation'
 import {
   ACCEPTANCE_LETTER_VERSION,
@@ -325,5 +325,6 @@ export function buildSubmission(idempotencyKey: string): EnrollmentSubmission {
       draft.signature.method === 'typed'
         ? { method: 'typed', typedName: draft.signature.typedName }
         : { method: 'drawn', drawnData: draft.signature.drawnData },
+    signedLocale: currentLocale(),
   }
 }

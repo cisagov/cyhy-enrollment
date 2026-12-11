@@ -114,6 +114,12 @@ export interface components {
             /** @enum {string} */
             passwordDeliveryMethod: "technical_poc_email" | "distribution_email";
             signature: components["schemas"]["Signature"];
+            /**
+             * @description Locale the attestation and acceptance letter were displayed in when signed. With the letter version, identifies the exact text executed.
+             * @default en
+             * @enum {string}
+             */
+            signedLocale: "en" | "es";
         };
         Person: {
             firstName: string;

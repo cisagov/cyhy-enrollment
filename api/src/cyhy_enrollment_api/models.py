@@ -170,6 +170,8 @@ class EnrollmentSubmission(ApiModel):
     ]
     password_delivery_method: Literal["technical_poc_email", "distribution_email"]
     signature: Signature
+    # Locale the attestation/letter was displayed in when signed.
+    signed_locale: Literal["en", "es"] = "en"
 
 
 class EnrollmentReceipt(ApiModel):
