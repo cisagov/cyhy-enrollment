@@ -42,7 +42,7 @@
     "title": "Enroll in Cyber Hygiene",
     "intro": "Request CISA's no-cost Cyber Hygiene scanning services for your organization.",
     "expectTitle": "What to expect",
-    "expectBody": "Enrollment is five short steps and takes about 5–10 minutes. You will identify your organization, choose scanning services, list the internet-facing assets to scan, and sign a service acceptance letter. After you submit, CISA reviews the enrollment and follows up by email before any scanning begins.",
+    "expectBody": "Enrollment is five short steps and takes about 5-10 minutes. You will identify your organization, choose scanning services, list the internet-facing assets to scan, and sign a service acceptance letter. After you submit, CISA reviews the enrollment and follows up by email before any scanning begins.",
     "readyTitle": "What to have ready",
     "ready": [
       "Your contact information, using your organizational email address",
@@ -147,7 +147,7 @@
   "confirm": {
     "received": "Enrollment received",
     "refIs": "Your reference number:",
-    "keep": "Keep this number — it is how you reference this enrollment when contacting CISA.",
+    "keep": "Keep this number; it is how you reference this enrollment when contacting CISA.",
     "nextTitle": "What happens next",
     "review": "CISA reviews your enrollment; services typically begin within three business days of completed sign-up.",
     "reports": "Your first reports arrive within about two weeks of the scanning start date. Report passwords are delivered separately through the delivery method you selected.",

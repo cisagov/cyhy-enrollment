@@ -7,21 +7,21 @@ owned elsewhere.
 
 This repo holds the application only. Deployment state lives in the GitOps
 config repo; AWS substrate lives in the Terraform repo. This repo's output
-is versioned container images — merging here deploys nothing.
+is versioned container images -- merging here deploys nothing.
 
 ## Layout ##
 
-- `api/` — Python/FastAPI service: `POST /enrollments`, `GET /healthz`.
+- `api/` -- Python/FastAPI service: `POST /enrollments`, `GET /healthz`.
   Owns the database: `api/openapi.yaml` is the wire contract and
   `api/db/migrations/` is the schema. Self-contained (own pyproject,
   Dockerfile, tests).
-- `frontend/` — Vue 3 + Vite form. Self-contained (own package.json,
+- `frontend/` -- Vue 3 + Vite form. Self-contained (own package.json,
   Dockerfile). Consumes the API only through TypeScript types generated
-  from `api/openapi.yaml` (`npm run gen:api`) — no shared code.
-- `docs/` — product documentation. `data-requirements.md` is the
+  from `api/openapi.yaml` (`npm run gen:api`) -- no shared code.
+- `docs/` -- product documentation. `data-requirements.md` is the
   field-level data contract and the list of open questions/assumptions.
 
-The `api/`–`frontend/` seam is deliberate: nothing is shared except the
+The `api/`-`frontend/` seam is deliberate: nothing is shared except the
 OpenAPI file, so splitting into two repos later means moving a directory
 and pointing the type generator at a released spec artifact instead of a
 relative path.

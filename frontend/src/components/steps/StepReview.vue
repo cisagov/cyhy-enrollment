@@ -38,7 +38,7 @@ const sections = computed(() => [
         sectorLabelOf(draft.organization.sector) +
           (draft.organization.sector === 'other' &&
           draft.organization.sectorOtherDescription
-            ? ` — ${draft.organization.sectorOtherDescription}`
+            ? ` - ${draft.organization.sectorOtherDescription}`
             : ''),
       ],
       [
@@ -116,7 +116,7 @@ const sections = computed(() => [
           <dl class="review">
             <template v-for="[k, v] in s.rows" :key="k">
               <dt>{{ k }}</dt>
-              <dd>{{ v || '—' }}</dd>
+              <dd>{{ v || '-' }}</dd>
             </template>
           </dl>
         </div>

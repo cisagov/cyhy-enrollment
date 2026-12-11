@@ -264,7 +264,7 @@ def validate_submission(
         errors.append(FieldError("/technicalPocs", "poc_service_uncovered",
                                  f"no technical POC covers {svc}"))
 
-    # Rules 4, 6: distribution emails — exactly one per service.
+    # Rules 4, 6: distribution emails -- exactly one per service.
     distro_counts: dict[str, int] = dict.fromkeys(selected, 0)
     for i, de in enumerate(sub.distribution_emails):
         covered, errs = _expand_applies_to(

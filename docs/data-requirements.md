@@ -1,4 +1,4 @@
-# CyHy Enrollment — Data Collection Requirements
+# CyHy Enrollment -- Data Collection Requirements
 
 Defines **what data an enrollment submission captures**. Distilled from
 `reference/Autoenrollment Wireframes and Requirements/Auto_Enrollment_UI_Requirements - nonJSON.xlsx`
@@ -9,19 +9,19 @@ document is the data contract for the MVP and the schema it grows into.
 ## MVP scope
 
 The MVP is **data collection only**: a form that captures one enrollment
-submission into PostgreSQL. Append-only — no editing after submission, no
+submission into PostgreSQL. Append-only -- no editing after submission, no
 user accounts, no identity provider. A separate process (owned elsewhere)
 reads the database and creates ServiceNow records; everything downstream of
 the row is out of scope here.
 
 Deferred beyond MVP (the schema reserves room; the MVP does not implement):
 
-- Identity-provider authentication (Login.gov or alternative — pending OCIO).
+- Identity-provider authentication (Login.gov or alternative -- pending OCIO).
   MVP collects the submitter's identity as ordinary form fields.
 - Confirmation email and report-password delivery.
 - Cross-session draft persistence.
 - Asset file import. When added, files are parsed **client-side** in the
-  browser and feed the same manual-entry fields and validation path — the
+  browser and feed the same manual-entry fields and validation path -- the
   server never accepts file uploads, and no object storage is needed.
 
 ServiceNow integration is **out of scope for this project entirely** (not
@@ -58,11 +58,11 @@ after submission.
 | `website` | Required, URL (`https://` placeholder in wireframe) |
 | `employee_size` | Required, single select; option list unconfirmed |
 | `customer_segment` | Required, single select; option list unconfirmed. Likely an input to the Domain Scanning eligibility rule |
-| HQ address | `address_line1` (req), `address_line2` (shown required in wireframe — presumed error, treat as optional), `city` (req), `county` (req, free text), `state_territory` (req, select), `zip_postal` (req, masked), `country` (req; wireframe prefills "United States of America") |
+| HQ address | `address_line1` (req), `address_line2` (shown required in wireframe -- presumed error, treat as optional), `city` (req), `county` (req, free text), `state_territory` (req, select), `zip_postal` (req, masked), `country` (req; wireframe prefills "United States of America") |
 | `sector` | Single critical-infrastructure sector/subsector selection, **or** `other` |
 | `sector_other_description` | Free text; required iff `sector = other`; feeds intake review for final sector assignment |
 
-Sector selection taxonomy (from wireframe): six groups — Government &
+Sector selection taxonomy (from wireframe): six groups -- Government &
 Public Services (Government Facilities, Emergency Services, Election
 Infrastructure, Nuclear Reactors Materials & Waste), Physical
 Infrastructure, Industrial & Energy, Digital & Communications, Lifeline
@@ -83,31 +83,31 @@ open policy question.
 |---|---|
 | `first_name`, `last_name` | Required |
 | `email` | Required, validated; must be an organizational email address (wireframe rule; enforcement approach TBD) |
-| `phone` | Required, US-masked (`___-___-____`) in wireframe (spreadsheet said "if available" — wireframe wins pending confirmation) |
+| `phone` | Required, US-masked (`___-___-____`) in wireframe (spreadsheet said "if available" -- wireframe wins pending confirmation) |
 
 In the full product these come read-only from the authenticated identity
 and are locked to the attestation ("cannot be changed after status
 confirmation; to request updates, contact the VS team"). In the MVP they
 are form fields; the attestation still binds to them.
 
-### Service selections (1–3 per enrollment)
+### Service selections (1-3 per enrollment)
 
 | Service | Rule |
 |---|---|
-| `VS` — Vulnerability Scanning | Selectable by all |
-| `WAS` — Web Application Scanning | Selectable by all |
-| `DS` — Domain Scanning | Only when the organization meets the eligibility rule (lifeline-sector / customer-segment based — exact rule unconfirmed); requires VS also selected |
+| `VS` -- Vulnerability Scanning | Selectable by all |
+| `WAS` -- Web Application Scanning | Selectable by all |
+| `DS` -- Domain Scanning | Only when the organization meets the eligibility rule (lifeline-sector / customer-segment based -- exact rule unconfirmed); requires VS also selected |
 
 At least one service required. Everything in Service Details below is
 captured **per applicable service** via an "applies to" assignment that may
 only reference selected services.
 
-### Technical points of contact (1–3 per enrollment)
+### Technical points of contact (1-3 per enrollment)
 
 | Field | Type / rule |
 |---|---|
 | `first_name`, `last_name` | Required |
-| `job_title` | In the requirements spreadsheet but absent from the wireframe — carry as optional until confirmed |
+| `job_title` | In the requirements spreadsheet but absent from the wireframe -- carry as optional until confirmed |
 | `email` | Required, validated |
 | `phone` | Required, US-masked |
 | `applies_to` | ≥1 of the selected services |
@@ -144,7 +144,7 @@ Passwords themselves are never stored in the enrollment data.
 | Field | Type / rule |
 |---|---|
 | `service` | Which selected service the asset set belongs to |
-| `entry_method` | `manual` \| `file_import` (provenance only — both arrive as the same payload) |
+| `entry_method` | `manual` \| `file_import` (provenance only -- both arrive as the same payload) |
 | `source_file_name` | Optional; set when entries came from a client-side-parsed file |
 | `raw_entries` | Submitted text as entered |
 | `normalized_assets` | Parsed, validated entries |
@@ -154,8 +154,8 @@ Asset types are strictly per service and must not be mixed. Formats per
 the wireframes (slide 13/15 asset cards):
 
 - **VS** ("Public Facing Networks"): **IPv4 and IPv6** (deliberate
-  extension — the wireframe says IPv4 only), three accepted
-  formats — CIDR (`198.51.100.0/24`), IP range
+  extension -- the wireframe says IPv4 only), three accepted
+  formats -- CIDR (`198.51.100.0/24`), IP range
   (`198.51.100.1-198.51.100.200`), single IP (`198.51.100.1`). Entries
   separated by comma or line break.
 - **WAS** ("Public Web Applications"): full URLs **including scheme**
@@ -170,7 +170,7 @@ the wireframes (slide 13/15 asset cards):
 
 WAS and DS cards carry an ownership assertion in their instructions ("all
 listed targets must be owned by your organization... authority to modify")
-— part of what the final attestation covers.
+-- part of what the final attestation covers.
 
 Asset count limits vary by organization profile (limits unconfirmed).
 File import (deferred) is a frontend convenience: the browser parses the
@@ -204,15 +204,15 @@ operational behavior unconfirmed; data capture is unaffected).
 
 ## Open items (owned by the dev team / CISA, blocking full fidelity but not the MVP schema)
 
-1. Authentication route (Login.gov vs alternative) — OCIO.
-2. Attestation and acceptance-letter language — OCC.
-3. Full Name vs Full Legal Name for typed signature — legal.
+1. Authentication route (Login.gov vs alternative) -- OCIO.
+2. Attestation and acceptance-letter language -- OCC.
+3. Full Name vs Full Legal Name for typed signature -- legal.
 4. Option lists for `employee_size` and `customer_segment`.
 5. Sector leaf options for the collapsed wireframe groups (Physical
    Infrastructure, Industrial & Energy, Digital & Communications, Lifeline
    Services, Additional Options).
 6. Technical POC `job_title`: in the spreadsheet, absent from the
-   wireframe — which is right?
+   wireframe -- which is right?
 7. Whether distribution-email/password-delivery assignments are CyHy-wide
    or per-service.
 8. Domain Scanning eligibility rule, exact definition (sector- and/or
@@ -222,7 +222,7 @@ operational behavior unconfirmed; data capture is unaffected).
     CSV/.txt, size "XXMB").
 11. Sector "Other" intake-review workflow.
 12. HQ must be US-only (wireframe) vs international addresses accepted
-    (spreadsheet) — and international support routing (JCDC?).
+    (spreadsheet) -- and international support routing (JCDC?).
 13. Scan-date operational notification behavior (≤2 weeks vs more).
 14. Submitter POC phone: required (wireframe) vs "if available"
     (spreadsheet); and how "organizational email address" is enforced.
@@ -234,7 +234,7 @@ address per service; technical POC cap is three.
 ## Working assumptions (best guesses pending dev-team confirmation)
 
 Numbered to match the open items above. Guesses live in seed data or API
-validation — never DDL constraints — so corrections don't require
+validation -- never DDL constraints -- so corrections don't require
 migrations.
 
 1. Auth: none in MVP (decided); Login.gov when it arrives.
@@ -243,8 +243,8 @@ migrations.
 3. Typed signature label: "Full Legal Name"; stored as one field either way.
 4. `employee_size` options: `1-49`, `50-249`, `250-999`, `1000-4999`,
    `5000+` (lookup table).
-5. `customer_segment` options follow cyhy-db's `AgencyType` enum —
-   FEDERAL, STATE, LOCAL, TRIBAL, TERRITORIAL, PRIVATE — so values map
+5. `customer_segment` options follow cyhy-db's `AgencyType` enum --
+   FEDERAL, STATE, LOCAL, TRIBAL, TERRITORIAL, PRIVATE -- so values map
    cleanly onto CyHy request docs later (lookup table).
 6. Technical POC `job_title`: kept, optional.
 7. Distribution email: per-service (junction table). Password delivery:
@@ -263,7 +263,7 @@ migrations.
     no hard enforcement; client-side warning on common free-mail domains.
 
 Sector taxonomy guess (lookup-table seed): the 16 CI sectors + Election
-Infrastructure distributed into the six wireframe groups — Government &
+Infrastructure distributed into the six wireframe groups -- Government &
 Public Services: Government Facilities, Emergency Services, Election
 Infrastructure, Nuclear Reactors Materials & Waste (confirmed by
 wireframe); Physical Infrastructure: Transportation Systems, Dams,
@@ -276,4 +276,4 @@ is seed data awaiting the real taxonomy.
 
 Resolved by scope decision: the source spreadsheet has submission creating
 the ServiceNow record directly; in this project ServiceNow is entirely out
-of scope — the form writes PostgreSQL only.
+of scope -- the form writes PostgreSQL only.
