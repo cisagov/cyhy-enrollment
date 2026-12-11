@@ -9,6 +9,12 @@ import es from './locales/es.json'
 export const LOCALES = ['en', 'es'] as const
 export type Locale = (typeof LOCALES)[number]
 
+/** Each language's name in itself (what its own speakers search for). */
+export const LOCALE_NAMES: Record<Locale, string> = {
+  en: 'English',
+  es: 'Español',
+}
+
 const STORAGE_KEY = 'cyhy-locale'
 
 function initialLocale(): Locale {

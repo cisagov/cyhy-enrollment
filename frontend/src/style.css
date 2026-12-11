@@ -25,6 +25,9 @@ body {
   border-bottom: 1px solid #d9d9d9;
 }
 .site-head .usa-navbar {
+  /* USWDS desktop sets width: 33% expecting a nav beside the navbar;
+     we have no nav, so take the full content column. */
+  width: 100%;
   max-width: 48rem;
   margin: 0 auto;
   padding: 0.5rem 1rem;
@@ -42,6 +45,27 @@ body {
 .agency-name { display: block; font-size: 0.85rem; color: #5c5c5c; }
 .site-head .usa-navbar { display: flex; align-items: center; }
 .lang-toggle { margin-left: auto; }
+.lang-menu { position: relative; display: inline-block; }
+.lang-menu__list {
+  position: absolute;
+  right: 0;
+  z-index: 10;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  min-width: 10rem;
+}
+.lang-menu__list button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.4rem 1rem;
+}
+.lang-menu__list button[aria-selected='true'] { font-weight: 700; }
 
 .banner-grid { padding: 0 1rem; }
 
