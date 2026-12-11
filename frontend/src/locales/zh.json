@@ -97,7 +97,7 @@
   "details": {
     "title": "服务详情",
     "verify": "验证格式",
-    "verifyOk": "✓ {n} 个资产格式有效。",
+    "verifyOk": "{n} 个资产格式有效。",
     "line": "第 {n} 行：{msg}",
     "scanLegend": "扫描应何时开始？",
     "rightAway": "立即开始",

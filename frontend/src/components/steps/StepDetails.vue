@@ -12,6 +12,7 @@ import { draft, scanDateBounds } from '../../lib/enrollment'
 import AssetEditor from '../AssetEditor.vue'
 import FieldInput from '../FieldInput.vue'
 import InfoTooltip from '../InfoTooltip.vue'
+import UsaIcon from '../UsaIcon.vue'
 
 const { t } = useI18n({ useScope: 'global' })
 const uid = useId()
@@ -105,19 +106,23 @@ function useMyInfo(i: number) {
           v-if="validCount(s.id) > 0 && errorsOf(s.id).length === 0 && dupErrors(s.id) === 0"
           class="ok"
         >
+          <UsaIcon icon="check_circle" />
           {{ t('details.verifyOk', { n: validCount(s.id) }, validCount(s.id)) }}
           <span v-if="s.assetKind === 'ip'" class="totals">
             · {{ totalsOf(s.id) }}
           </span>
         </p>
         <p v-if="errorsOf(s.id).length > 0" class="err-summary">
-          ✗ {{ t('details.errorCount', { n: errorsOf(s.id).length }, errorsOf(s.id).length) }}
+          <UsaIcon icon="cancel" />
+          {{ t('details.errorCount', { n: errorsOf(s.id).length }, errorsOf(s.id).length) }}
         </p>
         <p v-if="dupErrors(s.id) > 0" class="err-summary">
-          ✗ {{ t('details.dupCount', { n: dupErrors(s.id) }, dupErrors(s.id)) }}
+          <UsaIcon icon="cancel" />
+          {{ t('details.dupCount', { n: dupErrors(s.id) }, dupErrors(s.id)) }}
         </p>
         <p v-if="advisoryCount(s.id) > 0" class="warn-summary">
-          ⚠ {{ t('details.advisories', { n: advisoryCount(s.id) }, advisoryCount(s.id)) }}
+          <UsaIcon icon="warning" />
+          {{ t('details.advisories', { n: advisoryCount(s.id) }, advisoryCount(s.id)) }}
         </p>
       </div>
 

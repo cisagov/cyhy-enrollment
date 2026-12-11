@@ -198,6 +198,10 @@ body {
 .asset-editor { margin-top: 0.25rem; }
 .err-summary { color: #b50909; font-weight: 600; }
 .warn-summary { color: #c05600; }
+
+/* Sprite icons inherit text color; align to the text baseline (raw
+   SVGs sit on the baseline and look like they descend). */
+.app-icon { vertical-align: -0.18em; }
 .asset-editor--ruled { display: flex; align-items: stretch; gap: 2px; }
 .asset-editor__host { flex: 1; min-width: 0; }
 .asset-ruler {

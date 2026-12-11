@@ -15,6 +15,7 @@ import {
 import { draft } from '../../lib/enrollment'
 import FieldInput from '../FieldInput.vue'
 import InfoTooltip from '../InfoTooltip.vue'
+import UsaIcon from '../UsaIcon.vue'
 
 const { t } = useI18n({ useScope: 'global' })
 const org = draft.organization
@@ -110,7 +111,7 @@ function pick(sectorId: string) {
             >
               {{ sectorGroupLabelOf(g.id) }}
               <span v-if="g.sectorIds.includes(org.sector)" class="usa-tag sector-tag">
-                ✓ {{ sectorLabelOf(org.sector) }}
+                <UsaIcon icon="check" /> {{ sectorLabelOf(org.sector) }}
               </span>
             </button>
           </h4>

@@ -97,7 +97,7 @@
   "details": {
     "title": "Service details",
     "verify": "Verify format",
-    "verifyOk": "✓ {n} asset looks valid. | ✓ {n} assets look valid.",
+    "verifyOk": "{n} asset looks valid. | {n} assets look valid.",
     "line": "Line {n}: {msg}",
     "scanLegend": "When should scans begin?",
     "rightAway": "Right away",

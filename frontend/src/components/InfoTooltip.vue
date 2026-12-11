@@ -32,10 +32,8 @@ function close() {
       :aria-label="t('common.moreInfo')"
       @click="open = !open"
     >
-      <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 20 20">
-        <circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.6" />
-        <rect x="9.1" y="8.4" width="1.8" height="6" rx="0.9" fill="currentColor" />
-        <circle cx="10" cy="5.6" r="1.15" fill="currentColor" />
+      <svg class="usa-icon app-icon" aria-hidden="true" focusable="false" width="18" height="18">
+        <use href="/uswds/img/sprite.svg#info_outline"></use>
       </svg>
     </button>
     <span v-show="open" :id="panelId" class="info-tip__panel" role="note">

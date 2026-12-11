@@ -97,7 +97,7 @@
   "details": {
     "title": "Detalles de los servicios",
     "verify": "Verificar formato",
-    "verifyOk": "✓ {n} activo parece válido. | ✓ {n} activos parecen válidos.",
+    "verifyOk": "{n} activo parece válido. | {n} activos parecen válidos.",
     "line": "Línea {n}: {msg}",
     "scanLegend": "¿Cuándo deben comenzar los escaneos?",
     "rightAway": "De inmediato",

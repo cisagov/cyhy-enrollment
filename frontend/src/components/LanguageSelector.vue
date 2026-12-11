@@ -13,6 +13,7 @@ import {
   setLocale,
   type Locale,
 } from '../i18n'
+import UsaIcon from './UsaIcon.vue'
 
 const isPair = (LOCALES as readonly string[]).length === 2
 const open = ref(false)
@@ -53,7 +54,9 @@ function choose(locale: Locale) {
       :aria-expanded="open"
       @click="open = !open"
     >
-      {{ LOCALE_NAMES[currentLocale()] }} ▾
+      <UsaIcon icon="language" />
+      {{ LOCALE_NAMES[currentLocale()] }}
+      <UsaIcon icon="expand_more" />
     </button>
     <ul v-show="open" class="lang-menu__list" role="listbox">
       <li v-for="l in LOCALES" :key="l">
