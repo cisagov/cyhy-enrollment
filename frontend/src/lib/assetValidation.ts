@@ -297,16 +297,52 @@ const PARSERS: Record<AssetKind, (e: string) => string> = {
   domain: parseDsEntry,
 }
 
-/** The client-side "Verify Format": parse rawText into normalized entries. */
+/** One token of asset text, with character offsets into the raw text. */
+export interface AssetToken {
+  from: number // char offset of the trimmed token start
+  to: number // char offset past the token end
+  line: number // 1-based text line (newline-based, for display/jump)
+  raw: string
+  value?: string // normalized form when valid
+  error?: string // parser message when invalid
+}
+
+/**
+ * Tokenize raw asset text with character ranges: the editor's diagnostic
+ * source. Same separators as the server (newlines and commas) and the
+ * same per-token parsers, so validity and normalization stay in parity.
+ */
+export function tokenizeAssets(kind: AssetKind, rawText: string): AssetToken[] {
+  const tokens: AssetToken[] = []
+  const re = /[^\n,]+/g
+  let m: RegExpExecArray | null
+  while ((m = re.exec(rawText))) {
+    const trimmed = m[0].trim()
+    if (!trimmed) continue
+    const from = m.index + (m[0].length - m[0].trimStart().length)
+    const to = from + trimmed.length
+    const line = rawText.slice(0, from).split('\n').length
+    try {
+      tokens.push({ from, to, line, raw: trimmed, value: PARSERS[kind](trimmed) })
+    } catch (e) {
+      tokens.push({ from, to, line, raw: trimmed, error: (e as Error).message })
+    }
+  }
+  return tokens
+}
+
+/**
+ * The authoritative client parse: normalized entries plus per-token
+ * errors ("line" here is the 1-based token index, matching the server's
+ * split_raw semantics). Built on the tokenizer.
+ */
 export function parseAssets(kind: AssetKind, rawText: string): ParseResult {
   const entries: string[] = []
   const errors: LineError[] = []
-  splitRaw(rawText).forEach((item, i) => {
-    try {
-      entries.push(PARSERS[kind](item))
-    } catch (e) {
-      errors.push({ line: i + 1, message: `"${item}": ${(e as Error).message}` })
-    }
+  tokenizeAssets(kind, rawText).forEach((tok, i) => {
+    if (tok.error !== undefined)
+      errors.push({ line: i + 1, message: `"${tok.raw}": ${tok.error}` })
+    else entries.push(tok.value!)
   })
   return { entries, errors }
 }

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   parseAssets,
+  tokenizeAssets,
   parseDsEntry,
   parseVsEntry,
   parseWasEntry,
@@ -113,5 +114,25 @@ describe('label lookups', () => {
     expect(c.sectorLabelOf('unknown-id')).toBe('unknown-id')
     expect(c.passwordDeliveryLabelOf('distribution_email')).toBe('Distribution email')
     expect(c.serviceLabelOf('VS')).toBe('Vulnerability Scanning')
+  })
+})
+
+describe('tokenizeAssets', () => {
+  it('reports character ranges that point at the trimmed tokens', () => {
+    const text = '8.8.8.0/24,  bogus\n 1.1.1.1'
+    const toks = tokenizeAssets('ip', text)
+    expect(toks.map((t) => text.slice(t.from, t.to))).toEqual([
+      '8.8.8.0/24', 'bogus', '1.1.1.1',
+    ])
+    expect(toks.map((t) => t.line)).toEqual([1, 1, 2])
+    expect(toks[0].value).toBe('8.8.8.0/24')
+    expect(toks[1].error).toContain('not a valid IP')
+    expect(toks[2].value).toBe('1.1.1.1/32')
+  })
+
+  it('backs parseAssets with identical results', () => {
+    const { entries, errors } = parseAssets('ip', '8.8.8.0/24, bogus\n10.0.0.1')
+    expect(entries).toEqual(['8.8.8.0/24'])
+    expect(errors.map((e) => e.line)).toEqual([2, 3])
   })
 })
