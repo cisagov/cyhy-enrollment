@@ -36,7 +36,8 @@
       "foia": "FOIA requests",
       "nofear": "No FEAR Act data",
       "oig": "Office of Inspector General",
-      "privacy": "Privacy policy"
+      "privacy": "Privacy policy",
+      "github": "GitHub"
     },
     "usagov": "Looking for U.S. government information and services?",
     "usagovLink": "Visit USA.gov"
@@ -115,7 +116,9 @@
     "distroHint": "Reports are delivered to a single address; we recommend a distribution list. This address applies to all selected services.",
     "distroEmail": "Distribution email",
     "pwdLegend": "How should report passwords be delivered?",
-    "distroPlaceholder": "reports{'@'}organization.org"
+    "distroPlaceholder": "reports{'@'}organization.org",
+    "v4Total": "{n} IPv4 address | {n} IPv4 addresses",
+    "v6Total": "{n} IPv6 entry | {n} IPv6 entries"
   },
   "review": {
     "title": "Review & sign",

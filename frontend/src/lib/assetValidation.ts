@@ -297,6 +297,21 @@ const PARSERS: Record<AssetKind, (e: string) => string> = {
   domain: parseDsEntry,
 }
 
+/**
+ * Address count for a NORMALIZED v4 value (CIDR, range, or /32); null for
+ * IPv6, whose counts are astronomically large and operationally
+ * meaningless to sum.
+ */
+export function v4AddressCount(value: string): number | null {
+  if (value.includes(':')) return null
+  if (value.includes('-')) {
+    const [a, b] = value.split('-')
+    return (parseIpv4(b)! >>> 0) - (parseIpv4(a)! >>> 0) + 1
+  }
+  const prefix = Number(value.split('/')[1])
+  return 2 ** (32 - prefix)
+}
+
 /** One token of asset text, with character offsets into the raw text. */
 export interface AssetToken {
   from: number // char offset of the trimmed token start

@@ -36,7 +36,8 @@
       "foia": "Solicitudes FOIA",
       "nofear": "Datos de la Ley No FEAR",
       "oig": "Oficina del Inspector General",
-      "privacy": "Política de privacidad"
+      "privacy": "Política de privacidad",
+      "github": "GitHub"
     },
     "usagov": "¿Busca información y servicios del Gobierno de EE. UU.?",
     "usagovLink": "Visite USA.gov"
@@ -115,7 +116,9 @@
     "distroHint": "Los informes se entregan a una sola dirección; recomendamos una lista de distribución. Esta dirección se aplica a todos los servicios seleccionados.",
     "distroEmail": "Correo electrónico de distribución",
     "pwdLegend": "¿Cómo deben entregarse las contraseñas de los informes?",
-    "distroPlaceholder": "informes{'@'}organizacion.org"
+    "distroPlaceholder": "informes{'@'}organizacion.org",
+    "v4Total": "{n} dirección IPv4 | {n} direcciones IPv4",
+    "v6Total": "{n} entrada IPv6 | {n} entradas IPv6"
   },
   "review": {
     "title": "Revisar y firmar",

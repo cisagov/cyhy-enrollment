@@ -136,3 +136,14 @@ describe('tokenizeAssets', () => {
     expect(errors.map((e) => e.line)).toEqual([2, 3])
   })
 })
+
+describe('v4AddressCount', () => {
+  it('counts CIDRs, ranges, and singles; null for IPv6', async () => {
+    const { v4AddressCount } = await import('./assetValidation')
+    expect(v4AddressCount('8.8.8.0/24')).toBe(256)
+    expect(v4AddressCount('1.1.1.1/32')).toBe(1)
+    expect(v4AddressCount('1.1.1.1-1.1.1.9')).toBe(9)
+    expect(v4AddressCount('8.0.0.0/8')).toBe(16777216)
+    expect(v4AddressCount('2600:1f18::/32')).toBeNull()
+  })
+})

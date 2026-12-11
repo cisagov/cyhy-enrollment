@@ -10,6 +10,7 @@ const LINKS: Array<[string, string]> = [
   ['footer.links.nofear', 'https://www.cisa.gov/cisa-no-fear-act-reporting'],
   ['footer.links.oig', 'https://www.oig.dhs.gov/'],
   ['footer.links.privacy', 'https://www.cisa.gov/privacy-policy'],
+  ['footer.links.github', 'https://github.com/cisagov'],
 ]
 </script>
 

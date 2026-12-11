@@ -36,7 +36,8 @@
       "foia": "《信息自由法》（FOIA）申请",
       "nofear": "No FEAR 法案数据",
       "oig": "监察长办公室",
-      "privacy": "隐私政策"
+      "privacy": "隐私政策",
+      "github": "GitHub"
     },
     "usagov": "需要查找美国政府的信息和服务？",
     "usagovLink": "访问 USA.gov"
@@ -115,7 +116,9 @@
     "distroHint": "报告仅发送至一个地址；建议使用邮件分发列表。该地址适用于所有已选服务。",
     "distroEmail": "分发电子邮件",
     "pwdLegend": "报告密码应如何发送？",
-    "distroPlaceholder": "baogao{'@'}organization.org"
+    "distroPlaceholder": "baogao{'@'}organization.org",
+    "v4Total": "{n} 个 IPv4 地址",
+    "v6Total": "{n} 个 IPv6 条目"
   },
   "review": {
     "title": "审核并签署",

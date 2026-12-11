@@ -2,7 +2,7 @@
 import { computed, reactive, useId, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { type AssetToken } from '../../lib/assetValidation'
+import { v4AddressCount, type AssetToken } from '../../lib/assetValidation'
 import { SERVICES } from '../../lib/constants'
 import { draft, scanDateBounds } from '../../lib/enrollment'
 import AssetEditor from '../AssetEditor.vue'
@@ -20,6 +20,24 @@ const editors: Record<string, InstanceType<typeof AssetEditor> | null> = {}
 
 const errorsOf = (id: string) => (status[id] ?? []).filter((t) => t.error !== undefined)
 const validCount = (id: string) => (status[id] ?? []).filter((t) => t.value !== undefined).length
+
+/** "260 IPv4 addresses · 2 IPv6 entries" for the ip asset kind. */
+function totalsOf(id: string): string {
+  const values = (status[id] ?? [])
+    .filter((t) => t.value !== undefined)
+    .map((t) => t.value!)
+  let v4 = 0
+  let v6 = 0
+  for (const v of values) {
+    const n = v4AddressCount(v)
+    if (n === null) v6++
+    else v4 += n
+  }
+  const parts: string[] = []
+  if (v4 > 0) parts.push(t('details.v4Total', { n: v4.toLocaleString() }, v4))
+  if (v6 > 0) parts.push(t('details.v6Total', { n: v6 }, v6))
+  return parts.join(' · ')
+}
 
 function jump(id: string, tok: AssetToken) {
   editors[id]?.select(tok.from, tok.to)
@@ -79,6 +97,9 @@ function useMyInfo(i: number) {
           class="ok"
         >
           {{ t('details.verifyOk', { n: validCount(s.id) }, validCount(s.id)) }}
+          <span v-if="s.assetKind === 'ip'" class="totals">
+            · {{ totalsOf(s.id) }}
+          </span>
         </p>
         <div
           v-else-if="errorsOf(s.id).length > 0"
