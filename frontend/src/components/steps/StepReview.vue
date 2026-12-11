@@ -2,7 +2,9 @@
 import { computed, ref, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import { parseAssets, v4AddressCount } from '../../lib/assetValidation'
 import {
+  SERVICES,
   employeeSizeLabelOf,
   passwordDeliveryLabelOf,
   sectorLabelOf,
@@ -15,7 +17,10 @@ import SignaturePad from '../SignaturePad.vue'
 const { t, tm, rt } = useI18n({ useScope: 'global' })
 const uid = useId()
 const open = ref<string>('')
-const sections = computed(() => [
+
+// Org and contact details stay visible at all times; only the
+// per-service parameters collapse (behind summarized accordions).
+const flatSections = computed(() => [
   {
     id: 'submitter',
     title: t('review.sections.you'),
@@ -52,19 +57,6 @@ const sections = computed(() => [
       ],
     ],
   },
-  ...draft.selectedServices.map((id) => ({
-    id: `svc-${id}`,
-    title: serviceLabelOf(id),
-    rows: [
-      [
-        t('review.rows.scanStart'),
-        draft.details[id].scanOption === 'right_away'
-          ? t('details.rightAway')
-          : draft.details[id].scanDate,
-      ],
-      [t('review.rows.assets'), draft.details[id].assetsRaw],
-    ] as Array<[string, string]>,
-  })),
   {
     id: 'contacts',
     title: t('review.sections.contacts'),
@@ -78,6 +70,35 @@ const sections = computed(() => [
     ],
   },
 ])
+
+const serviceSections = computed(() =>
+  draft.selectedServices.map((id) => {
+    const meta = SERVICES.find((s) => s.id === id)!
+    const d = draft.details[id]
+    // Normalized entries: what is actually submitted and stored (IDNs as
+    // punycode, CIDRs canonical) -- the signer sees the real record.
+    const { entries } = parseAssets(meta.assetKind, d.assetsRaw)
+    const start =
+      d.scanOption === 'right_away' ? t('details.rightAway') : d.scanDate
+    let v4 = 0
+    if (meta.assetKind === 'ip')
+      for (const v of entries) v4 += v4AddressCount(v) ?? 0
+    const summary = [
+      t('review.entryCount', { n: entries.length }, entries.length),
+      ...(v4 > 0 ? [t('details.v4Total', { n: v4.toLocaleString() }, v4)] : []),
+      start,
+    ].join(' · ')
+    return {
+      id: `svc-${id}`,
+      title: serviceLabelOf(id),
+      summary,
+      rows: [
+        [t('review.rows.scanStart'), start],
+        [t('review.rows.assets'), entries.join('\n')],
+      ] as Array<[string, string]>,
+    }
+  }),
+)
 </script>
 
 <template>
@@ -100,8 +121,18 @@ const sections = computed(() => [
       </div>
     </div>
 
+    <div v-for="s in flatSections" :key="s.id" class="card">
+      <h3>{{ s.title }}</h3>
+      <dl class="review">
+        <template v-for="[k, v] in s.rows" :key="k">
+          <dt>{{ k }}</dt>
+          <dd>{{ v || '-' }}</dd>
+        </template>
+      </dl>
+    </div>
+
     <div class="usa-accordion usa-accordion--bordered review-accordion">
-      <template v-for="s in sections" :key="s.id">
+      <template v-for="s in serviceSections" :key="s.id">
         <h4 class="usa-accordion__heading">
           <button
             type="button"
@@ -110,6 +141,7 @@ const sections = computed(() => [
             @click="open = open === s.id ? '' : s.id"
           >
             {{ s.title }}
+            <span class="svc-summary">{{ s.summary }}</span>
           </button>
         </h4>
         <div v-show="open === s.id" class="usa-accordion__content">

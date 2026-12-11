@@ -133,6 +133,7 @@
   },
   "review": {
     "title": "Review & sign",
+    "entryCount": "{n} entry | {n} entries",
     "warning": "Review carefully: changes cannot be made here after submission. To change a submitted enrollment, contact CyHy support.",
     "letterTitle": "Acceptance letter",
     "sections": {

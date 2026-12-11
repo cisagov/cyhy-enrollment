@@ -133,6 +133,7 @@
   },
   "review": {
     "title": "审核并签署",
+    "entryCount": "{n} 条记录",
     "warning": "请仔细审核：提交后此处将无法修改。如需更改已提交的注册，请联系 CyHy 支持团队。",
     "letterTitle": "接受函",
     "sections": {

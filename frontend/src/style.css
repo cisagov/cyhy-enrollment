@@ -147,6 +147,13 @@ body {
 .review dt { font-weight: 600; }
 .review dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .review-accordion { margin: 1rem 0; }
+.svc-summary {
+  display: block;
+  font-weight: normal;
+  font-size: 0.9rem;
+  color: #5c5c5c;
+  margin-top: 0.15rem;
+}
 
 .sigpad { margin-top: 1.5rem; }
 .sigpad canvas {

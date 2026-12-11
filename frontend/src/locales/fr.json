@@ -133,6 +133,7 @@
   },
   "review": {
     "title": "Vérifier et signer",
+    "entryCount": "{n} entrée | {n} entrées",
     "warning": "Vérifiez attentivement : aucun changement ne peut être fait ici après la soumission. Pour modifier une inscription soumise, communiquez avec l'équipe de soutien de CyHy.",
     "letterTitle": "Lettre d'acceptation",
     "sections": {

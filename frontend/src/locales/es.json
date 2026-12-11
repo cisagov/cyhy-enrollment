@@ -133,6 +133,7 @@
   },
   "review": {
     "title": "Revisar y firmar",
+    "entryCount": "{n} entrada | {n} entradas",
     "warning": "Revise con atención: aquí no se pueden hacer cambios después del envío. Para modificar una inscripción enviada, comuníquese con el equipo de soporte de CyHy.",
     "letterTitle": "Carta de aceptación",
     "sections": {
