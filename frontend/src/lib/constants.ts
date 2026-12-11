@@ -137,6 +137,23 @@ export function sectorGroupOf(sectorId: string): string | undefined {
     ?.group
 }
 
+/** Display label for a sector id (falls back to the id itself). */
+export function sectorLabelOf(sectorId: string): string {
+  for (const g of SECTOR_GROUPS)
+    for (const s of g.sectors) if (s.id === sectorId) return s.label
+  return sectorId
+}
+
+/** Display label for a customer segment id. */
+export function segmentLabelOf(segmentId: string): string {
+  return CUSTOMER_SEGMENTS.find((s) => s.id === segmentId)?.label ?? segmentId
+}
+
+export const PASSWORD_DELIVERY_LABELS: Record<string, string> = {
+  technical_poc_email: 'Technical point of contact email',
+  distribution_email: 'Distribution email',
+}
+
 // Realistic placeholder legal/administrative text for look-and-feel
 // validation. NONE of it is approved: final attestation and acceptance
 // letter language is pending OCC; the OMB control number requires PRA

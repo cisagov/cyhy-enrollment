@@ -103,3 +103,13 @@ describe('parseAssets', () => {
     expect(errors.map((e) => e.line)).toEqual([2, 3])
   })
 })
+
+describe('label lookups', () => {
+  it('maps ids to display labels', async () => {
+    const c = await import('./constants')
+    expect(c.segmentLabelOf('PRIVATE')).toBe('Private Sector')
+    expect(c.sectorLabelOf('commercial-facilities')).toBe('Commercial Facilities')
+    expect(c.sectorLabelOf('unknown-id')).toBe('unknown-id')
+    expect(c.PASSWORD_DELIVERY_LABELS.distribution_email).toBe('Distribution email')
+  })
+})

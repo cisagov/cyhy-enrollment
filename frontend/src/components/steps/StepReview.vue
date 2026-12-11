@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
 
-import { ACCEPTANCE_LETTER, SERVICES } from '../../lib/constants'
+import {
+  ACCEPTANCE_LETTER,
+  PASSWORD_DELIVERY_LABELS,
+  SERVICES,
+  sectorLabelOf,
+  segmentLabelOf,
+} from '../../lib/constants'
 import { draft, serverErrors } from '../../lib/enrollment'
 import SignaturePad from '../SignaturePad.vue'
 
@@ -23,8 +29,15 @@ const sections = computed(() => [
     rows: [
       ['Name', draft.organization.name],
       ['Website', draft.organization.website],
-      ['Segment', draft.organization.customerSegment],
-      ['Sector', draft.organization.sector],
+      ['Segment', segmentLabelOf(draft.organization.customerSegment)],
+      [
+        'Sector',
+        sectorLabelOf(draft.organization.sector) +
+          (draft.organization.sector === 'other' &&
+          draft.organization.sectorOtherDescription
+            ? ` — ${draft.organization.sectorOtherDescription}`
+            : ''),
+      ],
       [
         'HQ address',
         [
@@ -58,7 +71,11 @@ const sections = computed(() => [
         `${p.firstName} ${p.lastName} <${p.email}> (${p.appliesTo.join(', ')})`,
       ]),
       ['Distribution email', draft.distributionEmail],
-      ['Password delivery', draft.passwordDeliveryMethod.replace(/_/g, ' ')],
+      [
+        'Password delivery',
+        PASSWORD_DELIVERY_LABELS[draft.passwordDeliveryMethod] ??
+          draft.passwordDeliveryMethod,
+      ],
     ],
   },
 ])

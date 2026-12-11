@@ -2,7 +2,7 @@
 import { computed, reactive, useId, watchEffect } from 'vue'
 
 import { parseAssets, type ParseResult } from '../../lib/assetValidation'
-import { SERVICES } from '../../lib/constants'
+import { PASSWORD_DELIVERY_LABELS, SERVICES } from '../../lib/constants'
 import { draft, scanDateBounds } from '../../lib/enrollment'
 import FieldInput from '../FieldInput.vue'
 
@@ -207,7 +207,7 @@ function useMyInfo(i: number) {
             name="pwd"
           />
           <label class="usa-radio__label" :for="`${uid}-pwd-poc`">
-            Technical point of contact email
+            {{ PASSWORD_DELIVERY_LABELS.technical_poc_email }}
           </label>
         </div>
         <div class="usa-radio">
@@ -220,7 +220,7 @@ function useMyInfo(i: number) {
             name="pwd"
           />
           <label class="usa-radio__label" :for="`${uid}-pwd-distro`">
-            Distribution email
+            {{ PASSWORD_DELIVERY_LABELS.distribution_email }}
           </label>
         </div>
       </fieldset>
