@@ -225,6 +225,9 @@ const IDN_LABEL_RE = /^[\p{L}\p{M}\p{N}-]+$/u
 
 /** Lowercase + punycode a bare host via the platform URL API (UTS-46). */
 function punycodeHost(host: string): string {
+  // The URL API percent-DECODES hosts (a%41.org -> aa.org); Python's
+  // urlsplit/idna reject them. Reject before the URL API can "help".
+  if (host.includes('%')) throw new Error('invalid-idn')
   if (/[^\x00-\x7F]/.test(host))
     for (const label of host.split('.'))
       if (/[^\x00-\x7F]/.test(label) && !IDN_LABEL_RE.test(label))
@@ -358,9 +361,30 @@ export function tokenizeAssets(kind: AssetKind, rawText: string): AssetToken[] {
 
 export interface AssetWarning {
   index: number // index into the token array passed to analyzeAssets
-  severity: 'warning' | 'info'
+  // 'error' blocks submission (duplicate URLs/domains); warning/info advise.
+  severity: 'error' | 'warning' | 'info'
   code: string
   params: Record<string, string | number>
+}
+
+// RFC 3986 syntax-based normalization for duplicate comparison ONLY (the
+// stored value keeps the user's encoding, in parity with the server):
+// decode percent-escapes of unreserved characters, uppercase the rest.
+function pctNormalize(s: string): string {
+  return s.replace(/%([0-9A-Fa-f]{2})/g, (_, hex: string) => {
+    const ch = String.fromCharCode(parseInt(hex, 16))
+    return /[A-Za-z0-9\-._~]/.test(ch) ? ch : `%${hex.toUpperCase()}`
+  })
+}
+
+/**
+ * Comparison key for duplicate detection. Mirrors duplicate_key() on the
+ * server. URLs: percent-normalized path/query, empty path treated as "/".
+ */
+export function duplicateKey(kind: AssetKind, value: string): string {
+  if (kind !== 'url') return value
+  const m = value.match(/^(https?:\/\/[^/?#]*)(.*)$/)!
+  return m[1] + (m[2] === '' ? '/' : pctNormalize(m[2]))
 }
 
 interface Interval {
@@ -411,15 +435,20 @@ export function analyzeAssets(kind: AssetKind, tokens: AssetToken[]): AssetWarni
 
   tokens.forEach((tok, index) => {
     if (tok.value === undefined) return
-    const prior = firstSeen.get(tok.value)
+    const key = duplicateKey(kind, tok.value)
+    const prior = firstSeen.get(key)
     if (prior !== undefined) {
       warnings.push({
-        index, severity: 'warning', code: 'duplicate',
+        index,
+        // Duplicate IPs/blocks are advice; duplicate URLs/domains are
+        // errors (the server rejects them: asset_duplicate).
+        severity: kind === 'ip' ? 'warning' : 'error',
+        code: 'duplicate',
         params: { line: tokens[prior].line },
       })
-      return // an exact duplicate needs no further analysis
+      return // a duplicate needs no further analysis
     }
-    firstSeen.set(tok.value, index)
+    firstSeen.set(key, index)
 
     if (kind !== 'ip') {
       if (/[^\x00-\x7F]/.test(tok.raw))

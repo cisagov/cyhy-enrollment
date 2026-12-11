@@ -120,7 +120,8 @@
     "v4Total": "{n} 个 IPv4 地址",
     "v6Total": "{n} 个 IPv6 条目",
     "errorCount": "{n} 个格式错误",
-    "advisories": "{n} 条提示"
+    "advisories": "{n} 条提示",
+    "dupCount": "{n} 条重复记录"
   },
   "assetWarnings": {
     "duplicate": "与第 {line} 行重复",
@@ -272,6 +273,7 @@
     "dsEligible": "该组织不符合域名扫描的条件。",
     "assetsRequired": "{service}：请至少输入一个资产。",
     "assetErrors": "{service}：请修正 {n} 个资产格式错误。",
+    "assetDupes": "{service}：请删除 {n} 条重复记录。",
     "scanDate": "{service}：请选择从今天起一个月内的开始日期。",
     "pocMin": "请至少添加一位技术联系人。",
     "pocWho": "技术联系人 {n}",

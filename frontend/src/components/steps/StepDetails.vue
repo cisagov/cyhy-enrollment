@@ -24,7 +24,10 @@ const advisories = reactive<Record<string, AssetWarning[]>>({})
 
 const errorsOf = (id: string) => (status[id] ?? []).filter((t) => t.error !== undefined)
 const validCount = (id: string) => (status[id] ?? []).filter((t) => t.value !== undefined).length
-const advisoryCount = (id: string) => (advisories[id] ?? []).length
+const dupErrors = (id: string) =>
+  (advisories[id] ?? []).filter((w) => w.severity === 'error').length
+const advisoryCount = (id: string) =>
+  (advisories[id] ?? []).filter((w) => w.severity !== 'error').length
 
 /** "260 IPv4 addresses · 2 IPv6 entries" for the ip asset kind. */
 function totalsOf(id: string): string {
@@ -99,7 +102,7 @@ function useMyInfo(i: number) {
       </div>
       <div aria-live="polite">
         <p
-          v-if="validCount(s.id) > 0 && errorsOf(s.id).length === 0"
+          v-if="validCount(s.id) > 0 && errorsOf(s.id).length === 0 && dupErrors(s.id) === 0"
           class="ok"
         >
           {{ t('details.verifyOk', { n: validCount(s.id) }, validCount(s.id)) }}
@@ -107,8 +110,11 @@ function useMyInfo(i: number) {
             · {{ totalsOf(s.id) }}
           </span>
         </p>
-        <p v-else-if="errorsOf(s.id).length > 0" class="err-summary">
+        <p v-if="errorsOf(s.id).length > 0" class="err-summary">
           ✗ {{ t('details.errorCount', { n: errorsOf(s.id).length }, errorsOf(s.id).length) }}
+        </p>
+        <p v-if="dupErrors(s.id) > 0" class="err-summary">
+          ✗ {{ t('details.dupCount', { n: dupErrors(s.id) }, dupErrors(s.id)) }}
         </p>
         <p v-if="advisoryCount(s.id) > 0" class="warn-summary">
           ⚠ {{ t('details.advisories', { n: advisoryCount(s.id) }, advisoryCount(s.id)) }}

@@ -26,6 +26,34 @@ _DOMAIN_RE = re.compile(
     r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
 )
 
+_UNRESERVED = frozenset(
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~"
+)
+_PCT_RE = re.compile(r"%([0-9A-Fa-f]{2})")
+_URL_SPLIT_RE = re.compile(r"^(https?://[^/?#]*)(.*)$")
+
+
+def _pct_normalize(s: str) -> str:
+    """RFC 3986 syntax-based normalization: decode unreserved escapes,
+    uppercase the rest. For duplicate COMPARISON only -- stored values
+    keep the submitter's encoding."""
+    def repl(m: re.Match) -> str:
+        ch = chr(int(m.group(1), 16))
+        return ch if ch in _UNRESERVED else "%" + m.group(1).upper()
+    return _PCT_RE.sub(repl, s)
+
+
+def duplicate_key(kind: str, value: str) -> str:
+    """Comparison key for duplicate detection; mirrors duplicateKey() in
+    frontend/src/lib/assetValidation.ts. URLs compare with the path/query
+    percent-normalized and an empty path equal to '/'."""
+    if kind != "url":
+        return value
+    m = _URL_SPLIT_RE.match(value)
+    assert m is not None  # value is a normalized parse_was_entry output
+    rest = m.group(2)
+    return m.group(1) + ("/" if rest == "" else _pct_normalize(rest))
+
 
 @dataclass
 class FieldError:
@@ -212,7 +240,7 @@ def validate_submission(
     service_asset_kinds: dict[str, str],
     today_fn=date.today,
 ) -> list[FieldError]:
-    """Apply cross-field rules 2-8; return all failures found.
+    """Apply cross-field rules 2-9; return all failures found.
 
     `sector_row` is the sector lookup row ({"group_label", "is_other"}) or
     None if the submitted sector id does not exist. `service_asset_kinds`
@@ -308,6 +336,20 @@ def validate_submission(
             errors.append(FieldError(
                 f"/services/{i}/assets/entries", "asset_entries_mismatch",
                 "entries do not match the parsed rawText"))
+        # Rule 9: URLs and domains must be unique after normalization
+        # (duplicate IPs/blocks are tolerated; the UI advises instead).
+        # Only when everything parsed: otherwise entry positions do not
+        # line up with token numbers and the format errors come first.
+        if not line_errors and kind in ("url", "domain"):
+            first_seen: dict[str, int] = {}
+            for lineno, value in enumerate(parsed, start=1):
+                key = duplicate_key(kind, value)
+                if key in first_seen:
+                    errors.append(FieldError(
+                        f"/services/{i}/assets/rawText", "asset_duplicate",
+                        f"duplicate of entry {first_seen[key]}", line=lineno))
+                else:
+                    first_seen[key] = lineno
         if svc.assets.entry_method == "manual" and svc.assets.source_file_name:
             errors.append(FieldError(
                 f"/services/{i}/assets/sourceFileName", "source_file_unexpected",

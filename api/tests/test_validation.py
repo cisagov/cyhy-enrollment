@@ -6,6 +6,7 @@ import pytest
 
 from cyhy_enrollment_api.models import EnrollmentSubmission
 from cyhy_enrollment_api.validation import (
+    duplicate_key,
     one_month_from,
     parse_assets,
     parse_ds_entry,
@@ -268,3 +269,47 @@ class TestCrossField:
                                  "drawnData": "data:image/png;base64,AAAA",
                                  "typedName": "oops"})
         assert "signature_fields_mismatch" in codes(bad)
+
+
+def test_duplicate_key_percent_normalization():
+    # Mirrors duplicateKey() in frontend/src/lib/assetValidation.ts.
+    assert duplicate_key("url", "https://a.org/%66oo") == "https://a.org/foo"
+    assert duplicate_key("url", "https://a.org") == "https://a.org/"
+    assert duplicate_key("url", "https://a.org/a%2fb") == "https://a.org/a%2Fb"
+    # Reserved characters stay encoded: %2F is NOT a path separator.
+    assert duplicate_key("url", "https://a.org/a%2Fb") != duplicate_key(
+        "url", "https://a.org/a/b")
+    assert duplicate_key("domain", "a.org") == "a.org"
+    assert duplicate_key("ip", "8.8.8.0/24") == "8.8.8.0/24"
+
+
+class TestAssetDuplicates:
+    def _svc(self, service, raw, entries):
+        svc = payload().services[0].model_dump(by_alias=True)
+        svc["service"] = service
+        svc["assets"] = {"entryMethod": "manual", "rawText": raw,
+                         "entries": entries}
+        return svc
+
+    def test_duplicate_domain_rejected_case_insensitively(self):
+        svc = self._svc("DS", "agency.gov\nAGENCY.GOV",
+                        ["agency.gov", "agency.gov"])
+        errs = validate_submission(
+            payload(services=[svc]), SECTOR_WATER, ASSET_KINDS)
+        dups = [e for e in errs if e.code == "asset_duplicate"]
+        assert dups and dups[0].line == 2
+
+    def test_duplicate_url_via_percent_encoding_rejected(self):
+        svc = self._svc("WAS", "https://a.org/foo\nhttps://a.org/%66oo",
+                        ["https://a.org/foo", "https://a.org/%66oo"])
+        assert "asset_duplicate" in codes(payload(services=[svc]))
+
+    def test_empty_path_equals_slash(self):
+        svc = self._svc("WAS", "https://a.org\nhttps://a.org/",
+                        ["https://a.org", "https://a.org/"])
+        assert "asset_duplicate" in codes(payload(services=[svc]))
+
+    def test_duplicate_ips_tolerated(self):
+        svc = self._svc("VS", "8.8.8.8\n8.8.8.8/32",
+                        ["8.8.8.8/32", "8.8.8.8/32"])
+        assert "asset_duplicate" not in codes(payload(services=[svc]))

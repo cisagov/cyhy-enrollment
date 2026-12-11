@@ -120,7 +120,8 @@
     "v4Total": "{n} adresse IPv4 | {n} adresses IPv4",
     "v6Total": "{n} entrée IPv6 | {n} entrées IPv6",
     "errorCount": "{n} erreur de format | {n} erreurs de format",
-    "advisories": "{n} avis | {n} avis"
+    "advisories": "{n} avis | {n} avis",
+    "dupCount": "{n} entrée en double | {n} entrées en double"
   },
   "assetWarnings": {
     "duplicate": "doublon de la ligne {line}",
@@ -272,6 +273,7 @@
     "dsEligible": "Cette organisation n'est pas admissible à l'Analyse des domaines.",
     "assetsRequired": "{service} : entrez au moins un actif.",
     "assetErrors": "{service} : corrigez {n} erreur de format d'actif. | {service} : corrigez {n} erreurs de format d'actifs.",
+    "assetDupes": "{service} : supprimez {n} entrée en double. | {service} : supprimez {n} entrées en double.",
     "scanDate": "{service} : choisissez une date de début comprise entre aujourd'hui et un mois plus tard.",
     "pocMin": "Ajoutez au moins un contact technique.",
     "pocWho": "Contact technique {n}",

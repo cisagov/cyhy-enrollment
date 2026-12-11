@@ -120,7 +120,8 @@
     "v4Total": "{n} dirección IPv4 | {n} direcciones IPv4",
     "v6Total": "{n} entrada IPv6 | {n} entradas IPv6",
     "errorCount": "{n} error de formato | {n} errores de formato",
-    "advisories": "{n} aviso | {n} avisos"
+    "advisories": "{n} aviso | {n} avisos",
+    "dupCount": "{n} entrada duplicada | {n} entradas duplicadas"
   },
   "assetWarnings": {
     "duplicate": "duplicado de la línea {line}",
@@ -272,6 +273,7 @@
     "dsEligible": "Esta organización no es elegible para el Escaneo de dominios.",
     "assetsRequired": "{service}: ingrese al menos un activo.",
     "assetErrors": "{service}: corrija {n} error de formato de activo. | {service}: corrija {n} errores de formato de activos.",
+    "assetDupes": "{service}: elimine {n} entrada duplicada. | {service}: elimine {n} entradas duplicadas.",
     "scanDate": "{service}: elija una fecha de inicio entre hoy y un mes a partir de hoy.",
     "pocMin": "Agregue al menos un contacto técnico.",
     "pocWho": "Contacto técnico {n}",

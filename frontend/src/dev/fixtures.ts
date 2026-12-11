@@ -138,11 +138,14 @@ export function fillAssetErrors() {
     'https://admin:hunter2@portal.example-utility.org',
     'https://8.8.8.8/login',
     'https://portal.example-utility.org:99999',
+    'https://portal.example-utility.org/~status',
+    'https://portal.example-utility.org/%7Estatus', // dup via percent-encoding
   ].join('\n')
   draft.details['DS'].assetsRaw = [
     'example-utility.org',
     'https://with-a-scheme.org',
     'localhost',
+    'EXAMPLE-UTILITY.ORG', // dup after lowercasing
   ].join('\n')
 }
 
@@ -160,12 +163,10 @@ export function fillAssetWarnings() {
   ].join('\n')
   draft.details['WAS'].assetsRaw = [
     'https://portal.example-utility.org',
-    'https://portal.example-utility.org', // duplicate
     'https://mötorhead.example/tour', // IDN note
   ].join('\n')
   draft.details['DS'].assetsRaw = [
     'example-utility.org',
-    'EXAMPLE-UTILITY.ORG', // duplicate after lowercasing
     'mötorhead.example', // IDN note
   ].join('\n')
 }

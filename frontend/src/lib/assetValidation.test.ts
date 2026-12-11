@@ -213,3 +213,46 @@ describe('analyzeAssets', () => {
     expect(await analyze('ip', 'bogus\nbogus')).toEqual([])
   })
 })
+
+describe('percent-encoding in hosts (CPython/urlsplit parity)', () => {
+  it('rejects percent-escapes the URL API would decode', () => {
+    expect(() => parseDsEntry('a%41.org')).toThrow()
+    expect(() => parseWasEntry('https://a%41.org/x')).toThrow()
+  })
+})
+
+describe('duplicateKey', () => {
+  it('mirrors the server duplicate_key()', async () => {
+    const { duplicateKey } = await import('./assetValidation')
+    expect(duplicateKey('url', 'https://a.org/%66oo')).toBe('https://a.org/foo')
+    expect(duplicateKey('url', 'https://a.org')).toBe('https://a.org/')
+    expect(duplicateKey('url', 'https://a.org/a%2fb')).toBe('https://a.org/a%2Fb')
+    expect(duplicateKey('url', 'https://a.org/a%2Fb')).not.toBe(
+      duplicateKey('url', 'https://a.org/a/b'),
+    )
+    expect(duplicateKey('domain', 'a.org')).toBe('a.org')
+    expect(duplicateKey('ip', '8.8.8.0/24')).toBe('8.8.8.0/24')
+  })
+})
+
+describe('duplicate severity', () => {
+  const analyze = async (kind: 'ip' | 'url' | 'domain', text: string) => {
+    const { analyzeAssets } = await import('./assetValidation')
+    return analyzeAssets(kind, tokenizeAssets(kind, text))
+  }
+
+  it('is a warning for IPs, an error for URLs and domains', async () => {
+    expect(await analyze('ip', '8.8.8.8\n8.8.8.8')).toMatchObject([
+      { code: 'duplicate', severity: 'warning' },
+    ])
+    expect(await analyze('domain', 'a.org\na.org')).toMatchObject([
+      { code: 'duplicate', severity: 'error' },
+    ])
+    expect(await analyze('url', 'https://a.org/foo\nhttps://a.org/%66oo')).toMatchObject([
+      { code: 'duplicate', severity: 'error', params: { line: 1 } },
+    ])
+    expect(await analyze('url', 'https://a.org\nhttps://a.org/')).toMatchObject([
+      { code: 'duplicate', severity: 'error' },
+    ])
+  })
+})

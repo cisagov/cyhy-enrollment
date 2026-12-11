@@ -6,7 +6,7 @@ import { computed, reactive, ref, watch } from 'vue'
 
 import type { EnrollmentReceipt, EnrollmentSubmission } from '../api/client'
 import { currentLocale, t } from '../i18n'
-import { parseAssets } from './assetValidation'
+import { analyzeAssets, parseAssets, tokenizeAssets } from './assetValidation'
 import {
   ACCEPTANCE_LETTER_VERSION,
   ATTESTATION_VERSION,
@@ -206,13 +206,20 @@ export function validateDetails(): string[] {
     const meta = SERVICES.find((s) => s.id === id)!
     const service = serviceLabelOf(id)
     const d = draft.details[id]
-    const { entries, errors } = parseAssets(meta.assetKind, d.assetsRaw)
-    if (!d.assetsRaw.trim() || entries.length === 0)
+    const tokens = tokenizeAssets(meta.assetKind, d.assetsRaw)
+    const entries = tokens.filter((tok) => tok.value !== undefined).length
+    const errors = tokens.filter((tok) => tok.error !== undefined).length
+    if (!d.assetsRaw.trim() || entries === 0)
       e.push(t('validation.assetsRequired', { service }))
-    if (errors.length > 0)
-      e.push(
-        t('validation.assetErrors', { service, n: errors.length }, errors.length),
-      )
+    if (errors > 0)
+      e.push(t('validation.assetErrors', { service, n: errors }, errors))
+    // Duplicate URLs/domains block (severity error); the server mirrors
+    // this as asset_duplicate. Duplicate IPs only advise.
+    const dupes = analyzeAssets(meta.assetKind, tokens).filter(
+      (w) => w.severity === 'error',
+    ).length
+    if (dupes > 0)
+      e.push(t('validation.assetDupes', { service, n: dupes }, dupes))
     if (d.scanOption === 'specific_date') {
       const { min, max } = scanDateBounds()
       if (!d.scanDate || d.scanDate < min || d.scanDate > max)

@@ -120,7 +120,8 @@
     "v4Total": "{n} IPv4 address | {n} IPv4 addresses",
     "v6Total": "{n} IPv6 entry | {n} IPv6 entries",
     "errorCount": "{n} format error | {n} format errors",
-    "advisories": "{n} advisory | {n} advisories"
+    "advisories": "{n} advisory | {n} advisories",
+    "dupCount": "{n} duplicate entry | {n} duplicate entries"
   },
   "assetWarnings": {
     "duplicate": "duplicate of line {line}",
@@ -272,6 +273,7 @@
     "dsEligible": "This organization is not eligible for Domain Scanning.",
     "assetsRequired": "{service}: enter at least one asset.",
     "assetErrors": "{service}: fix {n} asset format error. | {service}: fix {n} asset format errors.",
+    "assetDupes": "{service}: remove {n} duplicate entry. | {service}: remove {n} duplicate entries.",
     "scanDate": "{service}: pick a start date between today and one month out.",
     "pocMin": "Add at least one technical point of contact.",
     "pocWho": "Technical POC {n}",

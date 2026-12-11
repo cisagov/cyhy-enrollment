@@ -60,10 +60,21 @@ describe('fillAssetErrors', () => {
     expect(vs.entries.length).toBeGreaterThanOrEqual(2)
     const was = parseAssets('url', draft.details['WAS'].assetsRaw)
     expect(was.errors.length).toBe(4)
-    expect(was.entries).toEqual(['https://portal.example-utility.org'])
+    expect(was.entries.length).toBe(3)
     const ds = parseAssets('domain', draft.details['DS'].assetsRaw)
     expect(ds.errors.length).toBe(2)
-    expect(ds.entries).toEqual(['example-utility.org'])
+    expect(ds.entries).toEqual(['example-utility.org', 'example-utility.org'])
+  })
+
+  it('includes blocking duplicates for WAS (percent-encoded) and DS', () => {
+    fillAssetErrors()
+    for (const [id, kind] of [['WAS', 'url'], ['DS', 'domain']] as const) {
+      const dups = analyzeAssets(
+        kind,
+        tokenizeAssets(kind, draft.details[id].assetsRaw),
+      ).filter((w) => w.severity === 'error')
+      expect(dups.length, `${id} duplicate errors`).toBe(1)
+    }
   })
 
   it('fails only on asset errors, not on anything else', () => {
