@@ -20,6 +20,14 @@ const props = defineProps<{
 const model = defineModel<string>({ required: true })
 const emit = defineEmits<{ status: [tokens: AssetToken[]] }>()
 
+// Repeating-SVG squiggle (CodeMirror's own technique): identical in every
+// browser, unlike native wavy text-decoration. Knobs: width = period,
+// height + path = amplitude, stroke-width = weight.
+const squiggle = (color: string) =>
+  `url('data:image/svg+xml;base64,${btoa(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="6" height="3"><path d="m0 3 l2 -2 l1 0 l2 2 l1 0" stroke="${color}" fill="none" stroke-width=".8"/></svg>`,
+  )}')`
+
 const host = ref<HTMLElement | null>(null)
 const editorReady = ref(false)
 const tokens = ref<AssetToken[]>([])
@@ -95,9 +103,8 @@ onMounted(async () => {
         borderRight: '1px solid #d9d9d9',
       },
       '.cm-lintRange-error': {
-        backgroundImage: 'none',
-        textDecoration: 'underline wavy #b50909 1.5px',
-        textUnderlineOffset: '3px',
+        backgroundImage: squiggle('#b50909'),
+        paddingBottom: '2px',
       },
       '.cm-tooltip': {
         border: '1px solid #d9d9d9',
