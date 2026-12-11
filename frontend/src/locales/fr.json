@@ -174,7 +174,46 @@
     "reports": "Vos premiers rapports arrivent environ deux semaines après la date de début de l'analyse. Les mots de passe des rapports sont envoyés séparément selon le mode de transmission que vous avez choisi.",
     "contact": "Des questions? Écrivez à {email} en indiquant votre numéro de référence."
   },
-  "letter": {},
+  "letter": {
+    "subtitle": "Autorisation de mener des analyses continues des réseaux et systèmes accessibles au public",
+    "intro": "La Cybersecurity and Infrastructure Security Agency (CISA) du Department of Homeland Security (DHS), en vertu du titre XXII du Homeland Security Act (6 U.S.C. § 651 et seq., notamment 6 U.S.C. § 659), souhaite obtenir l'autorisation de {org} afin de mener des analyses continues de réseau et de vulnérabilités sur les réseaux et systèmes de {org} accessibles au public.",
+    "goalsLead": "Les objectifs de ces activités sont les suivants :",
+    "goals": [
+      "Cataloguer les réseaux et systèmes de votre organisation accessibles au public, y compris les services en cours d'exécution et leurs niveaux de version et de correctifs",
+      "Identifier les vulnérabilités des réseaux et systèmes de votre organisation accessibles au public",
+      "Identifier les problèmes de configuration potentiels des réseaux et systèmes de votre organisation exposés au public",
+      "Maintenir une connaissance tactique des risques opérationnels et de la santé cyber de chaque entité",
+      "Alimenter la vue opérationnelle commune du cyberespace dont dispose le gouvernement",
+      "Intégrer les informations, analyses et évaluations de vulnérabilités pertinentes afin de déterminer les priorités en matière de mesures de protection et de soutien face aux menaces potentielles ou avérées",
+      "Fournir à votre organisation une « alerte précoce » au sujet de vulnérabilités spécifiques appelant des mesures concrètes"
+    ],
+    "conduct": [
+      "Les activités de la CISA proviendront d'adresses IP ou d'autres identifiants qui seront communiqués à votre organisation.",
+      "Les analyses seront ouvertement attribuables à la source d'analyse autorisée et devraient être détectées par les solutions de surveillance réseau de votre organisation. Des données seront envoyées vers les réseaux et systèmes de votre organisation correspondant aux adresses IP publiques, aux noms de domaine ou aux autres identifiants fournis par votre organisation aux fins d'analyse. Le processus a été conçu pour être aussi discret que possible : le calendrier, l'intensité et la fréquence ont été soigneusement planifiés afin de réduire au minimum le risque d'interruption de service.",
+      "Les activités menées au titre de la présente autorisation se limiteront à des analyses ; aucune tentative de connexion au réseau interne de votre organisation, de pénétration de ses systèmes ou de surveillance de son trafic réseau ne sera effectuée au titre de la présente autorisation.",
+      "Si un tiers, tel qu'un fournisseur de services infonuagiques, exploite ou maintient vos réseaux ou systèmes devant être analysés au titre de la présente autorisation, votre organisation veillera au respect de toute exigence de notification ou d'autorisation que ce tiers pourrait imposer aux services externes d'analyse des vulnérabilités. Si votre organisation est informée qu'un tel tiers interdit les analyses externes de vulnérabilités, vous en aviserez sans délai le point de contact de la CISA indiqué ci-dessous.",
+      "Les informations fournies dans la présente inscription concernant les contacts, la livraison des rapports et les actifs facilitent les activités menées au titre de la présente autorisation. Votre organisation peut mettre à jour ces informations de temps à autre, par écrit. Votre organisation doit informer sans délai la CISA de tout changement des informations d'identification utilisées pour analyser ses réseaux et systèmes au titre de la présente autorisation.",
+      "La CISA reconnaît que la présente autorisation peut être retirée à tout moment, pour quelque motif que ce soit."
+    ],
+    "contact": "Le point de contact de la CISA pour cette activité peut être joint à l'adresse {email}. Toutes les notifications, mises à jour ou autres communications concernant la présente autorisation et toute activité connexe doivent être adressées à ce point de contact de la CISA.",
+    "signLead": "En signant ci-dessous, vous acceptez ce qui suit :",
+    "terms": [
+      "Vous avez le pouvoir d'autoriser l'analyse des réseaux et systèmes soumis au titre de la présente autorisation ;",
+      "Vous autorisez la CISA à mener les activités d'analyse décrites ci-dessus ;",
+      "Vous vous engagez à informer sans délai la CISA de tout changement des informations servant à identifier les réseaux et systèmes à analyser au titre de la présente autorisation ;",
+      "Vous vous engagez à respecter toute exigence de notification ou d'autorisation que tout tiers exploitant ou maintenant vos réseaux ou systèmes pourrait imposer aux services externes d'analyse des vulnérabilités, et à aviser la CISA si l'analyse externe est ultérieurement interdite ;",
+      "Vous acceptez que, bien que les équipes de la CISA fassent de leur mieux pour mener les analyses de manière à réduire au minimum les risques pour les systèmes et réseaux de votre organisation, les activités d'analyse décrites ci-dessus comportent un certain risque de dégradation des performances des systèmes et réseaux de votre organisation ;",
+      "Vous reconnaissez que la CISA n'offre aucune garantie, de quelque nature que ce soit, concernant quelque aspect que ce soit de l'assistance fournie au titre de la présente autorisation ; et",
+      "Vous êtes habilité(e) à effectuer les certifications ci-dessus au nom de votre organisation."
+    ],
+    "dsTitle": "Autorisation de mener des analyses continues des domaines et des actifs énumérés",
+    "dsParagraphs": [
+      "En choisissant de s'inscrire à la capacité d'Analyse des domaines (Domain Scanning) du service d'analyse des vulnérabilités Cyber Hygiene de la CISA, votre organisation reconnaît et accepte ce qui suit :",
+      "Votre organisation atteste qu'elle est propriétaire des domaines fournis dans la présente inscription et qu'elle dispose de l'autorité juridique nécessaire pour permettre à la CISA de mener des activités d'analyse liées à la sécurité sur les actifs associés à ces domaines. Dans le cadre de la capacité d'Analyse des domaines, la CISA procédera à des énumérations DNS continues afin d'identifier les adresses IP associées aux domaines fournis par votre organisation. Toute adresse IP découverte au cours de ce processus sera automatiquement ajoutée au périmètre d'analyse autorisé de votre organisation et sera soumise aux mêmes analyses d'évaluation des vulnérabilités que celles appliquées aux adresses IP soumises pour l'Analyse des vulnérabilités.",
+      "En signant la présente inscription, votre organisation affirme qu'elle comprend et autorise CISA Cyber Hygiene à (1) procéder à des énumérations DNS continues des domaines fournis et (2) mener des analyses d'évaluation des vulnérabilités sur toute adresse IP déterminée comme étant associée à ces domaines.",
+      "L'ensemble des exigences, responsabilités et conditions énoncées dans le présent accord s'applique également au présent addenda et à la capacité d'Analyse des domaines."
+    ]
+  },
   "options": {
     "sizes": {
       "1-49": "1-49",
