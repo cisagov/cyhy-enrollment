@@ -8,7 +8,7 @@
     "submit": "提交注册",
     "submitting": "正在提交…",
     "htmlTitle": "注册 Cyber Hygiene {'|'} CISA",
-    "metaDesc": "为您的组织注册 CISA 免费的 Cyber Hygiene 扫描服务：漏洞扫描、Web 应用程序扫描和域名扫描。"
+    "metaDesc": "为贵组织注册 CISA 免费的 Cyber Hygiene 扫描服务：漏洞扫描、Web 应用程序扫描和域名扫描。"
   },
   "steps": {
     "start": "开始",
@@ -19,11 +19,11 @@
   },
   "banner": {
     "official": "美国政府官方网站",
-    "how": "您如何辨别",
+    "how": "辨别方法如下",
     "dotgovTitle": "官方网站使用 .gov",
     "dotgovBody": "{gov} 网站属于美国的官方政府组织。",
     "httpsTitle": "安全的 .gov 网站使用 HTTPS",
-    "httpsBody": "{lock}（锁形图标）或 {https} 表示您已安全连接到 .gov 网站。请仅在官方的安全网站上共享敏感信息。",
+    "httpsBody": "{lock} 或 {https} 表示您已安全连接到 .gov 网站。请仅在官方的安全网站上共享敏感信息。",
     "lock": "锁"
   },
   "footer": {
@@ -33,8 +33,8 @@
     "links": {
       "about": "关于 CISA",
       "accessibility": "无障碍访问",
-      "foia": "FOIA 信息公开申请",
-      "nofear": "《No FEAR 法案》数据",
+      "foia": "《信息自由法》（FOIA）申请",
+      "nofear": "No FEAR 法案数据",
       "oig": "监察长办公室",
       "privacy": "隐私政策"
     },
@@ -43,9 +43,9 @@
   },
   "start": {
     "title": "注册 Cyber Hygiene",
-    "intro": "为您的组织申请 CISA 免费的 Cyber Hygiene 扫描服务。",
+    "intro": "为贵组织申请 CISA 免费的 Cyber Hygiene 扫描服务。",
     "expectTitle": "流程说明",
-    "expectBody": "注册共五个简短步骤，约需 5-10 分钟。您将确认组织信息、选择扫描服务、列出需要扫描的面向互联网的资产，并签署服务接受函。提交后，CISA 将审核该注册，并在开始任何扫描之前通过电子邮件与您联系。",
+    "expectBody": "注册共五个简短步骤，约需 5-10 分钟。您将填写组织信息、选择扫描服务、列出需要扫描的面向互联网的资产，并签署服务接受函。提交后，CISA 将审核该注册，并在开始任何扫描之前通过电子邮件与您联系。",
     "readyTitle": "请准备好以下信息",
     "ready": [
       "您的联系信息（请使用组织电子邮件地址）",
@@ -61,14 +61,14 @@
     "email": "电子邮件",
     "phone": "电话号码",
     "authTitle": "授权",
-    "attestation": "本人确认有权为该组织注册 CISA Cyber Hygiene 服务，并确认所提供的信息尽本人所知准确无误。",
-    "authHelp": "不确定自己是否有权注册？请参阅{link}，或将本页面地址转发给贵组织中有权注册的人员。",
+    "attestation": "本人确认有权为本组织注册 CISA Cyber Hygiene 服务，并确认所提供的信息尽本人所知准确无误。",
+    "authHelp": "不确定自己是否有权注册？请参阅 {link}，或将本页面地址转发给贵组织中有权注册的人员。",
     "authHelpLink": "Cyber Hygiene 服务概览",
     "emailPlaceholder": "zhangsan{'@'}organization.org"
   },
   "org": {
     "title": "组织资料",
-    "identityTitle": "组织身份",
+    "identityTitle": "组织基本信息",
     "name": "组织名称",
     "website": "组织网站",
     "employees": "员工人数",
@@ -112,7 +112,7 @@
     "appliesToSingle": "适用于 {service}",
     "addPoc": "+ 添加联系人",
     "distroTitle": "报告分发",
-    "distroHint": "报告仅发送至一个地址；建议使用分发列表邮箱。该地址适用于所有已选服务。",
+    "distroHint": "报告仅发送至一个地址；建议使用邮件分发列表。该地址适用于所有已选服务。",
     "distroEmail": "分发电子邮件",
     "pwdLegend": "报告密码应如何发送？",
     "distroPlaceholder": "baogao{'@'}organization.org"
@@ -142,7 +142,7 @@
       "pwd": "密码发送方式"
     },
     "signTitle": "签署",
-    "signHint": "您的签名即代表贵组织使上述接受函生效。",
+    "signHint": "您的签名即表示您代表贵组织正式签署上述接受函并使其生效。",
     "signature": "签名",
     "typed": "键入",
     "drawn": "手写",
@@ -159,18 +159,18 @@
     "contact": "如有疑问，请发送电子邮件至 {email} 并注明您的参考编号。"
   },
   "letter": {
-    "intro": "本注册中所确认的组织（以下简称“本组织”）请求 CISA 通过本注册所选的 Cyber Hygiene 服务提供技术协助，以检测漏洞和配置问题，并同意下列条款：",
+    "intro": "本注册中所指明的组织（以下简称“本组织”）请求 CISA 通过本注册所选的 Cyber Hygiene 服务提供技术协助，以检测漏洞和配置问题，并同意下列条款：",
     "terms": [
       "本组织有权授权对本注册中提交的面向公众的网络、系统和域名进行扫描与评估，并授权 CISA 实施此类扫描；",
-      "本组织同意及时更新或更改用于确定依据本授权接受扫描的资产的信息；",
-      "本组织同意遵守运营或维护其面向公众资产的任何第三方可能对外部漏洞扫描施加的任何通知或授权要求，并在此类资源日后被禁止接受外部扫描时请求修改扫描安排；",
+      "本组织同意及时更新或更改用于识别依据本授权接受扫描之资产的信息；",
+      "本组织同意遵守运营或维护其面向公众的资产的任何第三方可能对外部漏洞扫描施加的任何通知或授权要求，并在此类资源日后被禁止接受外部扫描时请求修改扫描安排；",
       "本组织接受：尽管 CISA 将尽最大努力以尽量降低风险的方式实施扫描，扫描活动仍会给本组织的系统和网络带来一定的性能下降风险；",
-      "本组织同意 CISA 可与其他负有网络安全职责的联邦机构、Multi-State Information Sharing and Analysis Center 以及 Election Infrastructure Information Sharing and Analysis Center 共享所收集的数据；",
-      "本组织接受 CISA 可随时修改或停止提供该服务；",
-      "本组织确认：该服务的使用完全受联邦法律管辖，CISA 不提供任何形式的保证，包括扫描可能仅能检测有限范围的漏洞或配置问题，且不保证能够检测出所有存在的问题；",
+      "本组织同意 CISA 可与其他负有网络安全职责的联邦机构、多州信息共享与分析中心（Multi-State Information Sharing and Analysis Center）以及选举基础设施信息共享与分析中心（Election Infrastructure Information Sharing and Analysis Center）共享所收集的数据；",
+      "本组织接受：CISA 可随时修改或停止提供该服务；",
+      "本组织确认：该服务的使用仅受联邦法律管辖，CISA 不提供任何形式的保证，包括扫描可能仅能检测有限范围的漏洞或配置问题，且不保证能够检测出所有存在的问题；",
       "本组织接受：CISA 可完全自行决定暂停或终止该服务。"
     ],
-    "closing": "签署人在下方签名，即证明其有权代表本组织作出上述各项声明。"
+    "closing": "签署人在下方签名，即证明其有权代表本组织作出上述各项确认。"
   },
   "options": {
     "sizes": {
@@ -213,7 +213,7 @@
       "information-technology": "信息技术",
       "financial-services": "金融服务",
       "food-agriculture": "食品与农业",
-      "healthcare-public-health": "医疗卫生与公共卫生",
+      "healthcare-public-health": "医疗保健与公共卫生",
       "other": "其他"
     },
     "services": {
@@ -243,7 +243,7 @@
   },
   "validation": {
     "attestation": "请勾选授权声明。",
-    "yourName": "请输入您的姓名。",
+    "yourName": "请输入您的名和姓。",
     "email": "请输入有效的电子邮件地址。",
     "phone": "请按 555-555-0100 格式输入电话号码。",
     "orgName": "请输入组织名称。",
@@ -276,7 +276,7 @@
   },
   "tooltips": {
     "hq": "这些信息帮助 CISA 核实贵组织并将服务匹配到正确的行业。贵组织的总部必须位于美国。国际组织请联系 {email}，了解可能提供的协助。",
-    "sector": "行业将使命相近的组织归为一类，以便 CISA 应用合适的服务配置。有关定义以及如何归类贵组织的帮助，请参阅{link}。",
+    "sector": "行业将使命相近的组织归为一类，以便 CISA 应用合适的服务配置。有关定义以及如何归类贵组织的帮助，请参阅 {link}。",
     "sectorLink": "CISA 关键基础设施行业页面",
     "dsAssets": "请输入您申请并授权 CISA 用于 DNS 枚举和漏洞扫描的公开域名。请勿包含 https:// 或任何其他协议。"
   }
