@@ -41,6 +41,19 @@ describe('fillValid', () => {
     }
   })
 
+  it('is advisory-clean: valid demo data must not trip warnings', () => {
+    const kinds = { VS: 'ip', WAS: 'url', DS: 'domain' } as const
+    for (let i = 0; i < 25; i++) {
+      resetDraft()
+      fillValid({ services: ['VS', 'WAS', 'DS'] })
+      for (const [id, kind] of Object.entries(kinds))
+        expect(
+          analyzeAssets(kind, tokenizeAssets(kind, draft.details[id as 'VS'].assetsRaw)),
+          `${id} advisories`,
+        ).toEqual([])
+    }
+  })
+
   it('produces a buildable submission', () => {
     fillValid()
     const body = buildSubmission('00000000-0000-4000-8000-000000000000')

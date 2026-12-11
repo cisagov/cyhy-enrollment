@@ -34,8 +34,17 @@ const CITIES = [
 ] as const
 
 function publicV4(): string {
-  // First octets chosen so no second octet can produce reserved space.
+  // First octets chosen so no second octet can produce reserved space,
+  // and outside every range in the CDN snapshot (a valid fixture must
+  // not trip advisories).
   return `${pick([8, 9, 44, 64, 96, 128, 160])}.${n(224)}.${n(254) + 1}.0/24`
+}
+
+function twoDistinctV4(): [string, string] {
+  const a = publicV4()
+  let b = publicV4()
+  while (b === a) b = publicV4()
+  return [a, b]
 }
 
 function phone(): string {
@@ -91,7 +100,9 @@ export function fillValid(opts: { services?: ServiceId[] } = {}) {
       scanDate: '',
       assetsRaw:
         id === 'VS'
-          ? [publicV4(), publicV4(), `2606:4700::${(n(0xffff)).toString(16)}`].join('\n')
+          ? // 2600:1f18:: is public, non-CDN space: a clean fixture must
+            // not trip the Cloudflare advisory (2606:4700:: does).
+            [...twoDistinctV4(), `2600:1f18::${(n(0xffff)).toString(16)}`].join('\n')
           : id === 'WAS'
             ? [`https://portal.${slug}.org`, `https://login.${slug}.org`].join('\n')
             : [`${slug}.org`, `mail.${slug}.org`].join('\n'),
