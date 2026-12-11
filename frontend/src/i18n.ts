@@ -9,7 +9,10 @@ import zh from './locales/zh.json'
 // Single source of truth for all UI text. The non-English catalogs are
 // full translations pending QA and legal review (attestation and
 // acceptance letter especially -- official text comes from CISA/OCC).
-export const LOCALES = ['en', 'es', 'fr', 'zh', 'eo'] as const
+// Sorted by ISO 639-1 code: script-neutral (endonym order is undefined
+// across scripts) and stable as locales are added. en sorts first, which
+// doubles as "default on top".
+export const LOCALES = ['en', 'eo', 'es', 'fr', 'zh'] as const
 export type Locale = (typeof LOCALES)[number]
 
 /** Each language's name in itself (what its own speakers search for). */
