@@ -108,6 +108,7 @@ describe('label lookups', () => {
   it('maps ids to display labels', async () => {
     const c = await import('./constants')
     expect(c.segmentLabelOf('PRIVATE')).toBe('Private Sector')
+    expect(c.employeeSizeLabelOf('1000-4999')).toBe('1,000-4,999')
     expect(c.sectorLabelOf('commercial-facilities')).toBe('Commercial Facilities')
     expect(c.sectorLabelOf('unknown-id')).toBe('unknown-id')
     expect(c.PASSWORD_DELIVERY_LABELS.distribution_email).toBe('Distribution email')

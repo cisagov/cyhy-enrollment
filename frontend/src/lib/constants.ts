@@ -149,6 +149,11 @@ export function segmentLabelOf(segmentId: string): string {
   return CUSTOMER_SEGMENTS.find((s) => s.id === segmentId)?.label ?? segmentId
 }
 
+/** Display label for an employee-size id. */
+export function employeeSizeLabelOf(sizeId: string): string {
+  return EMPLOYEE_SIZES.find((s) => s.id === sizeId)?.label ?? sizeId
+}
+
 export const PASSWORD_DELIVERY_LABELS: Record<string, string> = {
   technical_poc_email: 'Technical point of contact email',
   distribution_email: 'Distribution email',

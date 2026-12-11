@@ -5,6 +5,7 @@ import {
   ACCEPTANCE_LETTER,
   PASSWORD_DELIVERY_LABELS,
   SERVICES,
+  employeeSizeLabelOf,
   sectorLabelOf,
   segmentLabelOf,
 } from '../../lib/constants'
@@ -29,6 +30,7 @@ const sections = computed(() => [
     rows: [
       ['Name', draft.organization.name],
       ['Website', draft.organization.website],
+      ['Employees', employeeSizeLabelOf(draft.organization.employeeSize)],
       ['Segment', segmentLabelOf(draft.organization.customerSegment)],
       [
         'Sector',

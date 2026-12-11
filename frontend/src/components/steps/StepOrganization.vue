@@ -30,7 +30,7 @@ function pick(sectorId: string) {
         <FieldInput v-model="org.website" label="Organization website" type="url" required placeholder="https://" />
         <div class="usa-form-group">
           <label class="usa-label" :for="`${uid}-size`">
-            Employee size
+            Number of employees
             <abbr title="required" class="usa-hint usa-hint--required">*</abbr>
           </label>
           <select :id="`${uid}-size`" v-model="org.employeeSize" class="usa-select" required>
