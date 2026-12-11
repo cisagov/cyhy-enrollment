@@ -187,3 +187,6 @@ body {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 .info-tip__panel a { color: #a9c8e8; }
+
+.asset-editor { margin-top: 0.25rem; }
+.error-jump { text-align: left; color: #b50909; text-decoration: underline; }

@@ -2,9 +2,10 @@
 import { computed, reactive, useId, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { parseAssets, type ParseResult } from '../../lib/assetValidation'
+import { type AssetToken } from '../../lib/assetValidation'
 import { SERVICES } from '../../lib/constants'
 import { draft, scanDateBounds } from '../../lib/enrollment'
+import AssetEditor from '../AssetEditor.vue'
 import FieldInput from '../FieldInput.vue'
 import InfoTooltip from '../InfoTooltip.vue'
 
@@ -14,10 +15,14 @@ const selected = computed(() =>
   SERVICES.filter((s) => draft.selectedServices.includes(s.id)),
 )
 const bounds = scanDateBounds()
-const verify = reactive<Record<string, ParseResult | null>>({})
+const status = reactive<Record<string, AssetToken[]>>({})
+const editors: Record<string, InstanceType<typeof AssetEditor> | null> = {}
 
-function runVerify(id: string, kind: 'ip' | 'url' | 'domain', raw: string) {
-  verify[id] = parseAssets(kind, raw)
+const errorsOf = (id: string) => (status[id] ?? []).filter((t) => t.error !== undefined)
+const validCount = (id: string) => (status[id] ?? []).filter((t) => t.value !== undefined).length
+
+function jump(id: string, tok: AssetToken) {
+  editors[id]?.select(tok.from, tok.to)
 }
 
 // With a single selected service, POC assignment is implicit.
@@ -59,35 +64,41 @@ function useMyInfo(i: number) {
           <InfoTooltip v-if="s.id === 'DS'">{{ t('tooltips.dsAssets') }}</InfoTooltip>
         </label>
         <p class="usa-hint">{{ t(`options.services.${s.id}.assetHint`) }}</p>
-        <textarea
-          :id="`${uid}-assets-${s.id}`"
+        <AssetEditor
+          :ref="(el) => (editors[s.id] = el as InstanceType<typeof AssetEditor> | null)"
           v-model="draft.details[s.id].assetsRaw"
-          class="usa-textarea"
-          rows="4"
-          @input="verify[s.id] = null"
-        ></textarea>
+          :kind="s.assetKind"
+          :placeholder="t(`options.services.${s.id}.assetHint`)"
+          :aria-label="t(`options.services.${s.id}.assetLabel`)"
+          @status="status[s.id] = $event"
+        />
       </div>
-      <button
-        type="button"
-        class="usa-button usa-button--outline"
-        @click="runVerify(s.id, s.assetKind, draft.details[s.id].assetsRaw)"
-      >
-        {{ t('details.verify') }}
-      </button>
-      <template v-if="verify[s.id]">
-        <p v-if="verify[s.id]!.errors.length === 0" class="ok">
-          {{ t('details.verifyOk', { n: verify[s.id]!.entries.length }, verify[s.id]!.entries.length) }}
+      <div aria-live="polite">
+        <p
+          v-if="validCount(s.id) > 0 && errorsOf(s.id).length === 0"
+          class="ok"
+        >
+          {{ t('details.verifyOk', { n: validCount(s.id) }, validCount(s.id)) }}
         </p>
-        <div v-else class="usa-alert usa-alert--error usa-alert--slim">
+        <div
+          v-else-if="errorsOf(s.id).length > 0"
+          class="usa-alert usa-alert--error usa-alert--slim"
+        >
           <div class="usa-alert__body">
             <ul class="usa-list">
-              <li v-for="e in verify[s.id]!.errors" :key="e.line">
-                {{ t('details.line', { n: e.line, msg: e.message }) }}
+              <li v-for="tok in errorsOf(s.id)" :key="tok.from">
+                <button
+                  type="button"
+                  class="usa-button usa-button--unstyled error-jump"
+                  @click="jump(s.id, tok)"
+                >
+                  {{ t('details.line', { n: tok.line, msg: `\"${tok.raw}\": ${tok.error}` }) }}
+                </button>
               </li>
             </ul>
           </div>
         </div>
-      </template>
+      </div>
 
       <fieldset class="usa-fieldset scan-start">
         <legend class="usa-legend">{{ t('details.scanLegend') }}</legend>
