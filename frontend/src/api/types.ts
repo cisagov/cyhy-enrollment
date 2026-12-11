@@ -59,8 +59,15 @@ export interface paths {
          *        domains stored as lowercase punycode ASCII (IDNA 2008 /
          *        UTS-46 -- e.g. motorhead-with-umlaut becomes
          *        xn--mtorhead-n4a.net), which is the wire form scanners use.
-         *     9. Whole payload at most 1 MiB; `signature.drawnData` at most
-         *        256 KiB.
+         *     9. WAS and DS entries must be unique after normalization
+         *        (`asset_duplicate`). URLs are compared with percent-encoding
+         *        normalized (unreserved escapes decoded, remaining escapes
+         *        uppercased) and an empty path equal to `/`; the stored entry
+         *        keeps the submitter's encoding. Duplicate VS entries are
+         *        accepted (the client advises instead; overlapping blocks are
+         *        legitimate).
+         *     10. Whole payload at most 1 MiB; `signature.drawnData` at most
+         *         256 KiB.
          *
          *     Idempotency: `idempotencyKey` is generated client-side per
          *     submission attempt (UUID). A retry with the same key and an
@@ -119,7 +126,7 @@ export interface components {
              * @default en
              * @enum {string}
              */
-            signedLocale: "en" | "es" | "fr" | "zh";
+            signedLocale: "en" | "es" | "fr" | "zh" | "eo";
         };
         Person: {
             firstName: string;

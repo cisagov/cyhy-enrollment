@@ -1,0 +1,326 @@
+{
+  "app": {
+    "title": "CyHy Enrollment",
+    "agency": "Cybersecurity and Infrastructure Security Agency",
+    "omb": "OMB Control No. {number} · Expiration date {date}",
+    "next": "Next",
+    "back": "Back",
+    "submit": "Submit enrollment",
+    "submitting": "Submitting…",
+    "htmlTitle": "Enroll in Cyber Hygiene {'|'} CISA",
+    "metaDesc": "Enroll your organization in CISA's no-cost Cyber Hygiene scanning services: vulnerability scanning, web application scanning, and domain scanning."
+  },
+  "steps": {
+    "start": "Start",
+    "organization": "Organization",
+    "services": "Services",
+    "details": "Service details",
+    "review": "Review & sign"
+  },
+  "banner": {
+    "official": "An official website of the United States government",
+    "how": "Here's how you know",
+    "dotgovTitle": "Official websites use .gov",
+    "dotgovBody": "A {gov} website belongs to an official government organization in the United States.",
+    "httpsTitle": "Secure .gov websites use HTTPS",
+    "httpsBody": "A {lock} or {https} means you've safely connected to the .gov website. Share sensitive information only on official, secure websites.",
+    "lock": "lock"
+  },
+  "footer": {
+    "domain": "cyhy-enrollment (development)",
+    "official": "An official website of the",
+    "agencyLink": "Cybersecurity and Infrastructure Security Agency",
+    "links": {
+      "about": "About CISA",
+      "accessibility": "Accessibility",
+      "foia": "FOIA requests",
+      "nofear": "No FEAR Act data",
+      "oig": "Office of Inspector General",
+      "privacy": "Privacy policy",
+      "github": "GitHub"
+    },
+    "usagov": "Looking for U.S. government information and services?",
+    "usagovLink": "Visit USA.gov"
+  },
+  "start": {
+    "title": "Enroll in Cyber Hygiene",
+    "intro": "Request CISA's no-cost Cyber Hygiene scanning services for your organization.",
+    "expectTitle": "What to expect",
+    "expectBody": "Enrollment is five short steps and takes about 5-10 minutes. You will identify your organization, choose scanning services, list the internet-facing assets to scan, and sign a service acceptance letter. After you submit, CISA reviews the enrollment and follows up by email before any scanning begins.",
+    "readyTitle": "What to have ready",
+    "ready": [
+      "Your contact information, using your organizational email address",
+      "Your organization's details and headquarters address",
+      "Technical point of contact name(s), email, and phone",
+      "Public IP addresses or ranges for vulnerability scanning",
+      "Public web application URLs and domains, if requesting those services"
+    ],
+    "yourInfo": "Your information",
+    "yourInfoHint": "You are the point of contact for this enrollment. Use your organizational email address.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "phone": "Phone number",
+    "authTitle": "Authorization",
+    "attestation": "I confirm that I am authorized to enroll this organization in CISA Cyber Hygiene services and that the information I provide is accurate to the best of my knowledge.",
+    "authHelp": "Not sure whether you are authorized? See the {link}, or share this page's address with the person in your organization who is.",
+    "authHelpLink": "Cyber Hygiene services overview",
+    "emailPlaceholder": "you{'@'}organization.org"
+  },
+  "org": {
+    "title": "Organization profile",
+    "identityTitle": "Organization identity",
+    "name": "Organization name",
+    "website": "Organization website",
+    "employees": "Number of employees",
+    "segment": "Customer segment",
+    "select": "Select",
+    "hqTitle": "Headquarters location",
+    "hqHint": "Provide your organization's primary business address, not your personal work location.",
+    "line1": "Address line 1",
+    "line2": "Address line 2",
+    "city": "City",
+    "county": "County",
+    "state": "State / territory",
+    "zip": "ZIP / postal code",
+    "country": "Country",
+    "sectorTitle": "Critical infrastructure sector",
+    "sectorHint": "Choose the sector that best matches your organization's primary mission.",
+    "otherLabel": "Describe your sector"
+  },
+  "servicesPage": {
+    "title": "Service selection",
+    "intro": "CISA recommends enrolling in all scanning services your organization is eligible for. Select at least one.",
+    "new": "NEW",
+    "dsHidden": "Domain Scanning is shown only to eligible organizations (based on sector and customer segment)."
+  },
+  "details": {
+    "title": "Service details",
+    "verify": "Verify format",
+    "verifyOk": "{n} asset looks valid. | {n} assets look valid.",
+    "line": "Line {n}: {msg}",
+    "scanLegend": "When should scans begin?",
+    "rightAway": "Right away",
+    "specificDate": "Specific date",
+    "scanDateAria": "Scan start date",
+    "pocTitle": "Technical points of contact",
+    "pocHint": "Who CISA coordinates with for service delivery (up to 3). A technical POC does not receive reports unless also listed for report distribution.",
+    "poc": "POC {n}",
+    "useMyInfo": "Use my information",
+    "remove": "Remove",
+    "jobTitle": "Job title",
+    "appliesTo": "Applies to",
+    "appliesToSingle": "Applies to {service}",
+    "addPoc": "+ Add POC",
+    "distroTitle": "Report distribution",
+    "distroHint": "Reports are delivered to a single address; we recommend a distribution list. This address applies to all selected services.",
+    "distroEmail": "Distribution email",
+    "pwdLegend": "How should report passwords be delivered?",
+    "distroPlaceholder": "reports{'@'}organization.org",
+    "v4Total": "{n} IPv4 address | {n} IPv4 addresses",
+    "v6Total": "{n} IPv6 entry | {n} IPv6 entries",
+    "errorCount": "{n} format error | {n} format errors",
+    "advisories": "{n} advisory | {n} advisories",
+    "dupCount": "{n} duplicate entry | {n} duplicate entries"
+  },
+  "assetWarnings": {
+    "duplicate": "duplicate of line {line}",
+    "containedIn": "contained within {value} (line {line})",
+    "overlaps": "overlaps {value} (line {line})",
+    "hugeV4": "very large block ({n} addresses); confirm this is intended",
+    "hugeV6": "very large IPv6 block; confirm this is intended",
+    "cdn": "{provider} CDN address space; scans would reach the CDN edge, not your systems",
+    "idnMapped": "stored as {ascii}"
+  },
+  "review": {
+    "title": "Review & sign",
+    "entryCount": "{n} entry | {n} entries",
+    "warning": "Review carefully: changes cannot be made here after submission. To change a submitted enrollment, contact CyHy support.",
+    "letterTitle": "Acceptance letter",
+    "sections": {
+      "you": "Your information",
+      "org": "Organization",
+      "contacts": "Contacts"
+    },
+    "rows": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "website": "Website",
+      "employees": "Employees",
+      "segment": "Segment",
+      "sector": "Sector",
+      "hq": "HQ address",
+      "scanStart": "Scan start",
+      "assets": "Assets",
+      "tpoc": "Technical POC {n}",
+      "distro": "Distribution email",
+      "pwd": "Password delivery"
+    },
+    "signTitle": "Sign",
+    "signHint": "Your signature executes the acceptance letter above on behalf of your organization.",
+    "signature": "Signature",
+    "typed": "Typed",
+    "drawn": "Drawn",
+    "fullLegalName": "Full legal name",
+    "clear": "Clear signature"
+  },
+  "confirm": {
+    "received": "Enrollment received",
+    "refIs": "Your reference number:",
+    "keep": "Keep this number; it is how you reference this enrollment when contacting CISA.",
+    "nextTitle": "What happens next",
+    "review": "CISA reviews your enrollment; services typically begin within three business days of completed sign-up.",
+    "reports": "Your first reports arrive within about two weeks of the scanning start date. Report passwords are delivered separately through the delivery method you selected.",
+    "contact": "Questions? Contact {email} and include your reference number."
+  },
+  "letter": {
+    "subtitle": "Authorization to Conduct Continuous Scans of Public-Facing Networks and Systems",
+    "intro": "The Cybersecurity and Infrastructure Security Agency (CISA) of the Department of Homeland Security (DHS), under authority of Title XXII of the Homeland Security Act (6 U.S.C. § 651 et seq., esp. 6 U.S.C. § 659) would like to gain authorization from {org} to conduct continuous network and vulnerability scanning of {org}'s publicly accessible networks and systems.",
+    "goalsLead": "The goals of these activities are to:",
+    "goals": [
+      "Catalog your organization's publicly accessible networks and systems, including services running and version/patch levels",
+      "Identify vulnerabilities on your organization's publicly accessible networks and systems",
+      "Identify potential configuration issues with your organization's public facing networks and systems",
+      "Maintain tactical awareness of the operational risks and cyber health of individual entities",
+      "Inform the government's common operational view of cyberspace",
+      "Integrate relevant information, analysis, and vulnerability assessments, in order to identify priorities for protective and support measures regarding potential or actual threats",
+      "Provide \"early warning\" of specific, actionable vulnerabilities to your organization"
+    ],
+    "conduct": [
+      "CISA activities will originate from IP addresses or other identifiers that will be made known to your organization.",
+      "Scanning will be openly attributable to the authorized scanning source, and should be detected by your organization's network monitoring solutions. Data will be sent to your organization's networks and systems corresponding to the public facing IP addresses, domain names, or other identifiers provided by your organization for scanning. The process has been designed to be as unobtrusive as possible: scheduling, intensity and frequency have been carefully planned to minimize the possibility of service disruption.",
+      "Activities under this authorization will be limited to scanning; no attempts to connect to your organization's internal network, penetrate your organization's systems, or monitor your organization's network traffic will be made under this authorization.",
+      "If a third-party, such as a cloud service provider, operates or maintains your networks or systems to be scanned pursuant to this authorization, your organization will ensure compliance with any notification or authorization requirement that such third party may impose on external vulnerability scanning services. If your organization is informed that any such third party prohibits external vulnerability scans, you will promptly notify the CISA point of contact listed below.",
+      "The contact, report delivery, and asset information provided in this enrollment facilitates the activities performed under this authorization. Your organization may provide updates to this information from time to time, in writing. Your organization must promptly update CISA of changes to the identifying information used to scan your networks and systems pursuant to this authorization.",
+      "CISA acknowledges that this authorization may be withdrawn at any time for any reason."
+    ],
+    "contact": "The CISA Point of Contact for this activity can be reached at {email}. All notifications, updates, or other communications regarding this authorization and any related activity should be sent to this CISA Point of Contact.",
+    "signLead": "By signing below, you agree to the following:",
+    "terms": [
+      "You have authority to authorize scanning of the networks and systems submitted pursuant to this authorization;",
+      "You authorize CISA to conduct the scanning activities described above;",
+      "You agree to promptly update CISA of changes to the information used to identify the networks and systems to be scanned pursuant to this authorization;",
+      "You agree to comply with any notification or authorization requirement that any third-party that operates or maintains your networks or systems may impose on external vulnerability scanning services, notifying CISA if external scanning is later prohibited;",
+      "You accept that, while CISA teams will use their best efforts to conduct scans in a way that minimizes risk to your organization's systems and networks, the scanning activities described above create some risk of degradation in performance to your organization's systems and networks;",
+      "You acknowledge that CISA provides no warranties of any kind relating to any aspect of the assistance provided under this authorization; and",
+      "You are authorized to make the above certifications on your organization's behalf."
+    ],
+    "dsTitle": "Authorization to Conduct Continuous Scans of Domains and Enumerated Assets",
+    "dsParagraphs": [
+      "By electing to enroll in the CISA Cyber Hygiene Vulnerability Scanning Domain Scanning capability, your organization acknowledges and agrees to the following:",
+      "Your organization attests that it owns the domains provided in this enrollment and has the legal authority to permit CISA to conduct security-related scanning activities on assets associated with those domains. As part of the Domain Scanning capability, CISA will perform ongoing DNS enumerations to identify IP addresses associated with the domains your organization provides. Any IP addresses discovered through this process will be automatically added to your organization's authorized scan scope and will be subject to the same vulnerability assessment scans applied to the IP addresses submitted for Vulnerability Scanning.",
+      "By signing this enrollment, your organization affirms that it understands and authorizes CISA Cyber Hygiene to (1) perform ongoing DNS enumerations of the domains provided, and (2) conduct vulnerability assessment scans on any IP addresses determined to be associated with those domains.",
+      "All requirements, responsibilities, and conditions outlined in this agreement apply equally to this addendum and the Domain Scanning capability."
+    ]
+  },
+  "options": {
+    "sizes": {
+      "1-49": "1-49",
+      "50-249": "50-249",
+      "250-999": "250-999",
+      "1000-4999": "1,000-4,999",
+      "5000+": "5,000+"
+    },
+    "segments": {
+      "FEDERAL": "Federal Government",
+      "STATE": "State Government",
+      "LOCAL": "Local Government",
+      "TRIBAL": "Tribal Government",
+      "TERRITORIAL": "Territorial Government",
+      "PRIVATE": "Private Sector"
+    },
+    "sectorGroups": {
+      "government": "Government & Public Services",
+      "physical": "Physical Infrastructure",
+      "industrial": "Industrial & Energy",
+      "digital": "Digital & Communications",
+      "lifeline": "Lifeline Services",
+      "additional": "Additional Options"
+    },
+    "sectors": {
+      "election-infrastructure": "Election Infrastructure",
+      "emergency-services": "Emergency Services",
+      "government-facilities": "Government Facilities",
+      "nuclear": "Nuclear Reactors, Materials, & Waste",
+      "commercial-facilities": "Commercial Facilities",
+      "dams": "Dams",
+      "transportation-systems": "Transportation Systems",
+      "water-wastewater": "Water & Wastewater Systems",
+      "chemical": "Chemical",
+      "critical-manufacturing": "Critical Manufacturing",
+      "defense-industrial-base": "Defense Industrial Base",
+      "energy": "Energy",
+      "communications": "Communications",
+      "information-technology": "Information Technology",
+      "financial-services": "Financial Services",
+      "food-agriculture": "Food & Agriculture",
+      "healthcare-public-health": "Healthcare & Public Health",
+      "other": "Other"
+    },
+    "services": {
+      "VS": {
+        "label": "Vulnerability Scanning",
+        "description": "Recurring scans of your public-facing networks for known vulnerabilities.",
+        "assetLabel": "Public-facing networks (IPv4 or IPv6)",
+        "assetHint": "CIDR (198.51.100.0/24, 2600:1f18::/32), range (198.51.100.1-198.51.100.200), or single IP -- one per line or comma-separated."
+      },
+      "WAS": {
+        "label": "Web Application Scanning",
+        "description": "Scans of your publicly accessible web applications for common flaws.",
+        "assetLabel": "Public web applications",
+        "assetHint": "Full URLs, e.g. https://portal.agency.gov -- one per line."
+      },
+      "DS": {
+        "label": "Domain Scanning",
+        "description": "DNS enumeration and scanning of your public domains. Requires Vulnerability Scanning; available to eligible organizations.",
+        "assetLabel": "Public domains",
+        "assetHint": "Bare domains without http(s)://, e.g. agency.gov -- one per line."
+      }
+    },
+    "passwordDelivery": {
+      "technical_poc_email": "Technical point of contact email",
+      "distribution_email": "Distribution email"
+    }
+  },
+  "validation": {
+    "attestation": "Confirm the authorization statement.",
+    "yourName": "Enter your first and last name.",
+    "email": "Enter a valid email address.",
+    "phone": "Enter a phone number as 555-555-0100.",
+    "orgName": "Enter the organization name.",
+    "website": "Enter the website as a full URL (https://...).",
+    "size": "Select the number of employees.",
+    "segment": "Select a customer segment.",
+    "address": "Complete the headquarters address.",
+    "sector": "Select a critical infrastructure sector.",
+    "sectorOther": "Describe your sector when selecting Other.",
+    "serviceMin": "Select at least one service.",
+    "dsEligible": "This organization is not eligible for Domain Scanning.",
+    "assetsRequired": "{service}: enter at least one asset.",
+    "assetErrors": "{service}: fix {n} asset format error. | {service}: fix {n} asset format errors.",
+    "assetDupes": "{service}: remove {n} duplicate entry. | {service}: remove {n} duplicate entries.",
+    "scanDate": "{service}: pick a start date between today and one month out.",
+    "pocMin": "Add at least one technical point of contact.",
+    "pocWho": "Technical POC {n}",
+    "pocName": "{who}: enter a name.",
+    "pocEmail": "{who}: enter a valid email.",
+    "pocPhone": "{who}: enter a phone as 555-555-0100.",
+    "pocService": "{who}: assign at least one service.",
+    "pocCover": "No technical POC covers {service}.",
+    "distro": "Enter a valid distribution email address.",
+    "pwd": "Choose how report passwords should be delivered.",
+    "signTyped": "Type your full legal name to sign.",
+    "signDrawn": "Draw your signature to sign.",
+    "submitFailed": "Submission failed; please try again."
+  },
+  "common": {
+    "moreInfo": "More information"
+  },
+  "tooltips": {
+    "hq": "These details let CISA verify your organization and align services to the right sector. Your organization’s headquarters must be located in the United States. International organizations should contact {email} to discuss what assistance may be available.",
+    "sector": "Sectors group organizations with similar missions so CISA can apply the right service configurations. For definitions and help mapping your organization, see the {link}.",
+    "sectorLink": "CISA Critical Infrastructure Sectors page",
+    "dsAssets": "Enter the public-facing domains you are requesting and authorizing CISA to use for DNS enumeration and vulnerability scanning. Do not include https:// or any other protocol."
+  }
+}
