@@ -58,6 +58,7 @@ export function setLocale(locale: Locale) {
 
 /** Reflect the active locale into <html lang>, title, and description. */
 export function applyLocaleToDocument() {
+  if (typeof document === 'undefined') return // tests / non-DOM contexts
   document.documentElement.lang = currentLocale()
   document.title = t('app.htmlTitle')
   document

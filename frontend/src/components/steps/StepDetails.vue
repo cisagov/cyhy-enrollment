@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 import { parseAssets, type ParseResult } from '../../lib/assetValidation'
 import { SERVICES } from '../../lib/constants'
+import { displayDate } from '../../lib/dates'
 import { draft, scanDateBounds } from '../../lib/enrollment'
 import FieldInput from '../FieldInput.vue'
 
@@ -115,15 +116,19 @@ function useMyInfo(i: number) {
             {{ t('details.specificDate') }}
           </label>
         </div>
-        <input
-          v-if="draft.details[s.id].scanOption === 'specific_date'"
-          v-model="draft.details[s.id].scanDate"
-          class="usa-input date-input"
-          type="date"
-          :min="bounds.min"
-          :max="bounds.max"
-          :aria-label="t('details.scanDateAria')"
-        />
+        <template v-if="draft.details[s.id].scanOption === 'specific_date'">
+          <input
+            v-model="draft.details[s.id].scanDate"
+            class="usa-input date-input"
+            type="date"
+            :min="bounds.min"
+            :max="bounds.max"
+            :aria-label="t('details.scanDateAria')"
+          />
+          <p v-if="draft.details[s.id].scanDate" class="usa-hint date-echo">
+            {{ displayDate(draft.details[s.id].scanDate) }}
+          </p>
+        </template>
       </fieldset>
     </div>
 
