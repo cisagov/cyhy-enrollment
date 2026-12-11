@@ -3,11 +3,13 @@ import { createI18n } from 'vue-i18n'
 import en from './locales/en.json'
 import es from './locales/es.json'
 import fr from './locales/fr.json'
+import zh from './locales/zh.json'
 
-// Single source of truth for all UI text. The Spanish and French
-// catalogs are full translations pending QA and legal review (attestation
-// and acceptance letter especially -- official text comes from CISA/OCC).
-export const LOCALES = ['en', 'es', 'fr'] as const
+// Single source of truth for all UI text. The Spanish, French, and
+// Chinese catalogs are full translations pending QA and legal review
+// (attestation and acceptance letter especially -- official text comes
+// from CISA/OCC).
+export const LOCALES = ['en', 'es', 'fr', 'zh'] as const
 export type Locale = (typeof LOCALES)[number]
 
 /** Each language's name in itself (what its own speakers search for). */
@@ -15,6 +17,7 @@ export const LOCALE_NAMES: Record<Locale, string> = {
   en: 'English',
   es: 'Español',
   fr: 'Français',
+  zh: '简体中文',
 }
 
 const STORAGE_KEY = 'cyhy-locale'
@@ -36,7 +39,7 @@ export const i18n = createI18n({
   globalInjection: true,
   locale: typeof window === 'undefined' ? 'en' : initialLocale(),
   fallbackLocale: 'en',
-  messages: { en, es, fr },
+  messages: { en, es, fr, zh },
 })
 
 /** t/te usable outside component setup (validators, label lookups). */

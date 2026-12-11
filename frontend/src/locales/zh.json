@@ -1,0 +1,282 @@
+{
+  "app": {
+    "title": "CyHy 注册",
+    "agency": "网络安全和基础设施安全局",
+    "omb": "OMB 控制编号 {number} · 失效日期 {date}",
+    "next": "下一步",
+    "back": "上一步",
+    "submit": "提交注册",
+    "submitting": "正在提交…",
+    "htmlTitle": "注册 Cyber Hygiene {'|'} CISA",
+    "metaDesc": "为您的组织注册 CISA 免费的 Cyber Hygiene 扫描服务：漏洞扫描、Web 应用程序扫描和域名扫描。"
+  },
+  "steps": {
+    "start": "开始",
+    "organization": "组织",
+    "services": "服务",
+    "details": "服务详情",
+    "review": "审核并签署"
+  },
+  "banner": {
+    "official": "美国政府官方网站",
+    "how": "您如何辨别",
+    "dotgovTitle": "官方网站使用 .gov",
+    "dotgovBody": "{gov} 网站属于美国的官方政府组织。",
+    "httpsTitle": "安全的 .gov 网站使用 HTTPS",
+    "httpsBody": "{lock}（锁形图标）或 {https} 表示您已安全连接到 .gov 网站。请仅在官方的安全网站上共享敏感信息。"
+  },
+  "footer": {
+    "domain": "cyhy-enrollment（开发环境）",
+    "official": "此为以下机构的官方网站：",
+    "agencyLink": "网络安全和基础设施安全局",
+    "links": {
+      "about": "关于 CISA",
+      "accessibility": "无障碍访问",
+      "foia": "FOIA 信息公开申请",
+      "nofear": "《No FEAR 法案》数据",
+      "oig": "监察长办公室",
+      "privacy": "隐私政策"
+    },
+    "usagov": "需要查找美国政府的信息和服务？",
+    "usagovLink": "访问 USA.gov"
+  },
+  "start": {
+    "title": "注册 Cyber Hygiene",
+    "intro": "为您的组织申请 CISA 免费的 Cyber Hygiene 扫描服务。",
+    "expectTitle": "流程说明",
+    "expectBody": "注册共五个简短步骤，约需 5-10 分钟。您将确认组织信息、选择扫描服务、列出需要扫描的面向互联网的资产，并签署服务接受函。提交后，CISA 将审核该注册，并在开始任何扫描之前通过电子邮件与您联系。",
+    "readyTitle": "请准备好以下信息",
+    "ready": [
+      "您的联系信息（请使用组织电子邮件地址）",
+      "贵组织的基本信息及总部地址",
+      "技术联系人的姓名、电子邮件和电话",
+      "用于漏洞扫描的公网 IP 地址或地址段",
+      "如申请相关服务，还需公开的 Web 应用程序 URL 和域名"
+    ],
+    "yourInfo": "您的信息",
+    "yourInfoHint": "您是本次注册的联系人。请使用您的组织电子邮件地址。",
+    "firstName": "名",
+    "lastName": "姓",
+    "email": "电子邮件",
+    "phone": "电话号码",
+    "authTitle": "授权",
+    "attestation": "本人确认有权为该组织注册 CISA Cyber Hygiene 服务，并确认所提供的信息尽本人所知准确无误。",
+    "authHelp": "不确定自己是否有权注册？请参阅{link}，或将本页面地址转发给贵组织中有权注册的人员。",
+    "authHelpLink": "Cyber Hygiene 服务概览",
+    "emailPlaceholder": "you{'@'}organization.org"
+  },
+  "org": {
+    "title": "组织资料",
+    "identityTitle": "组织身份",
+    "name": "组织名称",
+    "website": "组织网站",
+    "employees": "员工人数",
+    "segment": "客户类别",
+    "select": "请选择",
+    "hqTitle": "总部所在地",
+    "hqHint": "请提供贵组织的主要办公地址，而非您个人的工作地点。",
+    "line1": "地址第 1 行",
+    "line2": "地址第 2 行",
+    "city": "城市",
+    "county": "县",
+    "state": "州／领地",
+    "zip": "ZIP／邮政编码",
+    "country": "国家",
+    "sectorTitle": "关键基础设施行业",
+    "sectorHint": "请选择与贵组织主要使命最相符的行业。",
+    "otherLabel": "请描述您的行业"
+  },
+  "servicesPage": {
+    "title": "选择服务",
+    "intro": "CISA 建议注册贵组织符合条件的所有扫描服务。请至少选择一项。",
+    "new": "新",
+    "dsHidden": "域名扫描仅向符合条件的组织显示（取决于行业和客户类别）。"
+  },
+  "details": {
+    "title": "服务详情",
+    "verify": "验证格式",
+    "verifyOk": "✓ {n} 个资产格式有效。",
+    "line": "第 {n} 行：{msg}",
+    "scanLegend": "扫描应何时开始？",
+    "rightAway": "立即开始",
+    "specificDate": "指定日期",
+    "scanDateAria": "扫描开始日期",
+    "pocTitle": "技术联系人",
+    "pocHint": "CISA 在提供服务时的协调对象（最多 3 人）。技术联系人除非同时被指定接收报告，否则不会收到报告。",
+    "poc": "联系人 {n}",
+    "useMyInfo": "使用我的信息",
+    "remove": "删除",
+    "jobTitle": "职务",
+    "appliesTo": "适用于",
+    "appliesToSingle": "适用于 {service}",
+    "addPoc": "+ 添加联系人",
+    "distroTitle": "报告分发",
+    "distroHint": "报告仅发送至一个地址；建议使用分发列表邮箱。该地址适用于所有已选服务。",
+    "distroEmail": "分发电子邮件",
+    "pwdLegend": "报告密码应如何发送？",
+    "distroPlaceholder": "reports{'@'}organization.org"
+  },
+  "review": {
+    "title": "审核并签署",
+    "warning": "请仔细审核：提交后此处将无法修改。如需更改已提交的注册，请联系 CyHy 支持团队。",
+    "letterTitle": "接受函",
+    "sections": {
+      "you": "您的信息",
+      "org": "组织",
+      "contacts": "联系人"
+    },
+    "rows": {
+      "name": "姓名",
+      "email": "电子邮件",
+      "phone": "电话",
+      "website": "网站",
+      "employees": "员工人数",
+      "segment": "客户类别",
+      "sector": "行业",
+      "hq": "总部地址",
+      "scanStart": "扫描开始",
+      "assets": "资产",
+      "tpoc": "技术联系人 {n}",
+      "distro": "分发电子邮件",
+      "pwd": "密码发送方式"
+    },
+    "signTitle": "签署",
+    "signHint": "您的签名即代表贵组织使上述接受函生效。",
+    "signature": "签名",
+    "typed": "键入",
+    "drawn": "手写",
+    "fullLegalName": "法定全名",
+    "clear": "清除签名"
+  },
+  "confirm": {
+    "received": "注册已收到",
+    "refIs": "您的参考编号：",
+    "keep": "请妥善保存此编号；与 CISA 联系时需凭此编号查询本次注册。",
+    "nextTitle": "后续安排",
+    "review": "CISA 将审核您的注册；服务通常在完成注册后的三个工作日内开始。",
+    "reports": "首批报告将在扫描开始之日起约两周内送达。报告密码将通过您选择的发送方式单独发送。",
+    "contact": "如有疑问，请发送电子邮件至 {email} 并注明您的参考编号。"
+  },
+  "letter": {
+    "intro": "本注册中所确认的组织（以下简称“本组织”）请求 CISA 通过本注册所选的 Cyber Hygiene 服务提供技术协助，以检测漏洞和配置问题，并同意下列条款：",
+    "terms": [
+      "本组织有权授权对本注册中提交的面向公众的网络、系统和域名进行扫描与评估，并授权 CISA 实施此类扫描；",
+      "本组织同意及时更新或更改用于确定依据本授权接受扫描的资产的信息；",
+      "本组织同意遵守运营或维护其面向公众资产的任何第三方可能对外部漏洞扫描施加的任何通知或授权要求，并在此类资源日后被禁止接受外部扫描时请求修改扫描安排；",
+      "本组织接受：尽管 CISA 将尽最大努力以尽量降低风险的方式实施扫描，扫描活动仍会给本组织的系统和网络带来一定的性能下降风险；",
+      "本组织同意 CISA 可与其他负有网络安全职责的联邦机构、Multi-State Information Sharing and Analysis Center 以及 Election Infrastructure Information Sharing and Analysis Center 共享所收集的数据；",
+      "本组织接受 CISA 可随时修改或停止提供该服务；",
+      "本组织确认：该服务的使用完全受联邦法律管辖，CISA 不提供任何形式的保证，包括扫描可能仅能检测有限范围的漏洞或配置问题，且不保证能够检测出所有存在的问题；",
+      "本组织接受：CISA 可完全自行决定暂停或终止该服务。"
+    ],
+    "closing": "签署人在下方签名，即证明其有权代表本组织作出上述各项声明。"
+  },
+  "options": {
+    "sizes": {
+      "1-49": "1-49",
+      "50-249": "50-249",
+      "250-999": "250-999",
+      "1000-4999": "1,000-4,999",
+      "5000+": "5,000+"
+    },
+    "segments": {
+      "FEDERAL": "联邦政府",
+      "STATE": "州政府",
+      "LOCAL": "地方政府",
+      "TRIBAL": "部落政府",
+      "TERRITORIAL": "领地政府",
+      "PRIVATE": "私营部门"
+    },
+    "sectorGroups": {
+      "government": "政府与公共服务",
+      "physical": "实体基础设施",
+      "industrial": "工业与能源",
+      "digital": "数字与通信",
+      "lifeline": "生命线服务",
+      "additional": "其他选项"
+    },
+    "sectors": {
+      "election-infrastructure": "选举基础设施",
+      "emergency-services": "应急服务",
+      "government-facilities": "政府设施",
+      "nuclear": "核反应堆、核材料与核废料",
+      "commercial-facilities": "商业设施",
+      "dams": "水坝",
+      "transportation-systems": "交通运输系统",
+      "water-wastewater": "供水与污水处理系统",
+      "chemical": "化工",
+      "critical-manufacturing": "关键制造业",
+      "defense-industrial-base": "国防工业基础",
+      "energy": "能源",
+      "communications": "通信",
+      "information-technology": "信息技术",
+      "financial-services": "金融服务",
+      "food-agriculture": "食品与农业",
+      "healthcare-public-health": "医疗卫生与公共卫生",
+      "other": "其他"
+    },
+    "services": {
+      "VS": {
+        "label": "漏洞扫描",
+        "description": "定期扫描您面向公众的网络，以发现已知漏洞。",
+        "assetLabel": "面向公众的网络（IPv4 或 IPv6）",
+        "assetHint": "CIDR（198.51.100.0/24、2600:1f18::/32）、地址段（198.51.100.1-198.51.100.200）或单个 IP；每行一条或以逗号分隔。"
+      },
+      "WAS": {
+        "label": "Web 应用程序扫描",
+        "description": "扫描您可公开访问的 Web 应用程序，以发现常见缺陷。",
+        "assetLabel": "公开的 Web 应用程序",
+        "assetHint": "完整 URL，例如 https://portal.agency.gov；每行一条。"
+      },
+      "DS": {
+        "label": "域名扫描",
+        "description": "对您的公开域名进行 DNS 枚举和扫描。需要同时选择漏洞扫描；仅向符合条件的组织提供。",
+        "assetLabel": "公开域名",
+        "assetHint": "不含 http(s):// 的域名，例如 agency.gov；每行一条。"
+      }
+    },
+    "passwordDelivery": {
+      "technical_poc_email": "技术联系人电子邮件",
+      "distribution_email": "分发电子邮件"
+    }
+  },
+  "validation": {
+    "attestation": "请勾选授权声明。",
+    "yourName": "请输入您的姓名。",
+    "email": "请输入有效的电子邮件地址。",
+    "phone": "请按 555-555-0100 格式输入电话号码。",
+    "orgName": "请输入组织名称。",
+    "website": "请输入完整的网站 URL（https://...）。",
+    "size": "请选择员工人数。",
+    "segment": "请选择客户类别。",
+    "address": "请填写完整的总部地址。",
+    "sector": "请选择关键基础设施行业。",
+    "sectorOther": "选择“其他”时请描述您的行业。",
+    "serviceMin": "请至少选择一项服务。",
+    "dsEligible": "该组织不符合域名扫描的条件。",
+    "assetsRequired": "{service}：请至少输入一个资产。",
+    "assetErrors": "{service}：请修正 {n} 个资产格式错误。",
+    "scanDate": "{service}：请选择从今天起一个月内的开始日期。",
+    "pocMin": "请至少添加一位技术联系人。",
+    "pocWho": "技术联系人 {n}",
+    "pocName": "{who}：请输入姓名。",
+    "pocEmail": "{who}：请输入有效的电子邮件。",
+    "pocPhone": "{who}：请按 555-555-0100 格式输入电话。",
+    "pocService": "{who}：请至少指定一项服务。",
+    "pocCover": "没有技术联系人负责 {service}。",
+    "distro": "请输入有效的分发电子邮件地址。",
+    "pwd": "请选择报告密码的发送方式。",
+    "signTyped": "请键入您的法定全名以完成签署。",
+    "signDrawn": "请手写签名以完成签署。",
+    "submitFailed": "提交失败；请重试。"
+  },
+  "common": {
+    "moreInfo": "更多信息"
+  },
+  "tooltips": {
+    "hq": "这些信息帮助 CISA 核实贵组织并将服务匹配到正确的行业。贵组织的总部必须位于美国。国际组织请联系 {email}，了解可能提供的协助。",
+    "sector": "行业将使命相近的组织归为一类，以便 CISA 应用合适的服务配置。有关定义以及如何归类贵组织的帮助，请参阅{link}。",
+    "sectorLink": "CISA 关键基础设施行业页面",
+    "dsAssets": "请输入您申请并授权 CISA 用于 DNS 枚举和漏洞扫描的公开域名。请勿包含 https:// 或任何其他协议。"
+  }
+}
