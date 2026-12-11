@@ -104,13 +104,13 @@ function pick(sectorId: string) {
           <h4 class="usa-accordion__heading">
             <button
               type="button"
-              class="usa-accordion__button"
+              class="usa-accordion__button sector-group-btn"
               :aria-expanded="openGroup === g.id"
               @click="openGroup = openGroup === g.id ? '' : g.id"
             >
               {{ sectorGroupLabelOf(g.id) }}
-              <span v-if="g.sectorIds.includes(org.sector)" class="picked">
-                ({{ sectorLabelOf(org.sector) }})
+              <span v-if="g.sectorIds.includes(org.sector)" class="usa-tag sector-tag">
+                ✓ {{ sectorLabelOf(org.sector) }}
               </span>
             </button>
           </h4>

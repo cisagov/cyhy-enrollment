@@ -62,7 +62,8 @@
     "authTitle": "Authorization",
     "attestation": "I confirm that I am authorized to enroll this organization in CISA Cyber Hygiene services and that the information I provide is accurate to the best of my knowledge.",
     "authHelp": "Not sure whether you are authorized? See the {link}, or share this page's address with the person in your organization who is.",
-    "authHelpLink": "Cyber Hygiene services overview"
+    "authHelpLink": "Cyber Hygiene services overview",
+    "emailPlaceholder": "you@organization.org"
   },
   "org": {
     "title": "Organization profile",
@@ -112,7 +113,8 @@
     "distroTitle": "Report distribution",
     "distroHint": "Reports are delivered to a single address; we recommend a distribution list. This address applies to all selected services.",
     "distroEmail": "Distribution email",
-    "pwdLegend": "How should report passwords be delivered?"
+    "pwdLegend": "How should report passwords be delivered?",
+    "distroPlaceholder": "reports@organization.org"
   },
   "review": {
     "title": "Review & sign",

@@ -193,7 +193,7 @@ function useMyInfo(i: number) {
         type="email"
         format="email"
         required
-        placeholder="reports@agency.gov"
+        :placeholder="t('details.distroPlaceholder')"
       />
       <fieldset class="usa-fieldset">
         <legend class="usa-legend">

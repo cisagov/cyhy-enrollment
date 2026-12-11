@@ -32,7 +32,7 @@ const attestId = useId()
       <div class="grid2">
         <FieldInput v-model="draft.submitter.firstName" :label="t('start.firstName')" required autocomplete="given-name" />
         <FieldInput v-model="draft.submitter.lastName" :label="t('start.lastName')" required autocomplete="family-name" />
-        <FieldInput v-model="draft.submitter.email" :label="t('start.email')" type="email" format="email" required placeholder="you@agency.gov" autocomplete="email" />
+        <FieldInput v-model="draft.submitter.email" :label="t('start.email')" type="email" format="email" required :placeholder="t('start.emailPlaceholder')" autocomplete="email" />
         <FieldInput v-model="draft.submitter.phone" :label="t('start.phone')" format="phone" required placeholder="555-555-0100" autocomplete="tel" />
       </div>
     </div>

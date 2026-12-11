@@ -62,7 +62,8 @@
     "authTitle": "Autorisation",
     "attestation": "Je confirme que je suis autorisé(e) à inscrire cette organisation aux services Cyber Hygiene de la CISA et que les renseignements que je fournis sont exacts au meilleur de ma connaissance.",
     "authHelp": "Vous ne savez pas si vous êtes autorisé(e)? Consultez l'{link} ou partagez l'adresse de cette page avec la personne de votre organisation qui l'est.",
-    "authHelpLink": "aperçu des services Cyber Hygiene"
+    "authHelpLink": "aperçu des services Cyber Hygiene",
+    "emailPlaceholder": "vous@organisation.org"
   },
   "org": {
     "title": "Profil de l'organisation",
@@ -112,7 +113,8 @@
     "distroTitle": "Distribution des rapports",
     "distroHint": "Les rapports sont transmis à une seule adresse; nous recommandons une liste de distribution. Cette adresse s'applique à tous les services sélectionnés.",
     "distroEmail": "Courriel de distribution",
-    "pwdLegend": "Comment les mots de passe des rapports doivent-ils être transmis?"
+    "pwdLegend": "Comment les mots de passe des rapports doivent-ils être transmis?",
+    "distroPlaceholder": "rapports@organisation.org"
   },
   "review": {
     "title": "Vérifier et signer",

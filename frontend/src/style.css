@@ -113,7 +113,15 @@ body {
 
 .ok { color: #00a91c; }
 .usa-tag--new { background-color: #00a91c; }
-.picked { color: #005ea2; font-weight: 400; }
+.sector-group-btn { display: flex; align-items: center; gap: 0.5rem; }
+.sector-tag {
+  margin-left: auto;
+  margin-right: 1.75rem; /* clear the accordion chevron */
+  background: #005ea2;
+  text-transform: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
 .danger { color: #b50909; }
 
 .poc { border-top: 1px solid #d9d9d9; padding-top: 0.5rem; margin-top: 0.75rem; }
