@@ -55,6 +55,17 @@ def duplicate_key(kind: str, value: str) -> str:
     return m.group(1) + ("/" if rest == "" else _pct_normalize(rest))
 
 
+def _ip_interval(value: str) -> tuple[int, int, int]:
+    """(version, start, end) of a NORMALIZED VS entry (CIDR or range).
+    Mirrors intervalOf() in frontend/src/lib/assetValidation.ts."""
+    if "-" in value:
+        a, b = value.split("-")
+        sa, sb = ipaddress.ip_address(a), ipaddress.ip_address(b)
+        return (sa.version, int(sa), int(sb))
+    net = ipaddress.ip_network(value)
+    return (net.version, int(net.network_address), int(net.broadcast_address))
+
+
 @dataclass
 class FieldError:
     """One validation failure, addressable by the client."""
@@ -336,12 +347,15 @@ def validate_submission(
             errors.append(FieldError(
                 f"/services/{i}/assets/entries", "asset_entries_mismatch",
                 "entries do not match the parsed rawText"))
-        # Rule 9: URLs and domains must be unique after normalization
-        # (duplicate IPs/blocks are tolerated; the UI advises instead).
-        # Only when everything parsed: otherwise entry positions do not
-        # line up with token numbers and the format errors come first.
-        if not line_errors and kind in ("url", "domain"):
+        # Rule 9: entries must be unique after normalization for every
+        # kind (asset_duplicate), and a VS entry fully contained within
+        # another is redundant and rejected (asset_contained); partial
+        # overlap is a client-side advisory only. Only when everything
+        # parsed: otherwise entry positions do not line up with token
+        # numbers and the format errors come first.
+        if not line_errors:
             first_seen: dict[str, int] = {}
+            distinct: list[tuple[int, str]] = []
             for lineno, value in enumerate(parsed, start=1):
                 key = duplicate_key(kind, value)
                 if key in first_seen:
@@ -350,6 +364,26 @@ def validate_submission(
                         f"duplicate of entry {first_seen[key]}", line=lineno))
                 else:
                     first_seen[key] = lineno
+                    distinct.append((lineno, value))
+            if kind == "ip":
+                # Sorted by (version, start, end desc): a container
+                # precedes its contents regardless of input order; an
+                # entry ending inside the furthest-reaching earlier
+                # interval of its version is fully contained.
+                ordered = sorted(
+                    ((_ip_interval(v), ln, v) for ln, v in distinct),
+                    key=lambda t: (t[0][0], t[0][1], -t[0][2]))
+                active: tuple[tuple[int, int, int], int, str] | None = None
+                for iv, ln, v in ordered:
+                    if (active is not None and iv[0] == active[0][0]
+                            and iv[2] <= active[0][2]):
+                        errors.append(FieldError(
+                            f"/services/{i}/assets/rawText", "asset_contained",
+                            f"contained within {active[2]} (entry {active[1]})",
+                            line=ln))
+                    if (active is None or iv[0] != active[0][0]
+                            or iv[2] > active[0][2]):
+                        active = (iv, ln, v)
         if svc.assets.entry_method == "manual" and svc.assets.source_file_name:
             errors.append(FieldError(
                 f"/services/{i}/assets/sourceFileName", "source_file_unexpected",

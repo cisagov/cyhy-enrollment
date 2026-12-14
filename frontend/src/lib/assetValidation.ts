@@ -440,9 +440,8 @@ export function analyzeAssets(kind: AssetKind, tokens: AssetToken[]): AssetWarni
     if (prior !== undefined) {
       warnings.push({
         index,
-        // Duplicate IPs/blocks are advice; duplicate URLs/domains are
-        // errors (the server rejects them: asset_duplicate).
-        severity: kind === 'ip' ? 'warning' : 'error',
+        // Duplicates block for every kind (server: asset_duplicate).
+        severity: 'error',
         code: 'duplicate',
         params: { line: tokens[prior].line },
       })
@@ -481,25 +480,32 @@ export function analyzeAssets(kind: AssetKind, tokens: AssetToken[]): AssetWarni
     valid.push({ index, iv })
   })
 
-  // Overlap/containment sweep per IP version: sorted by start, an entry
-  // that begins inside the furthest-reaching earlier interval overlaps it
-  // (containment when it also ends inside).
+  // Overlap/containment sweep per IP version: sorted by start (end
+  // descending on ties, so a container precedes its contents regardless
+  // of input order). An entry starting inside the furthest-reaching
+  // earlier interval overlaps it; full containment is redundant and
+  // blocks (server: asset_contained), partial overlap only advises.
   for (const version of [4, 6] as const) {
     const sorted = valid
       .filter((v) => v.iv.version === version)
-      .sort((a, b) => (a.iv.start < b.iv.start ? -1 : a.iv.start > b.iv.start ? 1 : 0))
+      .sort((a, b) =>
+        a.iv.start < b.iv.start ? -1 : a.iv.start > b.iv.start ? 1
+        : a.iv.end > b.iv.end ? -1 : a.iv.end < b.iv.end ? 1 : 0,
+      )
     let active: { index: number; iv: Interval } | null = null
     for (const cur of sorted) {
-      if (active && cur.iv.start <= active.iv.end)
+      if (active && cur.iv.start <= active.iv.end) {
+        const contained = cur.iv.end <= active.iv.end
         warnings.push({
           index: cur.index,
-          severity: 'warning',
-          code: cur.iv.end <= active.iv.end ? 'containedIn' : 'overlaps',
+          severity: contained ? 'error' : 'warning',
+          code: contained ? 'containedIn' : 'overlaps',
           params: {
             value: tokens[active.index].value!,
             line: tokens[active.index].line,
           },
         })
+      }
       if (!active || cur.iv.end > active.iv.end) active = cur
     }
   }

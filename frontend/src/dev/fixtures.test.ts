@@ -90,6 +90,17 @@ describe('fillAssetErrors', () => {
     }
   })
 
+  it('includes a blocking IP duplicate and containment', () => {
+    fillAssetErrors()
+    const blocking = analyzeAssets(
+      'ip',
+      tokenizeAssets('ip', draft.details['VS'].assetsRaw),
+    ).filter((w) => w.severity === 'error')
+    // >= : the random public /24 may add an extra containment hit.
+    expect(blocking.filter((w) => w.code === 'duplicate').length).toBeGreaterThanOrEqual(1)
+    expect(blocking.filter((w) => w.code === 'containedIn').length).toBeGreaterThanOrEqual(1)
+  })
+
   it('fails only on asset errors, not on anything else', () => {
     fillAssetErrors()
     const details = stepValidators[3]()
@@ -112,8 +123,9 @@ describe('fillAssetWarnings', () => {
     }
     const vs = analyzeAssets('ip', tokenizeAssets('ip', draft.details['VS'].assetsRaw))
     expect(vs.map((w) => w.code).sort()).toEqual([
-      'cdn', 'cdn', 'containedIn', 'duplicate', 'hugeV4',
+      'cdn', 'cdn', 'hugeV4', 'overlaps',
     ])
+    expect(vs.every((w) => w.severity !== 'error')).toBe(true)
   })
 })
 

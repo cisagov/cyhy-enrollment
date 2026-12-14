@@ -121,7 +121,8 @@
     "v6Total": "{n} IPv6 entry | {n} IPv6 entries",
     "errorCount": "{n} format error | {n} format errors",
     "advisories": "{n} advisory | {n} advisories",
-    "dupCount": "{n} duplicate entry | {n} duplicate entries"
+    "dupCount": "{n} duplicate entry | {n} duplicate entries",
+    "containedCount": "{n} entry inside a larger block | {n} entries inside larger blocks"
   },
   "assetWarnings": {
     "duplicate": "duplicate of line {line}",
@@ -300,6 +301,7 @@
     "assetsRequired": "{service}: enter at least one asset.",
     "assetErrors": "{service}: fix {n} asset format error. | {service}: fix {n} asset format errors.",
     "assetDupes": "{service}: remove {n} duplicate entry. | {service}: remove {n} duplicate entries.",
+    "assetContained": "{service}: remove {n} entry contained within a larger block. | {service}: remove {n} entries contained within larger blocks.",
     "scanDate": "{service}: pick a start date between today and one month out.",
     "pocMin": "Add at least one technical point of contact.",
     "pocWho": "Technical POC {n}",

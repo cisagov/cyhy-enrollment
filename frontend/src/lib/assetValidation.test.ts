@@ -173,11 +173,19 @@ describe('analyzeAssets', () => {
     expect(was).toMatchObject([{ index: 1, code: 'duplicate' }])
   })
 
-  it('flags containment and overlap per version', async () => {
+  it('flags containment (error) and overlap (warning) per version', async () => {
     const w = await analyze('ip', '8.8.0.0/16\n8.8.8.0/24\n9.0.0.0-9.0.1.0\n9.0.0.255-9.0.2.0')
     expect(w).toMatchObject([
-      { index: 1, code: 'containedIn', params: { value: '8.8.0.0/16', line: 1 } },
-      { index: 3, code: 'overlaps', params: { value: '9.0.0.0-9.0.1.0', line: 3 } },
+      { index: 1, code: 'containedIn', severity: 'error', params: { value: '8.8.0.0/16', line: 1 } },
+      { index: 3, code: 'overlaps', severity: 'warning', params: { value: '9.0.0.0-9.0.1.0', line: 3 } },
+    ])
+    // Container listed second: the contained entry is still the one flagged.
+    expect(await analyze('ip', '8.8.8.0/24\n8.8.0.0/16')).toMatchObject([
+      { index: 0, code: 'containedIn', severity: 'error', params: { value: '8.8.0.0/16', line: 2 } },
+    ])
+    // Identical coverage in different forms (CIDR vs range) blocks too.
+    expect(await analyze('ip', '8.8.8.0/24\n8.8.8.0-8.8.8.255')).toMatchObject([
+      { index: 1, code: 'containedIn', severity: 'error' },
     ])
     // v4 and v6 never compared against each other
     expect(await analyze('ip', '::1:0:0/96\n8.8.8.8')).toEqual([])
@@ -241,9 +249,9 @@ describe('duplicate severity', () => {
     return analyzeAssets(kind, tokenizeAssets(kind, text))
   }
 
-  it('is a warning for IPs, an error for URLs and domains', async () => {
+  it('is an error for every kind', async () => {
     expect(await analyze('ip', '8.8.8.8\n8.8.8.8')).toMatchObject([
-      { code: 'duplicate', severity: 'warning' },
+      { code: 'duplicate', severity: 'error' },
     ])
     expect(await analyze('domain', 'a.org\na.org')).toMatchObject([
       { code: 'duplicate', severity: 'error' },

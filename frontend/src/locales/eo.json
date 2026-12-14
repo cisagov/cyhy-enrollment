@@ -121,7 +121,8 @@
     "v6Total": "{n} IPv6-enskribo | {n} IPv6-enskriboj",
     "errorCount": "{n} formata eraro | {n} formataj eraroj",
     "advisories": "{n} atentigo | {n} atentigoj",
-    "dupCount": "{n} duplikata enskribo | {n} duplikataj enskriboj"
+    "dupCount": "{n} duplikata enskribo | {n} duplikataj enskriboj",
+    "containedCount": "{n} enskribo ene de pli granda bloko | {n} enskriboj ene de pli grandaj blokoj"
   },
   "assetWarnings": {
     "duplicate": "duplikato de linio {line}",
@@ -300,6 +301,7 @@
     "assetsRequired": "{service}: enigu almenaŭ unu havaĵon.",
     "assetErrors": "{service}: korektu {n} formatan eraron de havaĵo. | {service}: korektu {n} formatajn erarojn de havaĵoj.",
     "assetDupes": "{service}: forigu {n} duplikatan enskribon. | {service}: forigu {n} duplikatajn enskribojn.",
+    "assetContained": "{service}: forigu {n} enskribon enhavatan en pli granda bloko. | {service}: forigu {n} enskribojn enhavatajn en pli grandaj blokoj.",
     "scanDate": "{service}: elektu komencan daton inter hodiaŭ kaj unu monato post hodiaŭ.",
     "pocMin": "Aldonu almenaŭ unu teknikan kontaktulon.",
     "pocWho": "Teknika kontaktulo {n}",

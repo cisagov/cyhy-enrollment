@@ -25,8 +25,10 @@ const advisories = reactive<Record<string, AssetWarning[]>>({})
 
 const errorsOf = (id: string) => (status[id] ?? []).filter((t) => t.error !== undefined)
 const validCount = (id: string) => (status[id] ?? []).filter((t) => t.value !== undefined).length
-const dupErrors = (id: string) =>
-  (advisories[id] ?? []).filter((w) => w.severity === 'error').length
+const blockingOf = (id: string, code?: string) =>
+  (advisories[id] ?? []).filter(
+    (w) => w.severity === 'error' && (code === undefined || w.code === code),
+  ).length
 const advisoryCount = (id: string) =>
   (advisories[id] ?? []).filter((w) => w.severity !== 'error').length
 
@@ -108,7 +110,7 @@ function useMyInfo(i: number) {
       </div>
       <div aria-live="polite">
         <p
-          v-if="validCount(s.id) > 0 && errorsOf(s.id).length === 0 && dupErrors(s.id) === 0"
+          v-if="validCount(s.id) > 0 && errorsOf(s.id).length === 0 && blockingOf(s.id) === 0"
           class="ok"
         >
           <UsaIcon icon="check_circle" />
@@ -121,9 +123,13 @@ function useMyInfo(i: number) {
           <UsaIcon icon="cancel" />
           {{ t('details.errorCount', { n: errorsOf(s.id).length }, errorsOf(s.id).length) }}
         </p>
-        <p v-if="dupErrors(s.id) > 0" class="err-summary">
+        <p v-if="blockingOf(s.id, 'duplicate') > 0" class="err-summary">
           <UsaIcon icon="cancel" />
-          {{ t('details.dupCount', { n: dupErrors(s.id) }, dupErrors(s.id)) }}
+          {{ t('details.dupCount', { n: blockingOf(s.id, 'duplicate') }, blockingOf(s.id, 'duplicate')) }}
+        </p>
+        <p v-if="blockingOf(s.id, 'containedIn') > 0" class="err-summary">
+          <UsaIcon icon="cancel" />
+          {{ t('details.containedCount', { n: blockingOf(s.id, 'containedIn') }, blockingOf(s.id, 'containedIn')) }}
         </p>
         <p v-if="advisoryCount(s.id) > 0" class="warn-summary">
           <UsaIcon icon="warning" />

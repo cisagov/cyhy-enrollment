@@ -309,7 +309,35 @@ class TestAssetDuplicates:
                         ["https://a.org", "https://a.org/"])
         assert "asset_duplicate" in codes(payload(services=[svc]))
 
-    def test_duplicate_ips_tolerated(self):
+    def test_duplicate_ips_rejected(self):
         svc = self._svc("VS", "8.8.8.8\n8.8.8.8/32",
                         ["8.8.8.8/32", "8.8.8.8/32"])
-        assert "asset_duplicate" not in codes(payload(services=[svc]))
+        assert "asset_duplicate" in codes(payload(services=[svc]))
+
+    def test_contained_ip_rejected_either_order(self):
+        svc = self._svc("VS", "44.10.0.0/16\n44.10.20.0/24",
+                        ["44.10.0.0/16", "44.10.20.0/24"])
+        errs = validate_submission(
+            payload(services=[svc]), SECTOR_WATER, ASSET_KINDS)
+        hits = [e for e in errs if e.code == "asset_contained"]
+        assert hits and hits[0].line == 2
+        svc = self._svc("VS", "44.10.20.0/24\n44.10.0.0/16",
+                        ["44.10.20.0/24", "44.10.0.0/16"])
+        errs = validate_submission(
+            payload(services=[svc]), SECTOR_WATER, ASSET_KINDS)
+        hits = [e for e in errs if e.code == "asset_contained"]
+        assert hits and hits[0].line == 1  # the contained /24
+
+    def test_containment_across_forms_and_versions(self):
+        # A range covering a CIDR counts; v4 and v6 never interact.
+        svc = self._svc("VS", "8.8.0.0-8.9.255.255\n8.8.8.0/24",
+                        ["8.8.0.0-8.9.255.255", "8.8.8.0/24"])
+        assert "asset_contained" in codes(payload(services=[svc]))
+        svc = self._svc("VS", "8.8.8.0/24\n2600:1f18::/32",
+                        ["8.8.8.0/24", "2600:1f18::/32"])
+        assert "asset_contained" not in codes(payload(services=[svc]))
+
+    def test_partial_overlap_accepted(self):
+        svc = self._svc("VS", "8.8.8.0-8.8.8.100\n8.8.8.50-8.8.8.200",
+                        ["8.8.8.0-8.8.8.100", "8.8.8.50-8.8.8.200"])
+        assert "asset_contained" not in codes(payload(services=[svc]))

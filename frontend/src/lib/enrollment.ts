@@ -213,13 +213,17 @@ export function validateDetails(): string[] {
       e.push(t('validation.assetsRequired', { service }))
     if (errors > 0)
       e.push(t('validation.assetErrors', { service, n: errors }, errors))
-    // Duplicate URLs/domains block (severity error); the server mirrors
-    // this as asset_duplicate. Duplicate IPs only advise.
-    const dupes = analyzeAssets(meta.assetKind, tokens).filter(
+    // Redundant entries block (severity error); the server mirrors these
+    // as asset_duplicate / asset_contained. Partial overlaps only advise.
+    const blocking = analyzeAssets(meta.assetKind, tokens).filter(
       (w) => w.severity === 'error',
-    ).length
+    )
+    const dupes = blocking.filter((w) => w.code === 'duplicate').length
     if (dupes > 0)
       e.push(t('validation.assetDupes', { service, n: dupes }, dupes))
+    const contained = blocking.filter((w) => w.code === 'containedIn').length
+    if (contained > 0)
+      e.push(t('validation.assetContained', { service, n: contained }, contained))
     if (d.scanOption === 'specific_date') {
       const { min, max } = scanDateBounds()
       if (!d.scanDate || d.scanDate < min || d.scanDate > max)
