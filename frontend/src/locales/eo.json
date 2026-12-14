@@ -123,7 +123,9 @@
     "advisories": "{n} atentigo | {n} atentigoj",
     "dupCount": "{n} duplikata enskribo | {n} duplikataj enskriboj",
     "containedCount": "{n} enskribo ene de pli granda bloko | {n} enskriboj ene de pli grandaj blokoj",
-    "overlapCount": "{n} interkovriĝanta enskribo | {n} interkovriĝantaj enskriboj"
+    "overlapCount": "{n} interkovriĝanta enskribo | {n} interkovriĝantaj enskriboj",
+    "mergeAction": "Kunfandi interkovriĝantajn enskribojn",
+    "merged": "Kunfandis {n} enskribojn en {m} (sama adresspaco)."
   },
   "assetWarnings": {
     "duplicate": "duplikato de linio {line}",
@@ -319,7 +321,8 @@
     "submitFailed": "La sendo malsukcesis; bonvolu reprovi."
   },
   "common": {
-    "moreInfo": "Pliaj informoj"
+    "moreInfo": "Pliaj informoj",
+    "undo": "Malfari"
   },
   "tooltips": {
     "hq": "Ĉi tiuj detaloj ebligas al CISA kontroli vian organizon kaj ĝustigi la servojn al la ĝusta sektoro. La ĉefsidejo de via organizo devas troviĝi en Usono. Internaciaj organizoj kontaktu {email} por diskuti, kia helpo eble disponeblas.",

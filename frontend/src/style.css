@@ -238,6 +238,8 @@ body {
 .asset-editor { margin-top: 0.25rem; }
 .err-summary { color: #b50909; font-weight: 600; }
 .warn-summary { color: #c05600; }
+.merge-btn { font-size: 0.9rem; padding: 0.3rem 0.75rem; }
+.undo-btn { margin-left: 0.5rem; font-size: inherit; }
 
 /* Sprite icons inherit text color; align to the text baseline (raw
    SVGs sit on the baseline and look like they descend). */

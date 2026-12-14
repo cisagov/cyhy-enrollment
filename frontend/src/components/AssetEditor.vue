@@ -9,6 +9,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { t } from '../i18n'
 import {
   analyzeAssets,
+  planIpMerge,
   tokenizeAssets,
   type AssetKind,
   type AssetToken,
@@ -40,6 +41,8 @@ const warnings = ref<AssetWarning[]>([])
 const totalLines = ref(1)
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let view: any = null
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let undoCommand: ((view: any) => boolean) | null = null
 
 function report(text: string) {
   const toks = tokenizeAssets(props.kind, text)
@@ -96,17 +99,52 @@ function select(from: number, to: number) {
   })
   view.focus()
 }
-defineExpose({ select })
+
+/**
+ * Merge duplicate/contained/overlapping IP entries in place as ONE
+ * editor transaction (a single undo restores the original). Returns the
+ * merge summary, or null when there is nothing to merge.
+ */
+function mergeIp(): { merged: number; into: number } | null {
+  const text: string = view ? view.state.doc.toString() : model.value
+  const plan = planIpMerge(text)
+  if (!plan) return null
+  if (view) {
+    view.dispatch({ changes: plan.changes })
+    view.focus()
+  } else {
+    // Textarea fallback: apply right-to-left on the string.
+    let s = text
+    for (const c of [...plan.changes].sort((a, b) => b.from - a.from))
+      s = s.slice(0, c.from) + c.insert + s.slice(c.to)
+    model.value = s
+    report(s)
+  }
+  return { merged: plan.mergedCount, into: plan.resultCount }
+}
+
+/** Undo the last editor transaction (the merge). CM-backed mode only. */
+function undoLast(): boolean {
+  if (!view || !undoCommand) return false
+  const ok = undoCommand(view)
+  view.focus()
+  return ok
+}
+
+const canUndo = () => view !== null
+
+defineExpose({ select, mergeIp, undoLast, canUndo })
 
 onMounted(async () => {
   report(model.value)
   try {
-    const [{ EditorView, keymap, lineNumbers, placeholder }, { linter, lintKeymap }, { history, defaultKeymap, historyKeymap }] =
+    const [{ EditorView, keymap, lineNumbers, placeholder }, { linter, lintKeymap }, { history, defaultKeymap, historyKeymap, undo }] =
       await Promise.all([
         import('@codemirror/view'),
         import('@codemirror/lint'),
         import('@codemirror/commands'),
       ])
+    undoCommand = undo
 
     const assetLinter = linter(
       (v: { state: { doc: { toString(): string } } }) => {

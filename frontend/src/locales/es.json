@@ -123,7 +123,9 @@
     "advisories": "{n} aviso | {n} avisos",
     "dupCount": "{n} entrada duplicada | {n} entradas duplicadas",
     "containedCount": "{n} entrada dentro de un bloque mayor | {n} entradas dentro de bloques mayores",
-    "overlapCount": "{n} entrada superpuesta | {n} entradas superpuestas"
+    "overlapCount": "{n} entrada superpuesta | {n} entradas superpuestas",
+    "mergeAction": "Combinar entradas superpuestas",
+    "merged": "Se combinaron {n} entradas en {m} (el mismo espacio de direcciones)."
   },
   "assetWarnings": {
     "duplicate": "duplicado de la línea {line}",
@@ -319,7 +321,8 @@
     "submitFailed": "El envío falló; inténtelo de nuevo."
   },
   "common": {
-    "moreInfo": "Más información"
+    "moreInfo": "Más información",
+    "undo": "Deshacer"
   },
   "tooltips": {
     "hq": "Estos datos permiten a CISA verificar su organización y asignar los servicios al sector correcto. La sede central de su organización debe estar ubicada en Estados Unidos. Las organizaciones internacionales deben escribir a {email} para conocer la asistencia disponible.",

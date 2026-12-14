@@ -123,7 +123,9 @@
     "advisories": "{n} 条提示",
     "dupCount": "{n} 条重复记录",
     "containedCount": "{n} 条记录被更大的地址块包含",
-    "overlapCount": "{n} 条记录与其他记录重叠"
+    "overlapCount": "{n} 条记录与其他记录重叠",
+    "mergeAction": "合并重叠记录",
+    "merged": "已将 {n} 条记录合并为 {m} 条（地址空间不变）。"
   },
   "assetWarnings": {
     "duplicate": "与第 {line} 行重复",
@@ -319,7 +321,8 @@
     "submitFailed": "提交失败；请重试。"
   },
   "common": {
-    "moreInfo": "更多信息"
+    "moreInfo": "更多信息",
+    "undo": "撤销"
   },
   "tooltips": {
     "hq": "这些信息帮助 CISA 核实贵组织并将服务匹配到正确的行业。贵组织的总部必须位于美国。国际组织请联系 {email}，了解可能提供的协助。",

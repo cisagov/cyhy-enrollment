@@ -123,7 +123,9 @@
     "advisories": "{n} avis | {n} avis",
     "dupCount": "{n} entrée en double | {n} entrées en double",
     "containedCount": "{n} entrée dans un bloc plus grand | {n} entrées dans des blocs plus grands",
-    "overlapCount": "{n} entrée en chevauchement | {n} entrées en chevauchement"
+    "overlapCount": "{n} entrée en chevauchement | {n} entrées en chevauchement",
+    "mergeAction": "Fusionner les entrées qui se chevauchent",
+    "merged": "{n} entrées fusionnées en {m} (même espace d'adresses)."
   },
   "assetWarnings": {
     "duplicate": "doublon de la ligne {line}",
@@ -319,7 +321,8 @@
     "submitFailed": "La soumission a échoué; veuillez réessayer."
   },
   "common": {
-    "moreInfo": "Plus de renseignements"
+    "moreInfo": "Plus de renseignements",
+    "undo": "Annuler"
   },
   "tooltips": {
     "hq": "Ces renseignements permettent à la CISA de vérifier votre organisation et d'adapter les services au bon secteur. Le siège social de votre organisation doit être situé aux États-Unis. Les organisations internationales doivent écrire à {email} pour discuter de l'assistance qui pourrait leur être offerte.",

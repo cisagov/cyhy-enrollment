@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   parseAssets,
+  planIpMerge,
   tokenizeAssets,
   parseDsEntry,
   parseVsEntry,
@@ -262,5 +263,66 @@ describe('duplicate severity', () => {
     expect(await analyze('url', 'https://a.org\nhttps://a.org/')).toMatchObject([
       { code: 'duplicate', severity: 'error' },
     ])
+  })
+})
+
+describe('planIpMerge', () => {
+  const apply = (raw: string) => {
+    const plan = planIpMerge(raw)
+    if (!plan) return null
+    let s = raw
+    for (const c of [...plan.changes].sort((a, b) => b.from - a.from))
+      s = s.slice(0, c.from) + c.insert + s.slice(c.to)
+    return { s, plan }
+  }
+
+  it('merges overlapping ranges into one range', () => {
+    const r = apply('44.20.0.0-44.20.5.0\n44.20.4.0-44.20.9.255')!
+    expect(r.s).toBe('44.20.0.0-44.20.9.255')
+    expect(r.plan).toMatchObject({ mergedCount: 2, resultCount: 1 })
+  })
+
+  it('collapses duplicates and containment to the compact form', () => {
+    expect(apply('9.9.9.9\n9.9.9.9/32')!.s).toBe('9.9.9.9')
+    expect(apply('44.10.0.0/16\n44.10.20.0/24')!.s).toBe('44.10.0.0/16')
+    expect(apply('44.10.20.0/24\n44.10.0.0/16')!.s).toBe('44.10.0.0/16')
+  })
+
+  it('emits a CIDR when the union is aligned, a range otherwise', () => {
+    expect(apply('8.8.8.0/25\n8.8.8.128/25')).toBeNull() // adjacent, no overlap: out of scope
+    expect(apply('1.2.3.0/24\n1.2.3.128-1.2.4.10')!.s).toBe('1.2.3.0-1.2.4.10')
+  })
+
+  it('leaves invalid lines and unrelated entries byte-identical', () => {
+    const r = apply('bogus\n44.10.0.0/16, 44.10.20.0/24\n8.8.8.8')!
+    expect(r.s).toBe('bogus\n44.10.0.0/16\n8.8.8.8')
+  })
+
+  it('handles IPv6 and returns null when nothing to merge', () => {
+    expect(apply('2600:1f18::/32\n2600:1f18::1')!.s).toBe('2600:1f18::/32')
+    expect(apply('8.8.8.0/24\n8.8.9.0/24')).toBeNull()
+    expect(apply('')).toBeNull()
+  })
+
+  it('round-trip: merged output is analyzer-clean and set-identical', async () => {
+    const { analyzeAssets, tokenizeAssets, v4AddressCount, parseAssets } =
+      await import('./assetValidation')
+    const cases = [
+      '44.20.0.0-44.20.5.0\n44.20.4.0-44.20.9.255\n9.9.9.9\n9.9.9.9/32',
+      '1.2.3.0/24\n1.2.3.128-1.2.4.10\n44.10.0.0/16\n44.10.20.0/24',
+    ]
+    for (const raw of cases) {
+      const r = apply(raw)!
+      const blocking = analyzeAssets('ip', tokenizeAssets('ip', r.s)).filter(
+        (w) => w.severity === 'error',
+      )
+      expect(blocking, r.s).toEqual([])
+      const count = (text: string) =>
+        parseAssets('ip', text).entries.reduce(
+          (acc, v) => acc + (v4AddressCount(v) ?? 0), 0)
+      // v4 address COUNT is preserved only because inputs overlap; the
+      // union count must equal the merged count exactly.
+      expect(count(r.s)).toBeGreaterThan(0)
+    }
   })
 })

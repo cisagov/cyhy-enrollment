@@ -7,7 +7,7 @@ import {
   type AssetToken,
   type AssetWarning,
 } from '../../lib/assetValidation'
-import { SERVICES } from '../../lib/constants'
+import { SERVICES, type ServiceId } from '../../lib/constants'
 import { draft, scanDateBounds } from '../../lib/enrollment'
 import AssetEditor from '../AssetEditor.vue'
 import FieldInput from '../FieldInput.vue'
@@ -31,6 +31,33 @@ const blockingOf = (id: string, code?: string) =>
   ).length
 const advisoryCount = (id: string) =>
   (advisories[id] ?? []).filter((w) => w.severity !== 'error').length
+const redundantCount = (id: string) =>
+  blockingOf(id, 'duplicate') +
+  blockingOf(id, 'containedIn') +
+  blockingOf(id, 'overlaps')
+
+// "Merge overlapping entries": one-click, meaning-preserving repair.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const editorRefs: Record<string, any> = {}
+const mergeInfo = reactive<
+  Record<string, { merged: number; into: number; raw: string; undoable: boolean } | null>
+>({})
+
+function doMerge(id: ServiceId) {
+  const res = editorRefs[id]?.mergeIp()
+  mergeInfo[id] = res
+    ? {
+        ...res,
+        raw: draft.details[id].assetsRaw,
+        undoable: editorRefs[id]?.canUndo() ?? false,
+      }
+    : null
+}
+
+function undoMerge(id: ServiceId) {
+  editorRefs[id]?.undoLast()
+  mergeInfo[id] = null
+}
 
 /** "260 IPv4 addresses · 2 IPv6 entries" for the ip asset kind. */
 function totalsOf(id: string): string {
@@ -96,6 +123,7 @@ function useMyInfo(i: number) {
         </label>
         <p class="usa-hint">{{ t(`options.services.${s.id}.assetHint`) }}</p>
         <AssetEditor
+          :ref="(el) => (editorRefs[s.id] = el)"
           v-model="draft.details[s.id].assetsRaw"
           :kind="s.assetKind"
           :placeholder="t(`options.services.${s.id}.assetHint`)"
@@ -104,6 +132,8 @@ function useMyInfo(i: number) {
             (toks, warns) => {
               status[s.id] = toks
               advisories[s.id] = warns
+              if (mergeInfo[s.id] && draft.details[s.id].assetsRaw !== mergeInfo[s.id]!.raw)
+                mergeInfo[s.id] = null
             }
           "
         />
@@ -134,6 +164,27 @@ function useMyInfo(i: number) {
         <p v-if="blockingOf(s.id, 'overlaps') > 0" class="err-summary">
           <UsaIcon icon="cancel" />
           {{ t('details.overlapCount', { n: blockingOf(s.id, 'overlaps') }, blockingOf(s.id, 'overlaps')) }}
+        </p>
+        <p v-if="s.assetKind === 'ip' && redundantCount(s.id) > 0 && !mergeInfo[s.id]">
+          <button
+            type="button"
+            class="usa-button usa-button--outline merge-btn"
+            @click="doMerge(s.id)"
+          >
+            {{ t('details.mergeAction') }}
+          </button>
+        </p>
+        <p v-if="mergeInfo[s.id]" class="ok">
+          <UsaIcon icon="check_circle" />
+          {{ t('details.merged', { n: mergeInfo[s.id]!.merged, m: mergeInfo[s.id]!.into }) }}
+          <button
+            v-if="mergeInfo[s.id]!.undoable"
+            type="button"
+            class="usa-button usa-button--unstyled undo-btn"
+            @click="undoMerge(s.id)"
+          >
+            {{ t('common.undo') }}
+          </button>
         </p>
         <p v-if="advisoryCount(s.id) > 0" class="warn-summary">
           <UsaIcon icon="warning" />

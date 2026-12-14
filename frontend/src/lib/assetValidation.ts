@@ -319,6 +319,101 @@ export function v4AddressCount(value: string): number | null {
   return 2 ** (32 - prefix)
 }
 
+// ---------------------------------------------------------------------------
+// "Merge overlapping entries": a meaning-preserving repair plan for VS
+// text. The address set before and after is IDENTICAL -- only how it is
+// written changes -- and unparseable lines are never touched. Emits the
+// most compact familiar form per merged region: a single address, an
+// exact CIDR when aligned, otherwise a range. (If the scanning backend
+// standardizes on collapsed CIDRs instead, only _formatRegion changes.)
+// ---------------------------------------------------------------------------
+
+export interface MergePlan {
+  /** Non-overlapping text edits; apply as ONE editor transaction. */
+  changes: Array<{ from: number; to: number; insert: string }>
+  mergedCount: number // entries consumed
+  resultCount: number // entries they become
+}
+
+function bigintToIp(version: 4 | 6, v: bigint): string {
+  if (version === 6) return ipv6ToString(v)
+  const n = Number(v)
+  return [24, 16, 8, 0].map((sh) => (n >>> sh) & 255).join('.')
+}
+
+function formatRegion(version: 4 | 6, start: bigint, end: bigint): string {
+  if (start === end) return bigintToIp(version, start)
+  const size = end - start + 1n
+  const aligned = (size & (size - 1n)) === 0n && start % size === 0n
+  if (aligned) {
+    const maxBits = version === 4 ? 32 : 128
+    const prefix = maxBits - (size.toString(2).length - 1)
+    return `${bigintToIp(version, start)}/${prefix}`
+  }
+  return `${bigintToIp(version, start)}-${bigintToIp(version, end)}`
+}
+
+/**
+ * Plan the merge of duplicate/contained/overlapping IP entries. Each
+ * connected cluster collapses into its union, written in place of the
+ * cluster's first-in-text member; the other members are removed along
+ * with their separators. Returns null when there is nothing to merge.
+ */
+export function planIpMerge(rawText: string): MergePlan | null {
+  const tokens = tokenizeAssets('ip', rawText)
+  const valid = tokens
+    .map((tok, i) => ({ tok, i, iv: tok.value !== undefined ? intervalOf(tok.value) : null }))
+    .filter((e): e is { tok: AssetToken; i: number; iv: Interval } => e.iv !== null)
+
+  // Cluster connected (touching-by-overlap) intervals per version.
+  const sorted = [...valid].sort((a, b) =>
+    a.iv.version !== b.iv.version ? a.iv.version - b.iv.version
+    : a.iv.start < b.iv.start ? -1 : a.iv.start > b.iv.start ? 1
+    : a.iv.end > b.iv.end ? -1 : a.iv.end < b.iv.end ? 1 : 0,
+  )
+  const clusters: Array<{ members: typeof valid; end: bigint }> = []
+  for (const e of sorted) {
+    const cur = clusters[clusters.length - 1]
+    if (
+      cur &&
+      cur.members[0].iv.version === e.iv.version &&
+      e.iv.start <= cur.end
+    ) {
+      cur.members.push(e)
+      if (e.iv.end > cur.end) cur.end = e.iv.end
+    } else {
+      clusters.push({ members: [e], end: e.iv.end })
+    }
+  }
+
+  const changes: MergePlan['changes'] = []
+  let mergedCount = 0
+  let resultCount = 0
+  for (const c of clusters) {
+    if (c.members.length < 2) continue
+    mergedCount += c.members.length
+    resultCount += 1
+    const byText = [...c.members].sort((a, b) => a.tok.from - b.tok.from)
+    const rep = byText[0]
+    changes.push({
+      from: rep.tok.from,
+      to: rep.tok.to,
+      insert: formatRegion(rep.iv.version, c.members[0].iv.start, c.end),
+    })
+    for (const m of byText.slice(1)) {
+      // Swallow the separator run back to the previous token (or the
+      // replaced representative), collapsing commas and blank lines.
+      const prevEnd = tokens
+        .filter((t) => t.to <= m.tok.from)
+        .reduce((acc, t) => (t.to > acc ? t.to : acc), 0)
+      changes.push({ from: prevEnd, to: m.tok.to, insert: '' })
+    }
+  }
+  if (changes.length === 0) return null
+  changes.sort((a, b) => a.from - b.from)
+  return { changes, mergedCount, resultCount }
+}
+
 /** One token of asset text, with character offsets into the raw text. */
 export interface AssetToken {
   from: number // char offset of the trimmed token start

@@ -123,7 +123,9 @@
     "advisories": "{n} advisory | {n} advisories",
     "dupCount": "{n} duplicate entry | {n} duplicate entries",
     "containedCount": "{n} entry inside a larger block | {n} entries inside larger blocks",
-    "overlapCount": "{n} overlapping entry | {n} overlapping entries"
+    "overlapCount": "{n} overlapping entry | {n} overlapping entries",
+    "mergeAction": "Merge overlapping entries",
+    "merged": "Merged {n} entries into {m} (same address space)."
   },
   "assetWarnings": {
     "duplicate": "duplicate of line {line}",
@@ -319,7 +321,8 @@
     "submitFailed": "Submission failed; please try again."
   },
   "common": {
-    "moreInfo": "More information"
+    "moreInfo": "More information",
+    "undo": "Undo"
   },
   "tooltips": {
     "hq": "These details let CISA verify your organization and align services to the right sector. Your organization’s headquarters must be located in the United States. International organizations should contact {email} to discuss what assistance may be available.",
