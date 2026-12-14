@@ -337,7 +337,14 @@ class TestAssetDuplicates:
                         ["8.8.8.0/24", "2600:1f18::/32"])
         assert "asset_contained" not in codes(payload(services=[svc]))
 
-    def test_partial_overlap_accepted(self):
+    def test_partial_overlap_rejected(self):
         svc = self._svc("VS", "8.8.8.0-8.8.8.100\n8.8.8.50-8.8.8.200",
                         ["8.8.8.0-8.8.8.100", "8.8.8.50-8.8.8.200"])
-        assert "asset_contained" not in codes(payload(services=[svc]))
+        got = codes(payload(services=[svc]))
+        assert "asset_overlap" in got
+        assert "asset_contained" not in got
+        # Disjoint entries stay clean.
+        svc = self._svc("VS", "8.8.8.0/24\n8.8.9.0/24",
+                        ["8.8.8.0/24", "8.8.9.0/24"])
+        got = codes(payload(services=[svc]))
+        assert "asset_overlap" not in got and "asset_contained" not in got

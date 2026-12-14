@@ -145,6 +145,8 @@ export function fillAssetErrors() {
     '9.9.9.9/32', // duplicate of the previous (same normalized form)
     '44.10.0.0/16',
     '44.10.20.0/24', // contained within the previous
+    '44.20.0.0-44.20.5.0',
+    '44.20.4.0-44.20.9.255', // partially overlaps the previous
   ].join('\n')
   draft.details['WAS'].assetsRaw = [
     'https://portal.example-utility.org',
@@ -167,8 +169,6 @@ export function fillAssetErrors() {
 export function fillAssetWarnings() {
   fillValid({ services: ['VS', 'WAS', 'DS'] })
   draft.details['VS'].assetsRaw = [
-    '44.10.0.0-44.10.5.0', // partially overlaps the next line
-    '44.10.4.0-44.10.9.255',
     '8.0.0.0/8', // very large block
     '104.16.0.1', // Cloudflare edge space
     '151.101.65.140', // Fastly edge space

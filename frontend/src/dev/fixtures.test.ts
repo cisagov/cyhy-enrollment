@@ -99,6 +99,7 @@ describe('fillAssetErrors', () => {
     // >= : the random public /24 may add an extra containment hit.
     expect(blocking.filter((w) => w.code === 'duplicate').length).toBeGreaterThanOrEqual(1)
     expect(blocking.filter((w) => w.code === 'containedIn').length).toBeGreaterThanOrEqual(1)
+    expect(blocking.filter((w) => w.code === 'overlaps').length).toBeGreaterThanOrEqual(1)
   })
 
   it('fails only on asset errors, not on anything else', () => {
@@ -122,9 +123,7 @@ describe('fillAssetWarnings', () => {
       expect(warns.length, `${id} should have advisories`).toBeGreaterThan(0)
     }
     const vs = analyzeAssets('ip', tokenizeAssets('ip', draft.details['VS'].assetsRaw))
-    expect(vs.map((w) => w.code).sort()).toEqual([
-      'cdn', 'cdn', 'hugeV4', 'overlaps',
-    ])
+    expect(vs.map((w) => w.code).sort()).toEqual(['cdn', 'cdn', 'hugeV4'])
     expect(vs.every((w) => w.severity !== 'error')).toBe(true)
   })
 })

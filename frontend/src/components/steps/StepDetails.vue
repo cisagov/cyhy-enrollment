@@ -131,6 +131,10 @@ function useMyInfo(i: number) {
           <UsaIcon icon="cancel" />
           {{ t('details.containedCount', { n: blockingOf(s.id, 'containedIn') }, blockingOf(s.id, 'containedIn')) }}
         </p>
+        <p v-if="blockingOf(s.id, 'overlaps') > 0" class="err-summary">
+          <UsaIcon icon="cancel" />
+          {{ t('details.overlapCount', { n: blockingOf(s.id, 'overlaps') }, blockingOf(s.id, 'overlaps')) }}
+        </p>
         <p v-if="advisoryCount(s.id) > 0" class="warn-summary">
           <UsaIcon icon="warning" />
           {{ t('details.advisories', { n: advisoryCount(s.id) }, advisoryCount(s.id)) }}

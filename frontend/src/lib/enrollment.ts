@@ -224,6 +224,9 @@ export function validateDetails(): string[] {
     const contained = blocking.filter((w) => w.code === 'containedIn').length
     if (contained > 0)
       e.push(t('validation.assetContained', { service, n: contained }, contained))
+    const overlaps = blocking.filter((w) => w.code === 'overlaps').length
+    if (overlaps > 0)
+      e.push(t('validation.assetOverlaps', { service, n: overlaps }, overlaps))
     if (d.scanOption === 'specific_date') {
       const { min, max } = scanDateBounds()
       if (!d.scanDate || d.scanDate < min || d.scanDate > max)

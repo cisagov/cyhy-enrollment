@@ -348,11 +348,12 @@ def validate_submission(
                 f"/services/{i}/assets/entries", "asset_entries_mismatch",
                 "entries do not match the parsed rawText"))
         # Rule 9: entries must be unique after normalization for every
-        # kind (asset_duplicate), and a VS entry fully contained within
-        # another is redundant and rejected (asset_contained); partial
-        # overlap is a client-side advisory only. Only when everything
-        # parsed: otherwise entry positions do not line up with token
-        # numbers and the format errors come first.
+        # kind (asset_duplicate), and VS entries must not share address
+        # space: full containment is asset_contained, partial overlap is
+        # asset_overlap. Entries must arrive in the canonical
+        # non-overlapping form the scanning backend normalizes to. Only
+        # when everything parsed: otherwise entry positions do not line
+        # up with token numbers and the format errors come first.
         if not line_errors:
             first_seen: dict[str, int] = {}
             distinct: list[tuple[int, str]] = []
@@ -376,10 +377,14 @@ def validate_submission(
                 active: tuple[tuple[int, int, int], int, str] | None = None
                 for iv, ln, v in ordered:
                     if (active is not None and iv[0] == active[0][0]
-                            and iv[2] <= active[0][2]):
+                            and iv[1] <= active[0][2]):
+                        contained = iv[2] <= active[0][2]
                         errors.append(FieldError(
-                            f"/services/{i}/assets/rawText", "asset_contained",
-                            f"contained within {active[2]} (entry {active[1]})",
+                            f"/services/{i}/assets/rawText",
+                            "asset_contained" if contained else "asset_overlap",
+                            (f"contained within {active[2]}"
+                             if contained else f"overlaps {active[2]}")
+                            + f" (entry {active[1]})",
                             line=ln))
                     if (active is None or iv[0] != active[0][0]
                             or iv[2] > active[0][2]):

@@ -173,11 +173,11 @@ describe('analyzeAssets', () => {
     expect(was).toMatchObject([{ index: 1, code: 'duplicate' }])
   })
 
-  it('flags containment (error) and overlap (warning) per version', async () => {
+  it('flags containment and overlap as errors, per version', async () => {
     const w = await analyze('ip', '8.8.0.0/16\n8.8.8.0/24\n9.0.0.0-9.0.1.0\n9.0.0.255-9.0.2.0')
     expect(w).toMatchObject([
       { index: 1, code: 'containedIn', severity: 'error', params: { value: '8.8.0.0/16', line: 1 } },
-      { index: 3, code: 'overlaps', severity: 'warning', params: { value: '9.0.0.0-9.0.1.0', line: 3 } },
+      { index: 3, code: 'overlaps', severity: 'error', params: { value: '9.0.0.0-9.0.1.0', line: 3 } },
     ])
     // Container listed second: the contained entry is still the one flagged.
     expect(await analyze('ip', '8.8.8.0/24\n8.8.0.0/16')).toMatchObject([

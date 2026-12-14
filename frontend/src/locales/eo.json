@@ -122,7 +122,8 @@
     "errorCount": "{n} formata eraro | {n} formataj eraroj",
     "advisories": "{n} atentigo | {n} atentigoj",
     "dupCount": "{n} duplikata enskribo | {n} duplikataj enskriboj",
-    "containedCount": "{n} enskribo ene de pli granda bloko | {n} enskriboj ene de pli grandaj blokoj"
+    "containedCount": "{n} enskribo ene de pli granda bloko | {n} enskriboj ene de pli grandaj blokoj",
+    "overlapCount": "{n} interkovriĝanta enskribo | {n} interkovriĝantaj enskriboj"
   },
   "assetWarnings": {
     "duplicate": "duplikato de linio {line}",
@@ -302,6 +303,7 @@
     "assetErrors": "{service}: korektu {n} formatan eraron de havaĵo. | {service}: korektu {n} formatajn erarojn de havaĵoj.",
     "assetDupes": "{service}: forigu {n} duplikatan enskribon. | {service}: forigu {n} duplikatajn enskribojn.",
     "assetContained": "{service}: forigu {n} enskribon enhavatan en pli granda bloko. | {service}: forigu {n} enskribojn enhavatajn en pli grandaj blokoj.",
+    "assetOverlaps": "{service}: solvu {n} enskribon, kiu interkovriĝas kun alia. | {service}: solvu {n} enskribojn, kiuj interkovriĝas kun aliaj.",
     "scanDate": "{service}: elektu komencan daton inter hodiaŭ kaj unu monato post hodiaŭ.",
     "pocMin": "Aldonu almenaŭ unu teknikan kontaktulon.",
     "pocWho": "Teknika kontaktulo {n}",

@@ -483,8 +483,10 @@ export function analyzeAssets(kind: AssetKind, tokens: AssetToken[]): AssetWarni
   // Overlap/containment sweep per IP version: sorted by start (end
   // descending on ties, so a container precedes its contents regardless
   // of input order). An entry starting inside the furthest-reaching
-  // earlier interval overlaps it; full containment is redundant and
-  // blocks (server: asset_contained), partial overlap only advises.
+  // earlier interval overlaps it. Both full containment and partial
+  // overlap block (server: asset_contained / asset_overlap): entries
+  // must arrive in the canonical non-overlapping form the scanning
+  // backend normalizes to.
   for (const version of [4, 6] as const) {
     const sorted = valid
       .filter((v) => v.iv.version === version)
@@ -495,11 +497,10 @@ export function analyzeAssets(kind: AssetKind, tokens: AssetToken[]): AssetWarni
     let active: { index: number; iv: Interval } | null = null
     for (const cur of sorted) {
       if (active && cur.iv.start <= active.iv.end) {
-        const contained = cur.iv.end <= active.iv.end
         warnings.push({
           index: cur.index,
-          severity: contained ? 'error' : 'warning',
-          code: contained ? 'containedIn' : 'overlaps',
+          severity: 'error',
+          code: cur.iv.end <= active.iv.end ? 'containedIn' : 'overlaps',
           params: {
             value: tokens[active.index].value!,
             line: tokens[active.index].line,

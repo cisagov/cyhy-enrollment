@@ -122,7 +122,8 @@
     "errorCount": "{n} error de formato | {n} errores de formato",
     "advisories": "{n} aviso | {n} avisos",
     "dupCount": "{n} entrada duplicada | {n} entradas duplicadas",
-    "containedCount": "{n} entrada dentro de un bloque mayor | {n} entradas dentro de bloques mayores"
+    "containedCount": "{n} entrada dentro de un bloque mayor | {n} entradas dentro de bloques mayores",
+    "overlapCount": "{n} entrada superpuesta | {n} entradas superpuestas"
   },
   "assetWarnings": {
     "duplicate": "duplicado de la línea {line}",
@@ -302,6 +303,7 @@
     "assetErrors": "{service}: corrija {n} error de formato de activo. | {service}: corrija {n} errores de formato de activos.",
     "assetDupes": "{service}: elimine {n} entrada duplicada. | {service}: elimine {n} entradas duplicadas.",
     "assetContained": "{service}: elimine {n} entrada contenida dentro de un bloque mayor. | {service}: elimine {n} entradas contenidas dentro de bloques mayores.",
+    "assetOverlaps": "{service}: resuelva {n} entrada superpuesta con otra. | {service}: resuelva {n} entradas superpuestas con otras.",
     "scanDate": "{service}: elija una fecha de inicio entre hoy y un mes a partir de hoy.",
     "pocMin": "Agregue al menos un contacto técnico.",
     "pocWho": "Contacto técnico {n}",
