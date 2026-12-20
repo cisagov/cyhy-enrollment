@@ -232,6 +232,7 @@
       "email": "Email",
       "employees": "Employees",
       "hq": "HQ address",
+      "jobTitle": "Job title",
       "name": "Name",
       "phone": "Phone",
       "pwd": "Password delivery",
@@ -270,6 +271,7 @@
     "expectTitle": "What to expect",
     "firstName": "First name",
     "intro": "Request CISA's no-cost Cyber Hygiene scanning services for your organization.",
+    "jobTitle": "Job title",
     "lastName": "Last name",
     "phone": "Phone number",
     "ready": [
@@ -313,6 +315,7 @@
     "distro": "Enter a valid distribution email address.",
     "dsEligible": "This organization is not eligible for Domain Scanning.",
     "email": "Enter a valid email address.",
+    "jobTitle": "Enter your job title.",
     "orgName": "Enter the organization name.",
     "phone": "Enter a phone number as 555-555-0100.",
     "pocCover": "No technical POC covers {service}.",

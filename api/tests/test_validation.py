@@ -30,6 +30,7 @@ def payload(**overrides) -> EnrollmentSubmission:
         "submitter": {
             "firstName": "Pat",
             "lastName": "Doe",
+            "jobTitle": "CISO",
             "email": "pat@example.org",
             "phone": "555-555-0100",
         },

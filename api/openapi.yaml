@@ -193,7 +193,7 @@ components:
     Person:
       type: object
       additionalProperties: false
-      required: [firstName, lastName, email, phone]
+      required: [firstName, lastName, jobTitle, email, phone]
       properties:
         firstName:
           type: string
@@ -203,6 +203,13 @@ components:
           type: string
           minLength: 1
           maxLength: 250
+        jobTitle:
+          type: string
+          minLength: 1
+          maxLength: 250
+          description: >-
+            The submitter's organizational role ("Title" on the PDF form
+            this replaces). Required, unlike the technical POC's.
         email:
           type: string
           format: email

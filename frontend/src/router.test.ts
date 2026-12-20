@@ -10,6 +10,7 @@ function fillStart() {
   Object.assign(draft.submitter, {
     firstName: "Pat",
     lastName: "Doe",
+    jobTitle: "CISO",
     email: "pat@example.org",
     phone: "555-555-0100",
   });

@@ -30,6 +30,7 @@ def body(key: str) -> dict:
         "submitter": {
             "firstName": "Pat",
             "lastName": "Doe",
+            "jobTitle": "CISO",
             "email": "pat@example.org",
             "phone": "555-555-0100",
         },
@@ -101,6 +102,15 @@ def test_submit_replay_conflict(client):
     tampered = body(key)
     tampered["submitter"]["firstName"] = "Mallory"
     assert client.post("/enrollments", json=tampered).status_code == 409
+
+
+def test_missing_job_title_rejected(client):
+    bad = body(str(uuid.uuid4()))
+    del bad["submitter"]["jobTitle"]
+    resp = client.post("/enrollments", json=bad)
+    assert resp.status_code == 400
+    errs = resp.json()["errors"]
+    assert any(e["path"] == "/submitter/jobTitle" for e in errs)
 
 
 def test_validation_failure_shape(client):

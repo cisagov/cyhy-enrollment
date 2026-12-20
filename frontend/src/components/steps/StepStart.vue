@@ -43,6 +43,12 @@ const attestId = useId();
           autocomplete="family-name"
         />
         <FieldInput
+          v-model="draft.submitter.jobTitle"
+          :label="t('start.jobTitle')"
+          required
+          autocomplete="organization-title"
+        />
+        <FieldInput
           v-model="draft.submitter.email"
           :label="t('start.email')"
           type="email"

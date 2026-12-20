@@ -106,6 +106,7 @@ function useMyInfo(i: number) {
   Object.assign(p, {
     firstName: draft.submitter.firstName,
     lastName: draft.submitter.lastName,
+    jobTitle: draft.submitter.jobTitle,
     email: draft.submitter.email,
     phone: draft.submitter.phone,
   });

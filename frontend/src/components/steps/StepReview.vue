@@ -38,6 +38,7 @@ const flatSections = computed(() => [
         k: t("review.rows.name"),
         v: `${draft.submitter.firstName} ${draft.submitter.lastName}`,
       },
+      { k: t("review.rows.jobTitle"), v: draft.submitter.jobTitle },
       { k: t("review.rows.email"), v: draft.submitter.email },
       { k: t("review.rows.phone"), v: draft.submitter.phone },
     ] as ReviewRow[],
