@@ -28,6 +28,7 @@
     "gen:api": "openapi-typescript ../api/openapi.yaml -o src/api/types.ts",
     "prebuild": "npm run sync:uswds",
     "predev": "npm run sync:uswds",
+    "pretest": "npm run sync:uswds",
     "preview": "vite preview",
     "sync:uswds": "rm -rf public/uswds && mkdir -p public/uswds && cp -R node_modules/@uswds/uswds/dist/fonts node_modules/@uswds/uswds/dist/img public/uswds/",
     "test": "vitest run",
