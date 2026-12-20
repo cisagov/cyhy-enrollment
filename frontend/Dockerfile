@@ -6,6 +6,11 @@ COPY . .
 RUN npm run build
 
 FROM nginxinc/nginx-unprivileged:alpine
+# Pull in Alpine package fixes published since the upstream image was
+# last rebuilt (the Trivy gate fails on known-fixed CVEs otherwise).
+USER root
+RUN apk -U upgrade --no-cache
+USER 101
 # This image is also the /api router: nginx proxies /api/* to the API
 # service with the prefix stripped, so the deployment's load balancer
 # needs a single backend and no rewrite support. API_UPSTREAM is set per

@@ -1,0 +1,28 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/cisagov/cyhy-enrollment/security/vex/api-pip-vendored-2026-12-20",
+  "author": "CISA CyHy",
+  "last_updated": "2026-12-20T19:00:00Z",
+  "statements": [
+    {
+      "impact_statement": "setuptools 70.3.0 exists only as pip's vendored copy (pip/_vendor and the ensurepip bundled wheel in the upstream python base image); the environment's real setuptools is current. The vendored copy is exercised solely by pip's own operations, which never run in the deployed container. No pip release vendoring the fixed 78.1.1 exists; remove this statement once one ships.",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "products": [
+        {
+          "@id": "pkg:oci/api?repository_url=ghcr.io%2Fcisagov%2Fcyhy-enrollment%2Fapi",
+          "subcomponents": [
+            {
+              "@id": "pkg:pypi/setuptools@70.3.0"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "vulnerability": {
+        "name": "CVE-2025-47273"
+      }
+    }
+  ],
+  "timestamp": "2026-12-20T19:00:00Z",
+  "version": 1
+}

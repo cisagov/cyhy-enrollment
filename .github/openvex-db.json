@@ -1,0 +1,36 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/cisagov/cyhy-enrollment/security/vex/db-gosu-stdlib-2026-12-20",
+  "author": "CISA CyHy",
+  "last_updated": "2026-12-20T19:00:00Z",
+  "statements": [
+    {
+      "impact_statement": "The flagged Go standard library ships inside /usr/local/bin/gosu, copied into the upstream postgres image. gosu only drops privileges and execs the server command: it opens no TLS connections (crypto/tls is never reached), so the certificate-validation flaw has no execution path. Remove this statement when upstream rebuilds with a fixed Go toolchain.",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "products": [
+        {
+          "@id": "pkg:oci/db?repository_url=ghcr.io%2Fcisagov%2Fcyhy-enrollment%2Fdb"
+        }
+      ],
+      "status": "not_affected",
+      "vulnerability": {
+        "name": "CVE-2025-68121"
+      }
+    },
+    {
+      "impact_statement": "The flagged Go standard library ships inside /usr/local/bin/gosu, copied into the upstream postgres image. gosu only drops privileges and execs the server command: it parses no URLs (net/url is never reached), so the query-parameter memory-exhaustion flaw has no execution path. Remove this statement when upstream rebuilds with a fixed Go toolchain.",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "products": [
+        {
+          "@id": "pkg:oci/db?repository_url=ghcr.io%2Fcisagov%2Fcyhy-enrollment%2Fdb"
+        }
+      ],
+      "status": "not_affected",
+      "vulnerability": {
+        "name": "CVE-2025-61726"
+      }
+    }
+  ],
+  "timestamp": "2026-12-20T19:00:00Z",
+  "version": 1
+}

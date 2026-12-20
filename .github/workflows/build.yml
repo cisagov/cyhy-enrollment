@@ -149,12 +149,17 @@ jobs:
           - flavor: api
             context: api
             dockerfile: api/Dockerfile
+            # Known-not-exploitable findings (pip's vendored packages).
+            vex: .github/openvex-api.json
           - flavor: frontend
             context: frontend
             dockerfile: frontend/Dockerfile
+            vex: ""
           - flavor: db
             context: api/db
             dockerfile: api/db/Dockerfile
+            # Known-not-exploitable findings (gosu's Go stdlib).
+            vex: .github/openvex-db.json
     permissions:
       actions: read
       # contents: write lets the pipeline record image digests in release
@@ -173,6 +178,7 @@ jobs:
       platforms: ${{ needs.config.outputs.platforms }}
       test-platforms: ${{ needs.config.outputs.test-platforms }}
       build-args: ${{ needs.config.outputs.build-args }}
+      vex-file: ${{ matrix.vex }}
 
   mirror-to-ecr:
     name: Mirror to ECR
