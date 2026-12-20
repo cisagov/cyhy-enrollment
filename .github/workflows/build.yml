@@ -158,8 +158,7 @@ jobs:
           - flavor: db
             context: api/db
             dockerfile: api/db/Dockerfile
-            # Known-not-exploitable findings (gosu's Go stdlib).
-            vex: .github/openvex-db.json
+            vex: ""
     permissions:
       actions: read
       # contents: write lets the pipeline record image digests in release
