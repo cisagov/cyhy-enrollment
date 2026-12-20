@@ -6,9 +6,10 @@
 # Flow: lint + unit tests gate container-pipeline (3 flavors published
 # to ghcr.io with digests, attestations, and signatures) -> immutable
 # tags are mirrored by digest to ECR (OIDC role; no stored credentials)
-# -> on main merges, the development overlay in cisagov/cyhy-k8s-config
-# is pinned to the new digests and Flux rolls the cluster. Staging and
-# production promotion is PR-driven in the config repository.
+# -> on main merges, the development overlay in the deployment
+# configuration repository (private; named by secrets.CONFIG_REPO) is
+# pinned to the new digests and Flux rolls the cluster. Staging and
+# production promotion is PR-driven in that repository.
 #
 # Repository configuration this workflow expects:
 #   secrets.ECR_PUSH_ROLE_ARN
@@ -19,8 +20,10 @@
 #     <account>.dkr.ecr.<region>.amazonaws.com (secret for the same reason)
 #   vars.AWS_REGION
 #     region of the ECR registry
+#   secrets.CONFIG_REPO (development environment reads it too)
+#     owner/name of the deployment configuration repository
 #   secrets.CONFIG_REPO_TOKEN (development environment)
-#     write token for cyhy-k8s-config
+#     write token for that repository
 name: build
 
 on: # yamllint disable-line rule:truthy
@@ -266,11 +269,12 @@ jobs:
         uses: imjasonh/setup-crane@31b88efe9de28ae0ffa220711af4b60be9435f6e # v0.4
       - name: Pin the development overlay to the new digests
         env:
+          CONFIG_REPO: ${{ secrets.CONFIG_REPO }}
           CONFIG_REPO_TOKEN: ${{ secrets.CONFIG_REPO_TOKEN }}
         run: |
           TAG="sha-${GITHUB_SHA:0:7}"
           base="https://x-access-token:${CONFIG_REPO_TOKEN}@github.com"
-          git clone --depth 1 "${base}/cisagov/cyhy-k8s-config.git" config
+          git clone --depth 1 "${base}/${CONFIG_REPO}.git" config
           cd config/apps/development/enrollment
           for flavor in api db frontend; do
             # The ghcr digest equals the ECR digest (mirrored by digest).
