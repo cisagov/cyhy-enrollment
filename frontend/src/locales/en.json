@@ -332,6 +332,7 @@
     "signTyped": "Type your full legal name to sign.",
     "size": "Select the number of employees.",
     "submitFailed": "Submission failed; please try again.",
+    "verificationExpired": "Your human-verification check has expired. Reload this page to verify again \u2014 your answers are saved and will be restored.",
     "website": "Enter the website as a full URL (https://...).",
     "yourName": "Enter your first and last name."
   }

@@ -332,6 +332,7 @@
     "signTyped": "Escriba su nombre legal completo para firmar.",
     "size": "Seleccione el n\u00famero de empleados.",
     "submitFailed": "El env\u00edo fall\u00f3; int\u00e9ntelo de nuevo.",
+    "verificationExpired": "Su verificaci\u00f3n de humanidad ha caducado. Recargue esta p\u00e1gina para verificar de nuevo; sus respuestas est\u00e1n guardadas y se restaurar\u00e1n.",
     "website": "Escriba el sitio web como una URL completa (https://...).",
     "yourName": "Escriba su nombre y apellido."
   }

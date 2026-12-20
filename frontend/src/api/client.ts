@@ -19,6 +19,13 @@ export class SubmissionError extends Error {
   }
 }
 
+// The deployment sits behind a WAF whose human-verification token
+// expires; a single-page app only discovers that at the next fetch,
+// which is this submit. The challenge response is an HTML interstitial
+// (not problem+json), so it needs its own error, not a JSON parse
+// failure.
+export class VerificationChallengeError extends Error {}
+
 export async function submitEnrollment(
   body: EnrollmentSubmission,
 ): Promise<EnrollmentReceipt> {
@@ -29,6 +36,13 @@ export async function submitEnrollment(
   });
   if (resp.ok) {
     return (await resp.json()) as EnrollmentReceipt;
+  }
+  const contentType = resp.headers.get("content-type") ?? "";
+  if (
+    resp.headers.get("x-amzn-waf-action") !== null ||
+    !contentType.includes("json")
+  ) {
+    throw new VerificationChallengeError(`HTTP ${resp.status}`);
   }
   throw new SubmissionError((await resp.json()) as ValidationProblem);
 }

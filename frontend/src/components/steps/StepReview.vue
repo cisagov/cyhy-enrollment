@@ -274,7 +274,10 @@ const serviceSections = computed(() =>
       <div class="usa-alert__body">
         <ul class="usa-list">
           <li v-for="(e, i) in serverErrors" :key="i">
-            {{ e.path }}<template v-if="e.line"> (line {{ e.line }})</template>:
+            <template v-if="e.path"
+              >{{ e.path
+              }}<template v-if="e.line"> (line {{ e.line }})</template>:
+            </template>
             {{ e.message }}
           </li>
         </ul>

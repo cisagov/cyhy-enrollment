@@ -3,7 +3,11 @@ import { computed, defineAsyncComponent, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
 
-import { SubmissionError, submitEnrollment } from "./api/client";
+import {
+  SubmissionError,
+  submitEnrollment,
+  VerificationChallengeError,
+} from "./api/client";
 import EnvironmentBanner from "./components/EnvironmentBanner.vue";
 import GovBanner from "./components/GovBanner.vue";
 import LanguageSelector from "./components/LanguageSelector.vue";
@@ -78,7 +82,13 @@ async function submit() {
     clearStoredDraft();
     await router.push({ name: "submitted" });
   } catch (err) {
-    if (err instanceof SubmissionError && err.problem.errors) {
+    if (err instanceof VerificationChallengeError) {
+      // The draft lives in sessionStorage, so the reload the message
+      // asks for re-runs the verification and restores every answer.
+      serverErrors.value = [
+        { path: "", message: t("validation.verificationExpired") },
+      ];
+    } else if (err instanceof SubmissionError && err.problem.errors) {
       serverErrors.value = err.problem.errors.map((e) => ({
         path: e.path,
         message: e.message,
