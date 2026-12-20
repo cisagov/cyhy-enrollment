@@ -61,6 +61,7 @@ class Person(ApiModel):
 
     first_name: Str250
     last_name: Str250
+    job_title: Str250
     email: Email250
     phone: Phone
 

@@ -232,6 +232,7 @@
       "email": "Courriel",
       "employees": "Employ\u00e9s",
       "hq": "Adresse du si\u00e8ge social",
+      "jobTitle": "Fonction",
       "name": "Nom",
       "phone": "T\u00e9l\u00e9phone",
       "pwd": "Transmission des mots de passe",
@@ -270,6 +271,7 @@
     "expectTitle": "\u00c0 quoi s'attendre",
     "firstName": "Pr\u00e9nom",
     "intro": "Demandez pour votre organisation les services d'analyse Cyber Hygiene offerts sans frais par la CISA.",
+    "jobTitle": "Fonction",
     "lastName": "Nom de famille",
     "phone": "Num\u00e9ro de t\u00e9l\u00e9phone",
     "ready": [
@@ -313,6 +315,7 @@
     "distro": "Entrez une adresse courriel de distribution valide.",
     "dsEligible": "Cette organisation n'est pas admissible \u00e0 l'Analyse des domaines.",
     "email": "Entrez une adresse courriel valide.",
+    "jobTitle": "Saisissez votre fonction.",
     "orgName": "Entrez le nom de l'organisation.",
     "phone": "Entrez un num\u00e9ro de t\u00e9l\u00e9phone au format 555-555-0100.",
     "pocCover": "Aucun contact technique n'est d\u00e9sign\u00e9 pour {service}.",

@@ -133,6 +133,8 @@ export interface components {
         Person: {
             firstName: string;
             lastName: string;
+            /** @description The submitter's organizational role ("Title" on the PDF form this replaces). Required, unlike the technical POC's. */
+            jobTitle: string;
             /**
              * Format: email
              * @description Submitter email should be an organizational address; the client warns on common free-mail domains but the server does not reject (working assumption #14).

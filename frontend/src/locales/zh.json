@@ -232,6 +232,7 @@
       "email": "\u7535\u5b50\u90ae\u4ef6",
       "employees": "\u5458\u5de5\u4eba\u6570",
       "hq": "\u603b\u90e8\u5730\u5740",
+      "jobTitle": "\u804c\u52a1",
       "name": "\u59d3\u540d",
       "phone": "\u7535\u8bdd",
       "pwd": "\u5bc6\u7801\u53d1\u9001\u65b9\u5f0f",
@@ -270,6 +271,7 @@
     "expectTitle": "\u6d41\u7a0b\u8bf4\u660e",
     "firstName": "\u540d",
     "intro": "\u4e3a\u8d35\u7ec4\u7ec7\u7533\u8bf7 CISA \u514d\u8d39\u7684 Cyber Hygiene \u626b\u63cf\u670d\u52a1\u3002",
+    "jobTitle": "\u804c\u52a1",
     "lastName": "\u59d3",
     "phone": "\u7535\u8bdd\u53f7\u7801",
     "ready": [
@@ -313,6 +315,7 @@
     "distro": "\u8bf7\u8f93\u5165\u6709\u6548\u7684\u5206\u53d1\u7535\u5b50\u90ae\u4ef6\u5730\u5740\u3002",
     "dsEligible": "\u8be5\u7ec4\u7ec7\u4e0d\u7b26\u5408\u57df\u540d\u626b\u63cf\u7684\u6761\u4ef6\u3002",
     "email": "\u8bf7\u8f93\u5165\u6709\u6548\u7684\u7535\u5b50\u90ae\u4ef6\u5730\u5740\u3002",
+    "jobTitle": "\u8bf7\u8f93\u5165\u60a8\u7684\u804c\u52a1\u3002",
     "orgName": "\u8bf7\u8f93\u5165\u7ec4\u7ec7\u540d\u79f0\u3002",
     "phone": "\u8bf7\u6309 555-555-0100 \u683c\u5f0f\u8f93\u5165\u7535\u8bdd\u53f7\u7801\u3002",
     "pocCover": "\u6ca1\u6709\u6280\u672f\u8054\u7cfb\u4eba\u8d1f\u8d23 {service}\u3002",

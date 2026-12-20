@@ -50,7 +50,13 @@ const emptyDetail = (): ServiceDetailDraft => ({
 
 export const draft = reactive({
   attestationConfirmed: false,
-  submitter: { firstName: "", lastName: "", email: "", phone: "" },
+  submitter: {
+    firstName: "",
+    lastName: "",
+    jobTitle: "",
+    email: "",
+    phone: "",
+  },
   organization: {
     name: "",
     website: "",
@@ -190,6 +196,7 @@ export function validateStart(): string[] {
   if (!draft.attestationConfirmed) e.push(t("validation.attestation"));
   if (!s.firstName.trim() || !s.lastName.trim())
     e.push(t("validation.yourName"));
+  if (!s.jobTitle.trim()) e.push(t("validation.jobTitle"));
   if (!EMAIL_RE.test(s.email)) e.push(t("validation.email"));
   if (!PHONE_RE.test(s.phone)) e.push(t("validation.phone"));
   return e;

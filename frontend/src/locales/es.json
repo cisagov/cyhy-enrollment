@@ -232,6 +232,7 @@
       "email": "Correo electr\u00f3nico",
       "employees": "Empleados",
       "hq": "Direcci\u00f3n de la sede",
+      "jobTitle": "Cargo",
       "name": "Nombre",
       "phone": "Tel\u00e9fono",
       "pwd": "Entrega de contrase\u00f1as",
@@ -270,6 +271,7 @@
     "expectTitle": "Qu\u00e9 esperar",
     "firstName": "Nombre",
     "intro": "Solicite para su organizaci\u00f3n los servicios sin costo de escaneo Cyber Hygiene de CISA.",
+    "jobTitle": "Cargo",
     "lastName": "Apellido",
     "phone": "N\u00famero de tel\u00e9fono",
     "ready": [
@@ -313,6 +315,7 @@
     "distro": "Escriba un correo electr\u00f3nico de distribuci\u00f3n v\u00e1lido.",
     "dsEligible": "Esta organizaci\u00f3n no es elegible para el Escaneo de dominios.",
     "email": "Escriba un correo electr\u00f3nico v\u00e1lido.",
+    "jobTitle": "Ingrese su cargo.",
     "orgName": "Escriba el nombre de la organizaci\u00f3n.",
     "phone": "Escriba un n\u00famero de tel\u00e9fono con el formato 555-555-0100.",
     "pocCover": "Ning\u00fan contacto t\u00e9cnico cubre {service}.",

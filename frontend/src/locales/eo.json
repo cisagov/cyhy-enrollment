@@ -232,6 +232,7 @@
       "email": "Retpo\u015dto",
       "employees": "Dungitoj",
       "hq": "\u0108efsideja adreso",
+      "jobTitle": "Ofico",
       "name": "Nomo",
       "phone": "Telefono",
       "pwd": "Livero de pasvortoj",
@@ -270,6 +271,7 @@
     "expectTitle": "Kion atendi",
     "firstName": "Persona nomo",
     "intro": "Petu la senpagajn skanajn servojn Cibera Higieno de CISA por via organizo.",
+    "jobTitle": "Ofico",
     "lastName": "Familia nomo",
     "phone": "Telefonnumero",
     "ready": [
@@ -313,6 +315,7 @@
     "distro": "Enigu validan distribuan retpo\u015dtadreson.",
     "dsEligible": "\u0108i tiu organizo ne estas kvalifikita por Skanado de Domajnoj.",
     "email": "Enigu validan retpo\u015dtadreson.",
+    "jobTitle": "Entajpu vian oficon.",
     "orgName": "Enigu la nomon de la organizo.",
     "phone": "Enigu telefonnumeron kiel 555-555-0100.",
     "pocCover": "Neniu teknika kontaktulo kovras la servon {service}.",

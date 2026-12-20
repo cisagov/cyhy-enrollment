@@ -65,10 +65,10 @@ def insert_enrollment(
                 attestation_confirmed, attestation_version,
                 acceptance_letter_version,
                 submitter_first_name, submitter_last_name,
-                submitter_email, submitter_phone,
+                submitter_job_title, submitter_email, submitter_phone,
                 signature_method, signature_typed_name, signature_drawn_data,
                 signed_at, password_delivery_method, signed_locale
-            ) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, now(), %s, %s)
+            ) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, now(), %s, %s)
             RETURNING id, reference_number, submitted_at
             """,
             (
@@ -79,6 +79,7 @@ def insert_enrollment(
                 sub.acceptance_letter_version,
                 sub.submitter.first_name,
                 sub.submitter.last_name,
+                sub.submitter.job_title,
                 sub.submitter.email,
                 sub.submitter.phone,
                 sub.signature.method,

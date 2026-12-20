@@ -83,6 +83,7 @@ open policy question.
 | Field                     | Type / rule                                                                                                                |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | `first_name`, `last_name` | Required                                                                                                                   |
+| `job_title`               | Required; the submitter's organizational role ("Title" on the PDF form this replaces)                                      |
 | `email`                   | Required, validated; must be an organizational email address (wireframe rule; enforcement approach TBD)                    |
 | `phone`                   | Required, US-masked (`___-___-____`) in wireframe (spreadsheet said "if available" -- wireframe wins pending confirmation) |
 

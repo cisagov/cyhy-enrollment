@@ -26,6 +26,13 @@ const ORGS = [
 
 const FIRST = ["Alex", "Jordan", "Sam", "Riley", "Casey", "Quinn"];
 const LAST = ["Rivera", "Chen", "Okafor", "Novak", "Delgado", "Byrne"];
+const TITLES = [
+  "CISO",
+  "IT Director",
+  "Security Analyst",
+  "Network Administrator",
+  "City Manager",
+];
 const CITIES = [
   ["Springfield", "Sangamon", "IL", "62701"],
   ["Augusta", "Kennebec", "ME", "04330"],
@@ -75,6 +82,7 @@ export function fillValid(opts: { services?: ServiceId[] } = {}) {
   Object.assign(draft.submitter, {
     firstName: first,
     lastName: last,
+    jobTitle: pick(TITLES),
     email: `${first.toLowerCase()}.${last.toLowerCase()}@${slug}.org`,
     phone: phone(),
   });
