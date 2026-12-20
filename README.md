@@ -5,9 +5,8 @@ enrollment requests (organization, contacts, scan targets) into
 PostgreSQL. Everything downstream of the database is out of scope and
 owned elsewhere.
 
-This repo holds the application only. Deployment state lives in the GitOps
-config repo ([cisagov/cyhy-k8s-config](https://github.com/cisagov/cyhy-k8s-config));
-AWS substrate lives in the Terraform repo
+This repo holds the application only. Deployment state lives in a private
+GitOps configuration repository; AWS substrate lives in the Terraform repo
 ([cisagov/cyhy-eks-tf-root](https://github.com/cisagov/cyhy-eks-tf-root)).
 This repo's output is versioned container images; see
 [Deployment](#deployment) for what a merge here sets in motion.
@@ -83,19 +82,22 @@ digest to ECR, which the EKS cluster pulls from:
 | db | `api/db/` | `cisagov/cyhy-enrollment/db` | `cyhy-enrollment-db` |
 
 - **Development (tight loop):** merging to `main` publishes `sha-*`
-  images, mirrors them to ECR, and pins the development overlay in
-  cyhy-k8s-config to the new digests (the `deploy-dev` job, gated by the
-  `development` GitHub environment). Flux rolls the cluster within about
-  a minute of the pin.
+  images, mirrors them to ECR, and pins the development overlay in the
+  configuration repository to the new digests (the `deploy-dev` job,
+  gated by the `development` GitHub environment). Flux rolls the
+  cluster within about a minute of the pin.
 - **Staging/production (PR-driven):** merging the release-please PR
   publishes a release, which publishes semver images; promotion is a
-  reviewed PR in cyhy-k8s-config bumping that environment's pins.
+  reviewed PR in the configuration repository bumping that
+  environment's pins.
 
-Repository settings the workflow expects: `vars.ECR_PUSH_ROLE_ARN`,
-`vars.ECR_REGISTRY`, and `vars.AWS_REGION` (from cyhy-eks-tf-root
-outputs); a `development` environment holding `secrets.CONFIG_REPO_TOKEN`
-(write access to cyhy-k8s-config); and `secrets.RELEASE_PLEASE_TOKEN`
-(a PAT, so published releases trigger the build pipeline).
+Repository settings the workflow expects: `secrets.ECR_PUSH_ROLE_ARN`
+and `secrets.ECR_REGISTRY` (from cyhy-eks-tf-root outputs; secrets so
+account identifiers stay masked in public run logs), `vars.AWS_REGION`,
+a `development` environment holding `secrets.CONFIG_REPO` (owner/name
+of the configuration repository) and `secrets.CONFIG_REPO_TOKEN` (write
+access to it), and `secrets.RELEASE_PLEASE_TOKEN` (a PAT,
+so published releases trigger the build pipeline).
 
 ## Validation model ##
 
