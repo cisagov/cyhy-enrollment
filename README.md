@@ -91,11 +91,12 @@ digest to ECR, which the EKS cluster pulls from:
   publishes a release, which publishes semver images; promotion is a
   reviewed PR in cyhy-k8s-config bumping that environment's pins.
 
-Repository settings the workflow expects: `vars.ECR_PUSH_ROLE_ARN`,
-`vars.ECR_REGISTRY`, and `vars.AWS_REGION` (from cyhy-eks-tf-root
-outputs); a `development` environment holding `secrets.CONFIG_REPO_TOKEN`
-(write access to cyhy-k8s-config); and `secrets.RELEASE_PLEASE_TOKEN`
-(a PAT, so published releases trigger the build pipeline).
+Repository settings the workflow expects: `secrets.ECR_PUSH_ROLE_ARN`
+and `secrets.ECR_REGISTRY` (from cyhy-eks-tf-root outputs; secrets so
+account identifiers stay masked in public run logs), `vars.AWS_REGION`,
+a `development` environment holding `secrets.CONFIG_REPO_TOKEN` (write
+access to cyhy-k8s-config), and `secrets.RELEASE_PLEASE_TOKEN` (a PAT,
+so published releases trigger the build pipeline).
 
 ## Validation model ##
 
