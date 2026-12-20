@@ -1,5 +1,5 @@
-import vue from '@vitejs/plugin-vue'
-import { defineConfig } from 'vitest/config'
+import vue from "@vitejs/plugin-vue";
+import { defineConfig } from "vitest/config";
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -7,7 +7,7 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        loadPaths: ['node_modules/@uswds/uswds/packages'],
+        loadPaths: ["node_modules/@uswds/uswds/packages"],
         quietDeps: true,
       },
     },
@@ -16,13 +16,13 @@ export default defineConfig({
     proxy: {
       // Dev-only: the client calls /api/*; the compose stack serves the
       // API on :8484 without the prefix.
-      '/api': {
-        target: 'http://localhost:8484',
-        rewrite: (path) => path.replace(/^\/api/, ''),
+      "/api": {
+        target: "http://localhost:8484",
+        rewrite: (path) => path.replace(/^\/api/, ""),
       },
     },
   },
   test: {
-    include: ['src/**/*.test.ts'],
+    include: ["src/**/*.test.ts"],
   },
-})
+});

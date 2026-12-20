@@ -1,0 +1,38 @@
+# Repo-specific layer over the central pre-commit base in
+# felddy/reusable-workflows lint-config/pre-commit-base.yaml, taken at
+# the release pinned below. CI merges the pair at run time
+# (common-lint.yml) honoring the pin.
+# renovate: datasource=github-releases depName=felddy/reusable-workflows
+# lint-base-version: v8.2.1
+---
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    hooks:
+      # The tsconfig files are JSONC (tsc allows comments), which the
+      # strict JSON hooks cannot parse; the lockfile lives under
+      # frontend/, not at the root the base excludes; the two data files
+      # are excluded from both JSON formatters because pretty-format-json
+      # and prettier disagree on array wrapping and would fight forever.
+      - id: check-json
+        exclude: ^frontend/tsconfig\.(app|node)\.json$
+      - id: pretty-format-json
+        exclude: |
+          (?x)^(
+            frontend/package-lock\.json|
+            frontend/tsconfig\.(app|node)\.json|
+            frontend/src/lib/cdnRanges\.json|
+            api/examples/submission\.json|
+            \.vscode/settings\.json
+          )$
+        args:
+          - --autofix
+  - repo: https://github.com/rbubley/mirrors-prettier
+    hooks:
+      # See pretty-format-json: prettier keeps clear of the two data
+      # files so exactly one formatter owns every JSON file.
+      - id: prettier
+        exclude: |
+          (?x)^(
+            frontend/src/lib/cdnRanges\.json|
+            api/examples/submission\.json
+          )$

@@ -3,30 +3,30 @@
 // import.meta.env.DEV branch, so this chunk (and fixtures.ts with it) is
 // statically eliminated from production builds. English-only on purpose:
 // nothing here may leak into the catalogs or the shipped UI.
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref } from "vue";
+import { useRouter } from "vue-router";
 
-import { clearStoredDraft, resetDraft } from '../lib/enrollment'
+import { clearStoredDraft, resetDraft } from "../lib/enrollment";
 import {
   fillAssetErrors,
   fillAssetWarnings,
   fillHuge,
   fillValid,
-} from './fixtures'
+} from "./fixtures";
 
-const open = ref(false)
-const router = useRouter()
+const open = ref(false);
+const router = useRouter();
 
 function clear() {
-  resetDraft()
-  clearStoredDraft()
-  router.push({ name: 'start' })
+  resetDraft();
+  clearStoredDraft();
+  router.push({ name: "start" });
 }
 
 function review() {
   // The router guard clamps to the furthest valid step, so this is safe
   // to press at any time; after "Fill valid" it goes all the way.
-  router.push({ name: 'review' })
+  router.push({ name: "review" });
 }
 </script>
 
@@ -42,11 +42,18 @@ function review() {
     </button>
     <div v-if="open" class="dev-panel__body">
       <button type="button" @click="fillValid()">Fill valid</button>
-      <button type="button" @click="fillValid({ services: ['VS', 'WAS', 'DS'] })">
+      <button
+        type="button"
+        @click="fillValid({ services: ['VS', 'WAS', 'DS'] })"
+      >
         Fill valid (all services)
       </button>
-      <button type="button" @click="fillAssetErrors()">Fill asset errors</button>
-      <button type="button" @click="fillAssetWarnings()">Fill asset warnings</button>
+      <button type="button" @click="fillAssetErrors()">
+        Fill asset errors
+      </button>
+      <button type="button" @click="fillAssetWarnings()">
+        Fill asset warnings
+      </button>
       <button type="button" @click="fillHuge()">2000-line paste</button>
       <button type="button" @click="review">Jump to review</button>
       <button type="button" class="dev-panel__danger" @click="clear">

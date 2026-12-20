@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps<{ steps: string[]; current: number }>()
+defineProps<{ steps: string[]; current: number }>();
 </script>
 
 <template>

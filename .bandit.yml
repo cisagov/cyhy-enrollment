@@ -1,0 +1,10 @@
+---
+# Configuration for the "bandit (tests tree)" pre-commit hook.
+
+# B101 (assert_used): pytest tests assert by design.
+skips:
+  - B101
+
+  # B105 (hardcoded_password_string): test fixtures use the throwaway
+  # docker-compose database credential.
+  - B105

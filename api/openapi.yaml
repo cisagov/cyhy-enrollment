@@ -86,39 +86,39 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EnrollmentSubmission'
+              $ref: "#/components/schemas/EnrollmentSubmission"
       responses:
-        '201':
+        "201":
           description: Enrollment stored.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/EnrollmentReceipt'
-        '200':
+                $ref: "#/components/schemas/EnrollmentReceipt"
+        "200":
           description: Idempotent replay; returns the original receipt.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/EnrollmentReceipt'
-        '400':
+                $ref: "#/components/schemas/EnrollmentReceipt"
+        "400":
           description: Validation failure.
           content:
             application/problem+json:
               schema:
-                $ref: '#/components/schemas/ValidationProblem'
-        '409':
+                $ref: "#/components/schemas/ValidationProblem"
+        "409":
           description: Idempotency key reused with a different payload.
           content:
             application/problem+json:
               schema:
-                $ref: '#/components/schemas/Problem'
+                $ref: "#/components/schemas/Problem"
 
   /healthz:
     get:
       operationId: health
       summary: Liveness/readiness probe
       responses:
-        '200':
+        "200":
           description: Service healthy (includes database reachability).
 
 components:
@@ -155,32 +155,32 @@ components:
           type: string
           maxLength: 64
         submitter:
-          $ref: '#/components/schemas/Person'
+          $ref: "#/components/schemas/Person"
         organization:
-          $ref: '#/components/schemas/Organization'
+          $ref: "#/components/schemas/Organization"
         services:
           type: array
           minItems: 1
           maxItems: 3
           items:
-            $ref: '#/components/schemas/ServiceRequest'
+            $ref: "#/components/schemas/ServiceRequest"
         technicalPocs:
           type: array
           minItems: 1
           maxItems: 3
           items:
-            $ref: '#/components/schemas/TechnicalPoc'
+            $ref: "#/components/schemas/TechnicalPoc"
         distributionEmails:
           type: array
           minItems: 1
           maxItems: 3
           items:
-            $ref: '#/components/schemas/DistributionEmail'
+            $ref: "#/components/schemas/DistributionEmail"
         passwordDeliveryMethod:
           type: string
           enum: [technical_poc_email, distribution_email]
         signature:
-          $ref: '#/components/schemas/Signature'
+          $ref: "#/components/schemas/Signature"
         signedLocale:
           type: string
           enum: [en, es, fr, zh, eo]
@@ -239,7 +239,7 @@ components:
         employeeSize:
           type: string
           description: ID from the employee_size lookup (seeded in schema.sql).
-          enum: ['1-49', '50-249', '250-999', '1000-4999', '5000+']
+          enum: ["1-49", "50-249", "250-999", "1000-4999", "5000+"]
         customerSegment:
           type: string
           description: ID from the customer_segment lookup; mirrors cyhy-db AgencyType.
@@ -343,7 +343,7 @@ components:
           type: string
           pattern: '^\d{3}-\d{3}-\d{4}$'
         appliesTo:
-          $ref: '#/components/schemas/AppliesTo'
+          $ref: "#/components/schemas/AppliesTo"
 
     DistributionEmail:
       type: object
@@ -352,7 +352,7 @@ components:
       properties:
         email: { type: string, format: email, maxLength: 250 }
         appliesTo:
-          $ref: '#/components/schemas/AppliesTo'
+          $ref: "#/components/schemas/AppliesTo"
 
     AppliesTo:
       type: array
@@ -422,7 +422,7 @@ components:
 
     ValidationProblem:
       allOf:
-        - $ref: '#/components/schemas/Problem'
+        - $ref: "#/components/schemas/Problem"
         - type: object
           required: [errors]
           properties:

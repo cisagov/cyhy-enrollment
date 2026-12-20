@@ -1,8 +1,10 @@
 """End-to-end API tests; run only when DATABASE_URL points at a migrated DB."""
 
+# Standard Python Libraries
 import os
 import uuid
 
+# Third-Party Libraries
 import pytest
 
 pytestmark = pytest.mark.skipif(
@@ -13,9 +15,9 @@ pytestmark = pytest.mark.skipif(
 
 @pytest.fixture()
 def client():
-    from fastapi.testclient import TestClient
-
+    # Third-Party Libraries
     from cyhy_enrollment_api.main import app
+    from fastapi.testclient import TestClient
 
     return TestClient(app)
 
@@ -26,8 +28,10 @@ def body(key: str) -> dict:
         "attestation": {"confirmed": True, "version": "draft-1"},
         "acceptanceLetterVersion": "draft-1",
         "submitter": {
-            "firstName": "Pat", "lastName": "Doe",
-            "email": "pat@example.org", "phone": "555-555-0100",
+            "firstName": "Pat",
+            "lastName": "Doe",
+            "email": "pat@example.org",
+            "phone": "555-555-0100",
         },
         "organization": {
             "name": "Example Water District",
@@ -35,37 +39,45 @@ def body(key: str) -> dict:
             "employeeSize": "50-249",
             "customerSegment": "LOCAL",
             "address": {
-                "line1": "1 Main St", "city": "Springfield",
-                "county": "Sangamon", "stateTerritory": "IL",
-                "zipPostal": "62701", "country": "United States of America",
+                "line1": "1 Main St",
+                "city": "Springfield",
+                "county": "Sangamon",
+                "stateTerritory": "IL",
+                "zipPostal": "62701",
+                "country": "United States of America",
             },
             "sector": "water-wastewater",
         },
         "services": [
             {
                 "service": "VS",
-                "scanStart": {"option": "right_away",
-                              "timezone": "America/Chicago"},
-                "assets": {"entryMethod": "manual",
-                           "rawText": "8.8.8.0/24, 1.1.1.1",
-                           "entries": ["8.8.8.0/24", "1.1.1.1/32"]},
+                "scanStart": {"option": "right_away", "timezone": "America/Chicago"},
+                "assets": {
+                    "entryMethod": "manual",
+                    "rawText": "8.8.8.0/24, 1.1.1.1",
+                    "entries": ["8.8.8.0/24", "1.1.1.1/32"],
+                },
             },
             {
                 "service": "DS",
-                "scanStart": {"option": "right_away",
-                              "timezone": "America/Chicago"},
-                "assets": {"entryMethod": "manual",
-                           "rawText": "Example.org",
-                           "entries": ["example.org"]},
+                "scanStart": {"option": "right_away", "timezone": "America/Chicago"},
+                "assets": {
+                    "entryMethod": "manual",
+                    "rawText": "Example.org",
+                    "entries": ["example.org"],
+                },
             },
         ],
         "technicalPocs": [
-            {"firstName": "Sam", "lastName": "Roe", "email": "sam@example.org",
-             "phone": "555-555-0101", "appliesTo": ["all"]}
+            {
+                "firstName": "Sam",
+                "lastName": "Roe",
+                "email": "sam@example.org",
+                "phone": "555-555-0101",
+                "appliesTo": ["all"],
+            }
         ],
-        "distributionEmails": [
-            {"email": "reports@example.org", "appliesTo": ["all"]}
-        ],
+        "distributionEmails": [{"email": "reports@example.org", "appliesTo": ["all"]}],
         "passwordDeliveryMethod": "distribution_email",
         "signature": {"method": "typed", "typedName": "Pat Doe"},
     }
@@ -98,8 +110,7 @@ def test_validation_failure_shape(client):
     assert resp.status_code == 400
     assert resp.headers["content-type"].startswith("application/problem+json")
     errs = resp.json()["errors"]
-    assert any(e["code"] == "asset_format_invalid" and e.get("line") == 2
-               for e in errs)
+    assert any(e["code"] == "asset_format_invalid" and e.get("line") == 2 for e in errs)
 
 
 def test_structural_failure_is_problem_json(client):

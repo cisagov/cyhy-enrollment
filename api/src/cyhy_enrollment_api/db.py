@@ -1,8 +1,11 @@
 """PostgreSQL persistence: one transaction per submission, append-only."""
 
+# Standard Python Libraries
+from collections.abc import Sequence
 import os
 from uuid import UUID
 
+# Third-Party Libraries
 import psycopg
 from psycopg.rows import dict_row
 
@@ -10,7 +13,7 @@ from .models import EnrollmentSubmission
 from .validation import split_raw
 
 
-class IdempotencyConflict(Exception):
+class IdempotencyConflictError(Exception):
     """Same idempotency key, different payload."""
 
 
@@ -29,9 +32,7 @@ def fetch_sector(conn: psycopg.Connection, sector_id: str) -> dict | None:
 
 def fetch_service_asset_kinds(conn: psycopg.Connection) -> dict[str, str]:
     """Map service id -> asset_kind from the service lookup."""
-    rows = conn.execute(
-        "SELECT id, asset_kind FROM enrollment.service"
-    ).fetchall()
+    rows = conn.execute("SELECT id, asset_kind FROM enrollment.service").fetchall()
     return {r["id"]: r["asset_kind"] for r in rows}
 
 
@@ -47,7 +48,7 @@ def find_by_idempotency_key(
     if row is None:
         return None
     if row["payload_sha256"] != payload_sha256:
-        raise IdempotencyConflict(str(key))
+        raise IdempotencyConflictError(str(key))
     return {k: row[k] for k in ("id", "reference_number", "submitted_at")}
 
 
@@ -71,13 +72,19 @@ def insert_enrollment(
             RETURNING id, reference_number, submitted_at
             """,
             (
-                str(sub.idempotency_key), payload_sha256,
-                sub.attestation.confirmed, sub.attestation.version,
+                str(sub.idempotency_key),
+                payload_sha256,
+                sub.attestation.confirmed,
+                sub.attestation.version,
                 sub.acceptance_letter_version,
-                sub.submitter.first_name, sub.submitter.last_name,
-                sub.submitter.email, sub.submitter.phone,
-                sub.signature.method, sub.signature.typed_name,
-                sub.signature.drawn_data, sub.password_delivery_method,
+                sub.submitter.first_name,
+                sub.submitter.last_name,
+                sub.submitter.email,
+                sub.submitter.phone,
+                sub.signature.method,
+                sub.signature.typed_name,
+                sub.signature.drawn_data,
+                sub.password_delivery_method,
                 sub.signed_locale,
             ),
         ).fetchone()
@@ -93,11 +100,20 @@ def insert_enrollment(
             ) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
             """,
             (
-                eid, org.name, org.website, org.employee_size,
-                org.customer_segment, org.address.line1, org.address.line2,
-                org.address.city, org.address.county,
-                org.address.state_territory, org.address.zip_postal,
-                org.address.country, org.sector, org.sector_other_description,
+                eid,
+                org.name,
+                org.website,
+                org.employee_size,
+                org.customer_segment,
+                org.address.line1,
+                org.address.line2,
+                org.address.city,
+                org.address.county,
+                org.address.state_territory,
+                org.address.zip_postal,
+                org.address.country,
+                org.sector,
+                org.sector_other_description,
             ),
         )
 
@@ -112,9 +128,13 @@ def insert_enrollment(
                 ) VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
                 """,
                 (
-                    eid, svc.service, svc.scan_start.option,
-                    svc.scan_start.date, svc.scan_start.timezone,
-                    svc.assets.entry_method, svc.assets.source_file_name,
+                    eid,
+                    svc.service,
+                    svc.scan_start.option,
+                    svc.scan_start.date,
+                    svc.scan_start.timezone,
+                    svc.assets.entry_method,
+                    svc.assets.source_file_name,
                     svc.assets.raw_text,
                 ),
             )
@@ -131,7 +151,7 @@ def insert_enrollment(
                     (eid, svc.service, pos, raw, value),
                 )
 
-        def expand(applies_to: list[str]) -> set[str]:
+        def expand(applies_to: Sequence[str]) -> set[str]:
             return set(selected) if "all" in applies_to else set(applies_to)
 
         for poc in sub.technical_pocs:
@@ -141,8 +161,14 @@ def insert_enrollment(
                     enrollment_id, first_name, last_name, job_title, email, phone
                 ) VALUES (%s,%s,%s,%s,%s,%s) RETURNING id
                 """,
-                (eid, poc.first_name, poc.last_name, poc.job_title,
-                 poc.email, poc.phone),
+                (
+                    eid,
+                    poc.first_name,
+                    poc.last_name,
+                    poc.job_title,
+                    poc.email,
+                    poc.phone,
+                ),
             ).fetchone()["id"]
             for svc_id in sorted(expand(poc.applies_to)):
                 conn.execute(

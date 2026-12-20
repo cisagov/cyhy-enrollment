@@ -5,9 +5,11 @@ disabled so there is exactly one source of truth). Errors are RFC 9457
 problem+json with per-field JSON Pointer paths.
 """
 
+# Standard Python Libraries
 import hashlib
 import json
 
+# Third-Party Libraries
 from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -30,6 +32,7 @@ def _problem(status: int, title: str, errors: list | None = None) -> JSONRespons
 
 @app.exception_handler(RequestValidationError)
 async def on_validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
+    """Render FastAPI request-validation errors as problem+json."""
     errors = [
         {
             "path": "/" + "/".join(str(p) for p in err["loc"] if p != "body"),
@@ -41,22 +44,30 @@ async def on_validation_error(_: Request, exc: RequestValidationError) -> JSONRe
     return _problem(400, "Validation failed", errors)
 
 
-@app.post("/enrollments", status_code=201, response_model=EnrollmentReceipt,
-          response_model_by_alias=True)
+@app.post(
+    "/enrollments",
+    status_code=201,
+    response_model=EnrollmentReceipt,
+    response_model_by_alias=True,
+)
 def create_enrollment(sub: EnrollmentSubmission, response: Response):
+    """Validate and persist a submission; replay idempotent repeats."""
     canonical = json.dumps(
         sub.model_dump(by_alias=True, mode="json"),
-        sort_keys=True, separators=(",", ":"),
+        sort_keys=True,
+        separators=(",", ":"),
     )
     payload_sha256 = hashlib.sha256(canonical.encode()).hexdigest()
 
     with db.connect() as conn:
         try:
             existing = db.find_by_idempotency_key(
-                conn, sub.idempotency_key, payload_sha256)
-        except db.IdempotencyConflict:
+                conn, sub.idempotency_key, payload_sha256
+            )
+        except db.IdempotencyConflictError:
             return _problem(
-                409, "Idempotency key was already used with a different payload")
+                409, "Idempotency key was already used with a different payload"
+            )
         if existing is not None:
             response.status_code = 200
             return EnrollmentReceipt(**existing)
@@ -65,8 +76,7 @@ def create_enrollment(sub: EnrollmentSubmission, response: Response):
         asset_kinds = db.fetch_service_asset_kinds(conn)
         errors = validate_submission(sub, sector_row, asset_kinds)
         if errors:
-            return _problem(400, "Validation failed",
-                            [e.as_dict() for e in errors])
+            return _problem(400, "Validation failed", [e.as_dict() for e in errors])
 
         receipt = db.insert_enrollment(conn, sub, payload_sha256)
     return EnrollmentReceipt(**receipt)
@@ -74,6 +84,7 @@ def create_enrollment(sub: EnrollmentSubmission, response: Response):
 
 @app.get("/healthz")
 def healthz() -> dict:
+    """Confirm liveness: round-trip the database."""
     with db.connect() as conn:
         conn.execute("SELECT 1")
     return {"status": "ok"}

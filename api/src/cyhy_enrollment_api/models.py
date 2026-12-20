@@ -4,19 +4,15 @@ Wire format is camelCase; Python attributes are snake_case. Structural
 rules live here; cross-field rules live in validation.py.
 """
 
+# Standard Python Libraries
 from datetime import date as _date  # aliased: ScanStart.date would shadow it
 from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
+# Third-Party Libraries
 from email_validator import EmailNotValidError, validate_email
-from pydantic import (
-    AfterValidator,
-    BaseModel,
-    ConfigDict,
-    Field,
-    StringConstraints,
-)
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
 from pydantic.alias_generators import to_camel
 
 
@@ -42,9 +38,7 @@ Email250 = Annotated[
     str, StringConstraints(min_length=3, max_length=250), AfterValidator(_ascii_email)
 ]
 ServiceId = Literal["VS", "WAS", "DS"]
-AppliesTo = Annotated[
-    list[Literal["all", "VS", "WAS", "DS"]], Field(min_length=1)
-]
+AppliesTo = Annotated[list[Literal["all", "VS", "WAS", "DS"]], Field(min_length=1)]
 
 
 class ApiModel(BaseModel):

@@ -1,6 +1,6 @@
 // Draft persistence: hydrate, sync, version-discard, clear-on-receipt.
-import { nextTick } from 'vue'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { nextTick } from "vue";
+import { beforeEach, describe, expect, it } from "vitest";
 
 import {
   bindDraftStorage,
@@ -8,78 +8,93 @@ import {
   draft,
   receipt,
   resetDraft,
-} from './enrollment'
+} from "./enrollment";
 
 class FakeStorage implements Storage {
-  private map = new Map<string, string>()
-  get length() { return this.map.size }
-  clear() { this.map.clear() }
-  getItem(k: string) { return this.map.get(k) ?? null }
-  key(i: number) { return [...this.map.keys()][i] ?? null }
-  removeItem(k: string) { this.map.delete(k) }
-  setItem(k: string, v: string) { this.map.set(k, v) }
+  private map = new Map<string, string>();
+  get length() {
+    return this.map.size;
+  }
+  clear() {
+    this.map.clear();
+  }
+  getItem(k: string) {
+    return this.map.get(k) ?? null;
+  }
+  key(i: number) {
+    return [...this.map.keys()][i] ?? null;
+  }
+  removeItem(k: string) {
+    this.map.delete(k);
+  }
+  setItem(k: string, v: string) {
+    this.map.set(k, v);
+  }
 }
 
-const KEY = 'cyhy-enrollment-draft'
+const KEY = "cyhy-enrollment-draft";
 
-describe('draft persistence', () => {
+describe("draft persistence", () => {
   beforeEach(() => {
-    resetDraft()
-    receipt.value = null
-  })
+    resetDraft();
+    receipt.value = null;
+  });
 
-  it('writes draft changes to storage', async () => {
-    const storage = new FakeStorage()
-    bindDraftStorage(storage)
-    draft.submitter.firstName = 'Pat'
-    await nextTick()
-    const stored = JSON.parse(storage.getItem(KEY)!)
-    expect(stored.v).toBe(1)
-    expect(stored.draft.submitter.firstName).toBe('Pat')
-  })
+  it("writes draft changes to storage", async () => {
+    const storage = new FakeStorage();
+    bindDraftStorage(storage);
+    draft.submitter.firstName = "Pat";
+    await nextTick();
+    const stored = JSON.parse(storage.getItem(KEY)!);
+    expect(stored.v).toBe(1);
+    expect(stored.draft.submitter.firstName).toBe("Pat");
+  });
 
-  it('hydrates everything uniformly, attestation and signature included', async () => {
-    const first = new FakeStorage()
-    bindDraftStorage(first)
-    draft.submitter.firstName = 'Pat'
-    draft.attestationConfirmed = true
-    draft.signature.typedName = 'Pat Doe'
-    await nextTick()
+  it("hydrates everything uniformly, attestation and signature included", async () => {
+    const first = new FakeStorage();
+    bindDraftStorage(first);
+    draft.submitter.firstName = "Pat";
+    draft.attestationConfirmed = true;
+    draft.signature.typedName = "Pat Doe";
+    await nextTick();
 
-    resetDraft()
-    expect(draft.submitter.firstName).toBe('')
-    bindDraftStorage(first) // same blob, fresh bind = reload
-    expect(draft.submitter.firstName).toBe('Pat')
-    expect(draft.attestationConfirmed).toBe(true)
-    expect(draft.signature.typedName).toBe('Pat Doe')
-  })
+    resetDraft();
+    expect(draft.submitter.firstName).toBe("");
+    bindDraftStorage(first); // same blob, fresh bind = reload
+    expect(draft.submitter.firstName).toBe("Pat");
+    expect(draft.attestationConfirmed).toBe(true);
+    expect(draft.signature.typedName).toBe("Pat Doe");
+  });
 
-  it('discards blobs with a different version or junk', () => {
-    const storage = new FakeStorage()
-    storage.setItem(KEY, JSON.stringify({ v: 0, draft: { submitter: { firstName: 'X' } } }))
-    bindDraftStorage(storage)
-    expect(draft.submitter.firstName).toBe('')
+  it("discards blobs with a different version or junk", () => {
+    const storage = new FakeStorage();
+    storage.setItem(
+      KEY,
+      JSON.stringify({ v: 0, draft: { submitter: { firstName: "X" } } }),
+    );
+    bindDraftStorage(storage);
+    expect(draft.submitter.firstName).toBe("");
 
-    storage.setItem(KEY, 'not json')
-    bindDraftStorage(storage)
-    expect(draft.submitter.firstName).toBe('')
-  })
+    storage.setItem(KEY, "not json");
+    bindDraftStorage(storage);
+    expect(draft.submitter.firstName).toBe("");
+  });
 
-  it('removes the blob once a receipt exists', async () => {
-    const storage = new FakeStorage()
-    bindDraftStorage(storage)
-    draft.submitter.firstName = 'Pat'
-    await nextTick()
-    expect(storage.getItem(KEY)).not.toBeNull()
+  it("removes the blob once a receipt exists", async () => {
+    const storage = new FakeStorage();
+    bindDraftStorage(storage);
+    draft.submitter.firstName = "Pat";
+    await nextTick();
+    expect(storage.getItem(KEY)).not.toBeNull();
 
     receipt.value = {
-      id: '5f0c954b-5783-4442-a71f-5a7e4a1c0000',
-      referenceNumber: 'CYHY-2026-00042',
-      submittedAt: '2026-12-10T00:00:00Z',
-    }
-    resetDraft() // triggers the watcher, which now removes instead of writes
-    await nextTick()
-    clearStoredDraft()
-    expect(storage.getItem(KEY)).toBeNull()
-  })
-})
+      id: "5f0c954b-5783-4442-a71f-5a7e4a1c0000",
+      referenceNumber: "CYHY-2026-00042",
+      submittedAt: "2026-12-10T00:00:00Z",
+    };
+    resetDraft(); // triggers the watcher, which now removes instead of writes
+    await nextTick();
+    clearStoredDraft();
+    expect(storage.getItem(KEY)).toBeNull();
+  });
+});

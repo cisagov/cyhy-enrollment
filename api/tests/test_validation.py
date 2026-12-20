@@ -1,9 +1,9 @@
 """Unit tests for asset parsing and cross-field validation."""
 
+# Standard Python Libraries
 from datetime import date
 
-import pytest
-
+# Third-Party Libraries
 from cyhy_enrollment_api.models import EnrollmentSubmission
 from cyhy_enrollment_api.validation import (
     duplicate_key,
@@ -14,6 +14,7 @@ from cyhy_enrollment_api.validation import (
     parse_was_entry,
     validate_submission,
 )
+import pytest
 
 ASSET_KINDS = {"VS": "ip", "WAS": "url", "DS": "domain"}
 SECTOR_WATER = {"group_label": "Physical Infrastructure", "is_other": False}
@@ -27,8 +28,10 @@ def payload(**overrides) -> EnrollmentSubmission:
         "attestation": {"confirmed": True, "version": "draft-1"},
         "acceptanceLetterVersion": "draft-1",
         "submitter": {
-            "firstName": "Pat", "lastName": "Doe",
-            "email": "pat@example.org", "phone": "555-555-0100",
+            "firstName": "Pat",
+            "lastName": "Doe",
+            "email": "pat@example.org",
+            "phone": "555-555-0100",
         },
         "organization": {
             "name": "Example Water District",
@@ -36,29 +39,36 @@ def payload(**overrides) -> EnrollmentSubmission:
             "employeeSize": "50-249",
             "customerSegment": "LOCAL",
             "address": {
-                "line1": "1 Main St", "city": "Springfield",
-                "county": "Sangamon", "stateTerritory": "IL",
-                "zipPostal": "62701", "country": "United States of America",
+                "line1": "1 Main St",
+                "city": "Springfield",
+                "county": "Sangamon",
+                "stateTerritory": "IL",
+                "zipPostal": "62701",
+                "country": "United States of America",
             },
             "sector": "water-wastewater",
         },
         "services": [
             {
                 "service": "VS",
-                "scanStart": {"option": "right_away",
-                              "timezone": "America/Chicago"},
-                "assets": {"entryMethod": "manual",
-                           "rawText": "8.8.8.0/24\n1.1.1.1",
-                           "entries": ["8.8.8.0/24", "1.1.1.1/32"]},
+                "scanStart": {"option": "right_away", "timezone": "America/Chicago"},
+                "assets": {
+                    "entryMethod": "manual",
+                    "rawText": "8.8.8.0/24\n1.1.1.1",
+                    "entries": ["8.8.8.0/24", "1.1.1.1/32"],
+                },
             }
         ],
         "technicalPocs": [
-            {"firstName": "Sam", "lastName": "Roe", "email": "sam@example.org",
-             "phone": "555-555-0101", "appliesTo": ["all"]}
+            {
+                "firstName": "Sam",
+                "lastName": "Roe",
+                "email": "sam@example.org",
+                "phone": "555-555-0101",
+                "appliesTo": ["all"],
+            }
         ],
-        "distributionEmails": [
-            {"email": "reports@example.org", "appliesTo": ["all"]}
-        ],
+        "distributionEmails": [{"email": "reports@example.org", "appliesTo": ["all"]}],
         "passwordDeliveryMethod": "distribution_email",
         "signature": {"method": "typed", "typedName": "Pat Doe"},
     }
@@ -83,8 +93,10 @@ class TestVsParser:
         assert parse_vs_entry("2606:4700::1111") == "2606:4700::1111/128"
         assert parse_vs_entry("2606:4700:0:0:0:0:0:1111") == "2606:4700::1111/128"
         assert parse_vs_entry("2606:4700::AAAA") == "2606:4700::aaaa/128"
-        assert (parse_vs_entry("2606:4700::1 - 2606:4700::ff")
-                == "2606:4700::1-2606:4700::ff")
+        assert (
+            parse_vs_entry("2606:4700::1 - 2606:4700::ff")
+            == "2606:4700::1-2606:4700::ff"
+        )
         # RFC 5952 compression: longest zero run wins, leftmost on ties.
         assert parse_vs_entry("2600:0:0:2:0:0:0:4") == "2600:0:0:2::4/128"
         assert parse_vs_entry("2600:0:0:2:0:0:3:4") == "2600::2:0:0:3:4/128"
@@ -96,25 +108,28 @@ class TestVsParser:
         ):
             parse_vs_entry("::ffff:8.8.8.8")
 
-    @pytest.mark.parametrize("bad", [
-        "10.0.0.0/8",          # private
-        "127.0.0.1",           # loopback
-        "198.51.100.1",        # TEST-NET-2, not globally routable
-        "8.8.8.1/24",          # host bits set
-        "8.8.8.8/33",          # bad prefix
-        "1.1.1.9-1.1.1.1",     # inverted range
-        "bogus",
-        "fe80::1",             # link-local
-        "fc00::1",             # unique-local
-        "2001:db8::1",         # documentation
-        "::1",                 # loopback
-        "ff02::1",             # multicast (Python calls it global!)
-        "::ffff:8.8.8.8",      # IPv4-mapped: enter the IPv4 directly
-        "2600:1f18::1/32",     # host bits set (v6)
-        "2606:4700::1/129",    # bad prefix (v6)
-        "2606:4700::1-8.8.8.8",  # mixed versions
-        "1:::2",               # malformed
-    ])
+    @pytest.mark.parametrize(
+        "bad",
+        [
+            "10.0.0.0/8",  # private
+            "127.0.0.1",  # loopback
+            "198.51.100.1",  # TEST-NET-2, not globally routable
+            "8.8.8.1/24",  # host bits set
+            "8.8.8.8/33",  # bad prefix
+            "1.1.1.9-1.1.1.1",  # inverted range
+            "bogus",
+            "fe80::1",  # link-local
+            "fc00::1",  # unique-local
+            "2001:db8::1",  # documentation
+            "::1",  # loopback
+            "ff02::1",  # multicast (Python calls it global!)
+            "::ffff:8.8.8.8",  # IPv4-mapped: enter the IPv4 directly
+            "2600:1f18::1/32",  # host bits set (v6)
+            "2606:4700::1/129",  # bad prefix (v6)
+            "2606:4700::1-8.8.8.8",  # mixed versions
+            "1:::2",  # malformed
+        ],
+    )
     def test_rejects(self, bad):
         with pytest.raises(ValueError):
             parse_vs_entry(bad)
@@ -122,26 +137,34 @@ class TestVsParser:
 
 class TestWasParser:
     def test_normalizes(self):
-        assert (parse_was_entry("HTTPS://Portal.Agency.GOV/path")
-                == "https://portal.agency.gov/path")
+        assert (
+            parse_was_entry("HTTPS://Portal.Agency.GOV/path")
+            == "https://portal.agency.gov/path"
+        )
 
     def test_idn_punycode(self):
         # Vectors shared verbatim with the client mirror
         # (frontend/src/lib/assetValidation.test.ts) -- keep in sync.
-        assert (parse_was_entry("https://mötorhead.net")
-                == "https://xn--mtorhead-n4a.net")
-        assert (parse_was_entry("https://MÖTORHEAD.net:8443/Path?q=1")
-                == "https://xn--mtorhead-n4a.net:8443/Path?q=1")
+        assert (
+            parse_was_entry("https://mötorhead.net") == "https://xn--mtorhead-n4a.net"
+        )
+        assert (
+            parse_was_entry("https://MÖTORHEAD.net:8443/Path?q=1")
+            == "https://xn--mtorhead-n4a.net:8443/Path?q=1"
+        )
         assert parse_was_entry("https://straße.de") == "https://xn--strae-oqa.de"
 
-    @pytest.mark.parametrize("bad", [
-        "portal.agency.gov",        # no scheme
-        "ftp://portal.agency.gov",  # wrong scheme
-        "https://8.8.8.8/",         # IP host
-        "https://nodots/",          # not a DNS name
-        "https://user:pw@agency.gov/",  # credentials rejected both sides
-        "https://a.gov:abc/",       # invalid port
-    ])
+    @pytest.mark.parametrize(
+        "bad",
+        [
+            "portal.agency.gov",  # no scheme
+            "ftp://portal.agency.gov",  # wrong scheme
+            "https://8.8.8.8/",  # IP host
+            "https://nodots/",  # not a DNS name
+            "https://user:pw@agency.gov/",  # credentials rejected both sides
+            "https://a.gov:abc/",  # invalid port
+        ],
+    )
     def test_rejects(self, bad):
         with pytest.raises(ValueError):
             parse_was_entry(bad)
@@ -157,11 +180,18 @@ class TestDsParser:
         assert parse_ds_entry("MÖTORHEAD.NET") == "xn--mtorhead-n4a.net"
         assert parse_ds_entry("straße.de") == "xn--strae-oqa.de"
 
-    @pytest.mark.parametrize("bad", [
-        "https://agency.gov", "http.agency", "agency.gov/path",
-        "agency.gov:443", "agency gov", "localhost",
-        "💩.la",  # IDNA 2008 disallows emoji; URL API would accept
-    ])
+    @pytest.mark.parametrize(
+        "bad",
+        [
+            "https://agency.gov",
+            "http.agency",
+            "agency.gov/path",
+            "agency.gov:443",
+            "agency gov",
+            "localhost",
+            "💩.la",  # IDNA 2008 disallows emoji; URL API would accept
+        ],
+    )
     def test_rejects(self, bad):
         with pytest.raises(ValueError):
             parse_ds_entry(bad)
@@ -208,47 +238,72 @@ class TestCrossField:
 
     def test_unknown_sector(self):
         assert "sector_unknown" in {
-            e.code for e in validate_submission(payload(), None, ASSET_KINDS)}
+            e.code for e in validate_submission(payload(), None, ASSET_KINDS)
+        }
 
     def test_other_description_required(self):
         assert "sector_other_description_required" in codes(
-            payload(), sector=SECTOR_OTHER)
+            payload(), sector=SECTOR_OTHER
+        )
 
     def test_ds_requires_vs_and_eligibility(self):
-        ds_only = payload(services=[{
-            "service": "DS",
-            "scanStart": {"option": "right_away", "timezone": "UTC"},
-            "assets": {"entryMethod": "manual", "rawText": "agency.gov",
-                       "entries": ["agency.gov"]},
-        }])
+        ds_only = payload(
+            services=[
+                {
+                    "service": "DS",
+                    "scanStart": {"option": "right_away", "timezone": "UTC"},
+                    "assets": {
+                        "entryMethod": "manual",
+                        "rawText": "agency.gov",
+                        "entries": ["agency.gov"],
+                    },
+                }
+            ]
+        )
         got = codes(ds_only)
         assert "ds_requires_vs" in got
         assert "ds_not_eligible" not in got  # LOCAL segment is eligible
-        private = payload(organization={
-            **payload().organization.model_dump(by_alias=True),
-            "customerSegment": "PRIVATE"})
+        private = payload(
+            organization={
+                **payload().organization.model_dump(by_alias=True),
+                "customerSegment": "PRIVATE",
+            }
+        )
         private = private.model_copy(update={"services": ds_only.services})
         assert "ds_not_eligible" in codes(private)
 
     def test_applies_to_unknown_service(self):
-        bad = payload(technicalPocs=[{
-            "firstName": "Sam", "lastName": "Roe", "email": "s@e.org",
-            "phone": "555-555-0101", "appliesTo": ["WAS"]}])
+        bad = payload(
+            technicalPocs=[
+                {
+                    "firstName": "Sam",
+                    "lastName": "Roe",
+                    "email": "s@e.org",
+                    "phone": "555-555-0101",
+                    "appliesTo": ["WAS"],
+                }
+            ]
+        )
         got = codes(bad)
         assert "applies_to_unknown_service" in got
         assert "poc_service_uncovered" in got
 
     def test_distribution_exactly_one(self):
-        two = payload(distributionEmails=[
-            {"email": "a@e.org", "appliesTo": ["all"]},
-            {"email": "b@e.org", "appliesTo": ["VS"]},
-        ])
+        two = payload(
+            distributionEmails=[
+                {"email": "a@e.org", "appliesTo": ["all"]},
+                {"email": "b@e.org", "appliesTo": ["VS"]},
+            ]
+        )
         assert "distribution_email_coverage" in codes(two)
 
     def test_scan_date_window(self):
         svc = payload().services[0].model_dump(by_alias=True)
-        svc["scanStart"] = {"option": "specific_date", "date": "2030-01-01",
-                            "timezone": "America/Chicago"}
+        svc["scanStart"] = {
+            "option": "specific_date",
+            "date": "2030-01-01",
+            "timezone": "America/Chicago",
+        }
         assert "scan_date_out_of_window" in codes(payload(services=[svc]))
 
     def test_entries_mismatch(self):
@@ -259,15 +314,18 @@ class TestCrossField:
     def test_asset_line_error_reported(self):
         svc = payload().services[0].model_dump(by_alias=True)
         svc["assets"]["rawText"] = "8.8.8.0/24\n10.0.0.1"
-        errs = validate_submission(
-            payload(services=[svc]), SECTOR_WATER, ASSET_KINDS)
+        errs = validate_submission(payload(services=[svc]), SECTOR_WATER, ASSET_KINDS)
         line_errs = [e for e in errs if e.code == "asset_format_invalid"]
         assert line_errs and line_errs[0].line == 2
 
     def test_signature_mismatch(self):
-        bad = payload(signature={"method": "drawn",
-                                 "drawnData": "data:image/png;base64,AAAA",
-                                 "typedName": "oops"})
+        bad = payload(
+            signature={
+                "method": "drawn",
+                "drawnData": "data:image/png;base64,AAAA",
+                "typedName": "oops",
+            }
+        )
         assert "signature_fields_mismatch" in codes(bad)
 
 
@@ -278,7 +336,8 @@ def test_duplicate_key_percent_normalization():
     assert duplicate_key("url", "https://a.org/a%2fb") == "https://a.org/a%2Fb"
     # Reserved characters stay encoded: %2F is NOT a path separator.
     assert duplicate_key("url", "https://a.org/a%2Fb") != duplicate_key(
-        "url", "https://a.org/a/b")
+        "url", "https://a.org/a/b"
+    )
     assert duplicate_key("domain", "a.org") == "a.org"
     assert duplicate_key("ip", "8.8.8.0/24") == "8.8.8.0/24"
 
@@ -287,64 +346,70 @@ class TestAssetDuplicates:
     def _svc(self, service, raw, entries):
         svc = payload().services[0].model_dump(by_alias=True)
         svc["service"] = service
-        svc["assets"] = {"entryMethod": "manual", "rawText": raw,
-                         "entries": entries}
+        svc["assets"] = {"entryMethod": "manual", "rawText": raw, "entries": entries}
         return svc
 
     def test_duplicate_domain_rejected_case_insensitively(self):
-        svc = self._svc("DS", "agency.gov\nAGENCY.GOV",
-                        ["agency.gov", "agency.gov"])
-        errs = validate_submission(
-            payload(services=[svc]), SECTOR_WATER, ASSET_KINDS)
+        svc = self._svc("DS", "agency.gov\nAGENCY.GOV", ["agency.gov", "agency.gov"])
+        errs = validate_submission(payload(services=[svc]), SECTOR_WATER, ASSET_KINDS)
         dups = [e for e in errs if e.code == "asset_duplicate"]
         assert dups and dups[0].line == 2
 
     def test_duplicate_url_via_percent_encoding_rejected(self):
-        svc = self._svc("WAS", "https://a.org/foo\nhttps://a.org/%66oo",
-                        ["https://a.org/foo", "https://a.org/%66oo"])
+        svc = self._svc(
+            "WAS",
+            "https://a.org/foo\nhttps://a.org/%66oo",
+            ["https://a.org/foo", "https://a.org/%66oo"],
+        )
         assert "asset_duplicate" in codes(payload(services=[svc]))
 
     def test_empty_path_equals_slash(self):
-        svc = self._svc("WAS", "https://a.org\nhttps://a.org/",
-                        ["https://a.org", "https://a.org/"])
+        svc = self._svc(
+            "WAS", "https://a.org\nhttps://a.org/", ["https://a.org", "https://a.org/"]
+        )
         assert "asset_duplicate" in codes(payload(services=[svc]))
 
     def test_duplicate_ips_rejected(self):
-        svc = self._svc("VS", "8.8.8.8\n8.8.8.8/32",
-                        ["8.8.8.8/32", "8.8.8.8/32"])
+        svc = self._svc("VS", "8.8.8.8\n8.8.8.8/32", ["8.8.8.8/32", "8.8.8.8/32"])
         assert "asset_duplicate" in codes(payload(services=[svc]))
 
     def test_contained_ip_rejected_either_order(self):
-        svc = self._svc("VS", "44.10.0.0/16\n44.10.20.0/24",
-                        ["44.10.0.0/16", "44.10.20.0/24"])
-        errs = validate_submission(
-            payload(services=[svc]), SECTOR_WATER, ASSET_KINDS)
+        svc = self._svc(
+            "VS", "44.10.0.0/16\n44.10.20.0/24", ["44.10.0.0/16", "44.10.20.0/24"]
+        )
+        errs = validate_submission(payload(services=[svc]), SECTOR_WATER, ASSET_KINDS)
         hits = [e for e in errs if e.code == "asset_contained"]
         assert hits and hits[0].line == 2
-        svc = self._svc("VS", "44.10.20.0/24\n44.10.0.0/16",
-                        ["44.10.20.0/24", "44.10.0.0/16"])
-        errs = validate_submission(
-            payload(services=[svc]), SECTOR_WATER, ASSET_KINDS)
+        svc = self._svc(
+            "VS", "44.10.20.0/24\n44.10.0.0/16", ["44.10.20.0/24", "44.10.0.0/16"]
+        )
+        errs = validate_submission(payload(services=[svc]), SECTOR_WATER, ASSET_KINDS)
         hits = [e for e in errs if e.code == "asset_contained"]
         assert hits and hits[0].line == 1  # the contained /24
 
     def test_containment_across_forms_and_versions(self):
         # A range covering a CIDR counts; v4 and v6 never interact.
-        svc = self._svc("VS", "8.8.0.0-8.9.255.255\n8.8.8.0/24",
-                        ["8.8.0.0-8.9.255.255", "8.8.8.0/24"])
+        svc = self._svc(
+            "VS",
+            "8.8.0.0-8.9.255.255\n8.8.8.0/24",
+            ["8.8.0.0-8.9.255.255", "8.8.8.0/24"],
+        )
         assert "asset_contained" in codes(payload(services=[svc]))
-        svc = self._svc("VS", "8.8.8.0/24\n2600:1f18::/32",
-                        ["8.8.8.0/24", "2600:1f18::/32"])
+        svc = self._svc(
+            "VS", "8.8.8.0/24\n2600:1f18::/32", ["8.8.8.0/24", "2600:1f18::/32"]
+        )
         assert "asset_contained" not in codes(payload(services=[svc]))
 
     def test_partial_overlap_rejected(self):
-        svc = self._svc("VS", "8.8.8.0-8.8.8.100\n8.8.8.50-8.8.8.200",
-                        ["8.8.8.0-8.8.8.100", "8.8.8.50-8.8.8.200"])
+        svc = self._svc(
+            "VS",
+            "8.8.8.0-8.8.8.100\n8.8.8.50-8.8.8.200",
+            ["8.8.8.0-8.8.8.100", "8.8.8.50-8.8.8.200"],
+        )
         got = codes(payload(services=[svc]))
         assert "asset_overlap" in got
         assert "asset_contained" not in got
         # Disjoint entries stay clean.
-        svc = self._svc("VS", "8.8.8.0/24\n8.8.9.0/24",
-                        ["8.8.8.0/24", "8.8.9.0/24"])
+        svc = self._svc("VS", "8.8.8.0/24\n8.8.9.0/24", ["8.8.8.0/24", "8.8.9.0/24"])
         got = codes(payload(services=[svc]))
         assert "asset_overlap" not in got and "asset_contained" not in got

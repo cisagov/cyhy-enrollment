@@ -59,13 +59,15 @@ export interface paths {
          *        domains stored as lowercase punycode ASCII (IDNA 2008 /
          *        UTS-46 -- e.g. motorhead-with-umlaut becomes
          *        xn--mtorhead-n4a.net), which is the wire form scanners use.
-         *     9. WAS and DS entries must be unique after normalization
+         *     9. Entries must be unique after normalization for every service
          *        (`asset_duplicate`). URLs are compared with percent-encoding
          *        normalized (unreserved escapes decoded, remaining escapes
          *        uppercased) and an empty path equal to `/`; the stored entry
-         *        keeps the submitter's encoding. Duplicate VS entries are
-         *        accepted (the client advises instead; overlapping blocks are
-         *        legitimate).
+         *        keeps the submitter's encoding. VS entries must not share
+         *        address space: an entry lying entirely within another is
+         *        rejected (`asset_contained`) and partial overlap is rejected
+         *        (`asset_overlap`) -- entries arrive in the canonical
+         *        non-overlapping form the scanning backend normalizes to.
          *     10. Whole payload at most 1 MiB; `signature.drawnData` at most
          *         256 KiB.
          *

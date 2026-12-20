@@ -4,7 +4,7 @@
 // own); with three or more, a menu listing every language in itself.
 // The switch is automatic on LOCALES length -- adding a locale to i18n.ts
 // changes the pattern without touching this component.
-import { computed, ref } from 'vue'
+import { computed, ref } from "vue";
 
 import {
   LOCALES,
@@ -12,18 +12,18 @@ import {
   currentLocale,
   setLocale,
   type Locale,
-} from '../i18n'
-import UsaIcon from './UsaIcon.vue'
+} from "../i18n";
+import UsaIcon from "./UsaIcon.vue";
 
-const isPair = (LOCALES as readonly string[]).length === 2
-const open = ref(false)
+const isPair = (LOCALES as readonly string[]).length === 2;
+const open = ref(false);
 const other = computed<Locale>(
-  () => LOCALES.find((l) => l !== currentLocale()) ?? 'en',
-)
+  () => LOCALES.find((l) => l !== currentLocale()) ?? "en",
+);
 
 function choose(locale: Locale) {
-  setLocale(locale)
-  open.value = false
+  setLocale(locale);
+  open.value = false;
 }
 </script>
 
@@ -42,10 +42,12 @@ function choose(locale: Locale) {
     v-else
     class="lang-menu"
     @keydown.escape.stop="open = false"
-    @focusout="(e: FocusEvent) => {
-      const to = e.relatedTarget as Node | null
-      if (!to || !(e.currentTarget as Node).contains(to)) open = false
-    }"
+    @focusout="
+      (e: FocusEvent) => {
+        const to = e.relatedTarget as Node | null;
+        if (!to || !(e.currentTarget as Node).contains(to)) open = false;
+      }
+    "
   >
     <button
       type="button"

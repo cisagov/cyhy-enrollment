@@ -1,333 +1,333 @@
 {
   "app": {
-    "title": "Aliĝo al CyHy",
     "agency": "Agentejo pri Cibersekureco kaj Infrastruktura Sekureco",
-    "omb": "OMB-kontrolnumero {number} · Eksvalidiĝas {date}",
-    "next": "Sekva",
     "back": "Reen",
-    "submit": "Sendi la aliĝon",
-    "submitting": "Sendado…",
-    "htmlTitle": "Aliĝu al Cibera Higieno {'|'} CISA",
-    "metaDesc": "Aliĝigu vian organizon al la senpagaj skanaj servoj Cibera Higieno (Cyber Hygiene) de CISA: skanado de vundeblecoj, skanado de retaj aplikaĵoj kaj skanado de domajnoj."
-  },
-  "steps": {
-    "start": "Komenco",
-    "organization": "Organizo",
-    "services": "Servoj",
-    "details": "Detaloj de servoj",
-    "review": "Revizio kaj subskribo"
-  },
-  "banner": {
-    "official": "Oficiala retejo de la registaro de Usono",
-    "how": "Jen kiel vi scias",
-    "dotgovTitle": "Oficialaj retejoj uzas .gov",
-    "dotgovBody": "Retejo {gov} apartenas al oficiala registara organizo en Usono.",
-    "httpsTitle": "Sekuraj .gov-retejoj uzas HTTPS",
-    "httpsBody": "{lock} aŭ {https} signifas, ke vi sekure konektiĝis al la .gov-retejo. Konigu konfidencajn informojn nur en oficialaj, sekuraj retejoj.",
-    "lock": "seruro"
-  },
-  "footer": {
-    "domain": "cyhy-enrollment (evoluiga)",
-    "official": "Oficiala retejo de la",
-    "agencyLink": "Agentejo pri Cibersekureco kaj Infrastruktura Sekureco",
-    "links": {
-      "about": "Pri CISA",
-      "accessibility": "Alirebleco",
-      "foia": "FOIA-petoj",
-      "nofear": "Datumoj laŭ la leĝo No FEAR",
-      "oig": "Oficejo de la Ĝenerala Inspektoro",
-      "privacy": "Privateca politiko",
-      "github": "GitHub"
-    },
-    "usagov": "Ĉu vi serĉas usonajn registarajn informojn kaj servojn?",
-    "usagovLink": "Vizitu USA.gov"
-  },
-  "start": {
-    "title": "Aliĝu al Cibera Higieno",
-    "intro": "Petu la senpagajn skanajn servojn Cibera Higieno de CISA por via organizo.",
-    "expectTitle": "Kion atendi",
-    "expectBody": "La aliĝo konsistas el kvin mallongaj paŝoj kaj daŭras ĉirkaŭ 5-10 minutojn. Vi identigos vian organizon, elektos skanajn servojn, listigos la interret-alireblajn havaĵojn skanotajn, kaj subskribos akceptan leteron pri la servoj. Post kiam vi sendos, CISA revizios la aliĝon kaj kontaktos vin retpoŝte antaŭ ol ia skanado komenciĝos.",
-    "readyTitle": "Kion havi preta",
-    "ready": [
-      "Viajn kontaktinformojn, uzante vian organizan retpoŝtadreson",
-      "La detalojn kaj ĉefsidejan adreson de via organizo",
-      "Nomo(j)n, retpoŝtadreson kaj telefonon de teknika(j) kontaktulo(j)",
-      "Publikajn IP-adresojn aŭ intervalojn por skanado de vundeblecoj",
-      "Publikajn URL-ojn de retaj aplikaĵoj kaj domajnojn, se vi petas tiujn servojn"
-    ],
-    "yourInfo": "Viaj informoj",
-    "yourInfoHint": "Vi estas la kontaktulo por ĉi tiu aliĝo. Uzu vian organizan retpoŝtadreson.",
-    "firstName": "Persona nomo",
-    "lastName": "Familia nomo",
-    "email": "Retpoŝto",
-    "phone": "Telefonnumero",
-    "authTitle": "Rajtigo",
-    "attestation": "Mi konfirmas, ke mi estas rajtigita aliĝigi ĉi tiun organizon al la servoj CISA Cibera Higieno, kaj ke la informoj, kiujn mi provizas, estas ĝustaj laŭ mia plej bona scio.",
-    "authHelp": "Ĉu vi ne certas, ĉu vi estas rajtigita? Vidu la {link}, aŭ konigu la adreson de ĉi tiu paĝo al la rajtigita persono en via organizo.",
-    "authHelpLink": "superrigardon de la servoj Cibera Higieno",
-    "emailPlaceholder": "vi{'@'}organizo.org"
-  },
-  "org": {
-    "title": "Profilo de la organizo",
-    "identityTitle": "Identeco de la organizo",
-    "name": "Nomo de la organizo",
-    "website": "Retejo de la organizo",
-    "employees": "Nombro de dungitoj",
-    "segment": "Klienta segmento",
-    "select": "Elektu",
-    "hqTitle": "Loko de la ĉefsidejo",
-    "hqHint": "Indiku la ĉefan komercan adreson de via organizo, ne vian personan laborlokon.",
-    "line1": "Adreslinio 1",
-    "line2": "Adreslinio 2",
-    "city": "Urbo",
-    "county": "Distrikto",
-    "state": "Ŝtato / teritorio",
-    "zip": "Poŝtkodo (ZIP)",
-    "country": "Lando",
-    "sectorTitle": "Sektoro de esenca infrastrukturo",
-    "sectorHint": "Elektu la sektoron, kiu plej bone kongruas kun la ĉefa misio de via organizo.",
-    "otherLabel": "Priskribu vian sektoron"
-  },
-  "servicesPage": {
-    "title": "Elekto de servoj",
-    "intro": "CISA rekomendas aliĝi al ĉiuj skanaj servoj, por kiuj via organizo estas kvalifikita. Elektu almenaŭ unu.",
-    "new": "NOVA",
-    "dsHidden": "Skanado de Domajnoj montriĝas nur al kvalifikitaj organizoj (laŭ sektoro kaj klienta segmento)."
-  },
-  "details": {
-    "title": "Detaloj de servoj",
-    "verify": "Kontroli formaton",
-    "verifyOk": "{n} havaĵo aspektas valida. | {n} havaĵoj aspektas validaj.",
-    "line": "Linio {n}: {msg}",
-    "scanLegend": "Kiam la skanadoj komenciĝu?",
-    "rightAway": "Tuj",
-    "specificDate": "Specifa dato",
-    "scanDateAria": "Komenca dato de skanado",
-    "pocTitle": "Teknikaj kontaktuloj",
-    "pocHint": "Kun kiu CISA kunordigas por liverado de servoj (ĝis 3). Teknika kontaktulo ne ricevas raportojn, krom se ankaŭ listigita por raporta distribuo.",
-    "poc": "Kontaktulo {n}",
-    "useMyInfo": "Uzi miajn informojn",
-    "remove": "Forigi",
-    "jobTitle": "Posteno",
-    "appliesTo": "Validas por",
-    "appliesToSingle": "Validas por {service}",
-    "addPoc": "+ Aldoni kontaktulon",
-    "distroTitle": "Distribuo de raportoj",
-    "distroHint": "Raportoj estas liverataj al unu sola adreso; ni rekomendas dissendoliston. Ĉi tiu adreso validas por ĉiuj elektitaj servoj.",
-    "distroEmail": "Distribua retpoŝtadreso",
-    "pwdLegend": "Kiel la raportaj pasvortoj estu liverataj?",
-    "distroPlaceholder": "raportoj{'@'}organizo.org",
-    "v4Total": "{n} IPv4-adreso | {n} IPv4-adresoj",
-    "v6Total": "{n} IPv6-enskribo | {n} IPv6-enskriboj",
-    "errorCount": "{n} formata eraro | {n} formataj eraroj",
-    "advisories": "{n} atentigo | {n} atentigoj",
-    "dupCount": "{n} duplikata enskribo | {n} duplikataj enskriboj",
-    "containedCount": "{n} enskribo ene de pli granda bloko | {n} enskriboj ene de pli grandaj blokoj",
-    "overlapCount": "{n} interkovriĝanta enskribo | {n} interkovriĝantaj enskriboj",
-    "mergeAction": "Kunfandi interkovriĝantajn enskribojn",
-    "merged": "Kunfandis {n} enskribojn en {m} (sama adresspaco)."
+    "htmlTitle": "Ali\u011du al Cibera Higieno {'|'} CISA",
+    "metaDesc": "Ali\u011digu vian organizon al la senpagaj skanaj servoj Cibera Higieno (Cyber Hygiene) de CISA: skanado de vundeblecoj, skanado de retaj aplika\u0135oj kaj skanado de domajnoj.",
+    "next": "Sekva",
+    "omb": "OMB-kontrolnumero {number} \u00b7 Eksvalidi\u011das {date}",
+    "submit": "Sendi la ali\u011don",
+    "submitting": "Sendado\u2026",
+    "title": "Ali\u011do al CyHy"
   },
   "assetWarnings": {
-    "duplicate": "duplikato de linio {line}",
+    "cdn": "CDN-adresspaco de {provider}; skanadoj atingus la CDN-randon, ne viajn sistemojn",
     "containedIn": "enhavita en {value} (linio {line})",
-    "overlaps": "interkovriĝas kun {value} (linio {line})",
+    "duplicate": "duplikato de linio {line}",
     "hugeV4": "tre granda bloko ({n} adresoj); konfirmu, ke tio estas intencita",
     "hugeV6": "tre granda IPv6-bloko; konfirmu, ke tio estas intencita",
-    "cdn": "CDN-adresspaco de {provider}; skanadoj atingus la CDN-randon, ne viajn sistemojn",
-    "idnMapped": "konservita kiel {ascii}"
+    "idnMapped": "konservita kiel {ascii}",
+    "overlaps": "interkovri\u011das kun {value} (linio {line})"
   },
-  "review": {
-    "title": "Revizu kaj subskribu",
-    "entryCount": "{n} enskribo | {n} enskriboj",
-    "warning": "Revizu atente: ŝanĝoj ne eblas ĉi tie post la sendo. Por ŝanĝi senditan aliĝon, kontaktu la subtenan teamon de CyHy.",
-    "letterTitle": "Akcepta letero",
-    "sections": {
-      "you": "Viaj informoj",
-      "org": "Organizo",
-      "contacts": "Kontaktoj"
-    },
-    "rows": {
-      "name": "Nomo",
-      "email": "Retpoŝto",
-      "phone": "Telefono",
-      "website": "Retejo",
-      "employees": "Dungitoj",
-      "segment": "Segmento",
-      "sector": "Sektoro",
-      "hq": "Ĉefsideja adreso",
-      "scanStart": "Komenco de skanado",
-      "assets": "Havaĵoj",
-      "tpoc": "Teknika kontaktulo {n}",
-      "distro": "Distribua retpoŝtadreso",
-      "pwd": "Livero de pasvortoj"
-    },
-    "signTitle": "Subskribi",
-    "signHint": "Via subskribo efektivigas la supran akceptan leteron nome de via organizo.",
-    "signature": "Subskribo",
-    "typed": "Tajpita",
-    "drawn": "Desegnita",
-    "fullLegalName": "Plena jura nomo",
-    "clear": "Forviŝi subskribon"
-  },
-  "confirm": {
-    "received": "Aliĝo ricevita",
-    "refIs": "Via referencnumero:",
-    "keep": "Konservu ĉi tiun numeron; per ĝi vi referencas ĉi tiun aliĝon, kiam vi kontaktas CISA.",
-    "nextTitle": "Kio okazos poste",
-    "review": "CISA revizias vian aliĝon; servoj kutime komenciĝas ene de tri labortagoj post kompletigita aliĝo.",
-    "reports": "Viaj unuaj raportoj alvenas ene de ĉirkaŭ du semajnoj post la komenca dato de skanado. Raportaj pasvortoj estas liverataj aparte per la livermetodo, kiun vi elektis.",
-    "contact": "Ĉu demandoj? Kontaktu {email} kaj aldonu vian referencnumeron."
-  },
-  "letter": {
-    "subtitle": "Rajtigo Fari Daŭrajn Skanadojn de Publike Alireblaj Retoj kaj Sistemoj",
-    "intro": "La Agentejo pri Cibersekureco kaj Infrastruktura Sekureco (CISA) de la Departemento pri Enlanda Sekureco (DHS), laŭ la aŭtoritato de Title XXII of the Homeland Security Act (6 U.S.C. § 651 et seq., esp. 6 U.S.C. § 659), deziras akiri rajtigon de {org} por fari daŭran retan kaj vundeblecan skanadon de la publike alireblaj retoj kaj sistemoj de {org}.",
-    "goalsLead": "La celoj de ĉi tiuj agadoj estas:",
-    "goals": [
-      "Katalogi la publike alireblajn retojn kaj sistemojn de via organizo, inkluzive de funkciantaj servoj kaj niveloj de versioj/flikaĵoj",
-      "Identigi vundeblecojn en la publike alireblaj retoj kaj sistemoj de via organizo",
-      "Identigi eblajn agordajn problemojn en la publike alireblaj retoj kaj sistemoj de via organizo",
-      "Konservi taktikan konscion pri la operaciaj riskoj kaj cibera sano de unuopaj entoj",
-      "Kontribui al la komuna operacia bildo de la registaro pri la ciberspaco",
-      "Integri rilatajn informojn, analizojn kaj vundeblecajn taksojn, por identigi prioritatojn por protektaj kaj subtenaj rimedoj rilate al eblaj aŭ efektivaj minacoj",
-      "Provizi \"fruan averton\" pri specifaj vundeblecoj, pri kiuj eblas agi, al via organizo"
-    ],
-    "conduct": [
-      "La agadoj de CISA devenos de IP-adresoj aŭ aliaj identigiloj, kiuj estos konigitaj al via organizo.",
-      "La skanado estos malkaŝe atribuebla al la rajtigita skanfonto, kaj devus esti detektata de la ret-monitoraj solvoj de via organizo. Datumoj estos senditaj al la retoj kaj sistemoj de via organizo respondaj al la publike alireblaj IP-adresoj, domajnaj nomoj aŭ aliaj identigiloj provizitaj de via organizo por skanado. La procezo estis projektita por esti kiel eble plej diskreta: horplanado, intenseco kaj ofteco estis zorge planitaj por minimumigi la eblecon de serva interrompo.",
-      "Agadoj laŭ ĉi tiu rajtigo estos limigitaj al skanado; laŭ ĉi tiu rajtigo oni ne provos konektiĝi al la interna reto de via organizo, penetri la sistemojn de via organizo, aŭ monitori la retan trafikon de via organizo.",
-      "Se tria partio, ekzemple provizanto de nubaj servoj, funkciigas aŭ prizorgas viajn retojn aŭ sistemojn skanotajn laŭ ĉi tiu rajtigo, via organizo certigos plenumon de ĉiu sciiga aŭ rajtiga postulo, kiun tia tria partio povus trudi al eksteraj vundeblec-skanaj servoj. Se via organizo estas informita, ke iu tia tria partio malpermesas eksterajn vundeblecajn skanadojn, vi senprokraste sciigos la CISA-kontaktulon indikitan sube.",
-      "La informoj pri kontaktoj, raporta distribuo kaj havaĵoj provizitaj en ĉi tiu aliĝo faciligas la agadojn plenumatajn laŭ ĉi tiu rajtigo. Via organizo rajtas de tempo al tempo skribe ĝisdatigi ĉi tiujn informojn. Via organizo devas senprokraste sciigi CISA pri ŝanĝoj de la identigaj informoj uzataj por skani viajn retojn kaj sistemojn laŭ ĉi tiu rajtigo.",
-      "CISA agnoskas, ke ĉi tiu rajtigo povas esti retirita iam ajn pro iu ajn kialo."
-    ],
-    "contact": "La CISA-kontaktulo por ĉi tiu agado atingeblas ĉe {email}. Ĉiuj sciigoj, ĝisdatigoj aŭ aliaj komunikoj pri ĉi tiu rajtigo kaj ajna rilata agado estu senditaj al ĉi tiu CISA-kontaktulo.",
-    "signLead": "Subskribante sube, vi konsentas pri la jeno:",
-    "terms": [
-      "Vi havas aŭtoritaton rajtigi skanadon de la retoj kaj sistemoj senditaj laŭ ĉi tiu rajtigo;",
-      "Vi rajtigas CISA fari la skanajn agadojn priskribitajn supre;",
-      "Vi konsentas senprokraste sciigi CISA pri ŝanĝoj de la informoj uzataj por identigi la retojn kaj sistemojn skanotajn laŭ ĉi tiu rajtigo;",
-      "Vi konsentas plenumi ĉiun sciigan aŭ rajtigan postulon, kiun ajna tria partio funkciiganta aŭ prizorganta viajn retojn aŭ sistemojn povus trudi al eksteraj vundeblec-skanaj servoj, kaj sciigi CISA, se ekstera skanado poste estos malpermesita;",
-      "Vi akceptas, ke, kvankam la teamoj de CISA klopodos laŭeble fari skanadojn tiel, ke la risko por la sistemoj kaj retoj de via organizo estu minimumigita, la skanaj agadoj priskribitaj supre kreas ioman riskon de rendimenta degradiĝo por la sistemoj kaj retoj de via organizo;",
-      "Vi agnoskas, ke CISA donas neniajn garantiojn de iu ajn speco rilate al iu ajn aspekto de la helpo provizita laŭ ĉi tiu rajtigo; kaj",
-      "Vi estas rajtigita fari la suprajn atestojn nome de via organizo."
-    ],
-    "dsTitle": "Rajtigo Fari Daŭrajn Skanadojn de Domajnoj kaj Enumeraciitaj Havaĵoj",
-    "dsParagraphs": [
-      "Elektante aliĝi al la kapablo Skanado de Domajnoj ene de la servo Skanado de Vundeblecoj de CISA Cibera Higieno, via organizo agnoskas kaj konsentas pri la jeno:",
-      "Via organizo atestas, ke ĝi posedas la domajnojn provizitajn en ĉi tiu aliĝo kaj havas la juran aŭtoritaton permesi al CISA fari sekurec-rilatajn skanajn agadojn sur havaĵoj asociitaj kun tiuj domajnoj. Kadre de la kapablo Skanado de Domajnoj, CISA faros daŭrajn DNS-enumeraciojn por identigi IP-adresojn asociitajn kun la domajnoj provizitaj de via organizo. Ĉiuj IP-adresoj malkovritaj per ĉi tiu procezo estos aŭtomate aldonitaj al la rajtigita skan-amplekso de via organizo kaj estos submetitaj al la samaj vundeblec-taksaj skanadoj aplikataj al la IP-adresoj senditaj por Skanado de Vundeblecoj.",
-      "Subskribante ĉi tiun aliĝon, via organizo asertas, ke ĝi komprenas kaj rajtigas CISA Cibera Higieno (1) fari daŭrajn DNS-enumeraciojn de la provizitaj domajnoj, kaj (2) fari vundeblec-taksajn skanadojn sur ĉiuj IP-adresoj determinitaj kiel asociitaj kun tiuj domajnoj.",
-      "Ĉiuj postuloj, respondecoj kaj kondiĉoj skizitaj en ĉi tiu interkonsento validas egale por ĉi tiu aldono kaj por la kapablo Skanado de Domajnoj."
-    ]
-  },
-  "options": {
-    "sizes": {
-      "1-49": "1-49",
-      "50-249": "50-249",
-      "250-999": "250-999",
-      "1000-4999": "1 000-4 999",
-      "5000+": "5 000+"
-    },
-    "segments": {
-      "FEDERAL": "Federacia Registaro",
-      "STATE": "Ŝtata Registaro",
-      "LOCAL": "Loka Registaro",
-      "TRIBAL": "Triba Registaro",
-      "TERRITORIAL": "Teritoria Registaro",
-      "PRIVATE": "Privata Sektoro"
-    },
-    "sectorGroups": {
-      "government": "Registaro kaj Publikaj Servoj",
-      "physical": "Fizika Infrastrukturo",
-      "industrial": "Industrio kaj Energio",
-      "digital": "Cifereco kaj Komunikadoj",
-      "lifeline": "Vivtenaj Servoj",
-      "additional": "Pliaj Elektoj"
-    },
-    "sectors": {
-      "election-infrastructure": "Balota Infrastrukturo",
-      "emergency-services": "Urĝaj Servoj",
-      "government-facilities": "Registaraj Instalaĵoj",
-      "nuclear": "Nukleaj Reaktoroj, Materialoj kaj Rubo",
-      "commercial-facilities": "Komercaj Instalaĵoj",
-      "dams": "Digoj",
-      "transportation-systems": "Transportaj Sistemoj",
-      "water-wastewater": "Akvaj kaj Kloakakvaj Sistemoj",
-      "chemical": "Kemia Industrio",
-      "critical-manufacturing": "Esenca Fabrikado",
-      "defense-industrial-base": "Defenda Industria Bazo",
-      "energy": "Energio",
-      "communications": "Komunikadoj",
-      "information-technology": "Informa Teknologio",
-      "financial-services": "Financaj Servoj",
-      "food-agriculture": "Nutraĵoj kaj Agrikulturo",
-      "healthcare-public-health": "Sanservoj kaj Publika Sano",
-      "other": "Alia"
-    },
-    "services": {
-      "VS": {
-        "label": "Skanado de Vundeblecoj",
-        "description": "Ripetataj skanadoj de viaj publike alireblaj retoj por konataj vundeblecoj.",
-        "assetLabel": "Publike alireblaj retoj (IPv4 aŭ IPv6)",
-        "assetHint": "CIDR (198.51.100.0/24, 2600:1f18::/32), intervalo (198.51.100.1-198.51.100.200), aŭ unuopa IP -- po unu en ĉiu linio aŭ apartigitaj per komoj."
-      },
-      "WAS": {
-        "label": "Skanado de Retaj Aplikaĵoj",
-        "description": "Skanadoj de viaj publike alireblaj retaj aplikaĵoj por oftaj difektoj.",
-        "assetLabel": "Publikaj retaj aplikaĵoj",
-        "assetHint": "Plenaj URL-oj, ekz. https://portal.agency.gov -- po unu en ĉiu linio."
-      },
-      "DS": {
-        "label": "Skanado de Domajnoj",
-        "description": "DNS-enumeracio kaj skanado de viaj publikaj domajnoj. Postulas Skanadon de Vundeblecoj; disponebla por kvalifikitaj organizoj.",
-        "assetLabel": "Publikaj domajnoj",
-        "assetHint": "Nudaj domajnoj sen http(s)://, ekz. agency.gov -- po unu en ĉiu linio."
-      }
-    },
-    "passwordDelivery": {
-      "technical_poc_email": "Retpoŝtadreso de teknika kontaktulo",
-      "distribution_email": "Distribua retpoŝtadreso"
-    }
-  },
-  "validation": {
-    "attestation": "Konfirmu la rajtigan deklaron.",
-    "yourName": "Enigu vian personan kaj familian nomon.",
-    "email": "Enigu validan retpoŝtadreson.",
-    "phone": "Enigu telefonnumeron kiel 555-555-0100.",
-    "orgName": "Enigu la nomon de la organizo.",
-    "website": "Enigu la retejon kiel plenan URL (https://...).",
-    "size": "Elektu la nombron de dungitoj.",
-    "segment": "Elektu klientan segmenton.",
-    "address": "Kompletigu la ĉefsidejan adreson.",
-    "sector": "Elektu sektoron de esenca infrastrukturo.",
-    "sectorOther": "Priskribu vian sektoron, kiam vi elektas Alia.",
-    "serviceMin": "Elektu almenaŭ unu servon.",
-    "dsEligible": "Ĉi tiu organizo ne estas kvalifikita por Skanado de Domajnoj.",
-    "assetsRequired": "{service}: enigu almenaŭ unu havaĵon.",
-    "assetErrors": "{service}: korektu {n} formatan eraron de havaĵo. | {service}: korektu {n} formatajn erarojn de havaĵoj.",
-    "assetDupes": "{service}: forigu {n} duplikatan enskribon. | {service}: forigu {n} duplikatajn enskribojn.",
-    "assetContained": "{service}: forigu {n} enskribon enhavatan en pli granda bloko. | {service}: forigu {n} enskribojn enhavatajn en pli grandaj blokoj.",
-    "assetOverlaps": "{service}: solvu {n} enskribon, kiu interkovriĝas kun alia. | {service}: solvu {n} enskribojn, kiuj interkovriĝas kun aliaj.",
-    "scanDate": "{service}: elektu komencan daton inter hodiaŭ kaj unu monato post hodiaŭ.",
-    "pocMin": "Aldonu almenaŭ unu teknikan kontaktulon.",
-    "pocWho": "Teknika kontaktulo {n}",
-    "pocName": "{who}: enigu nomon.",
-    "pocEmail": "{who}: enigu validan retpoŝtadreson.",
-    "pocPhone": "{who}: enigu telefonnumeron kiel 555-555-0100.",
-    "pocService": "{who}: atribuu almenaŭ unu servon.",
-    "pocCover": "Neniu teknika kontaktulo kovras la servon {service}.",
-    "distro": "Enigu validan distribuan retpoŝtadreson.",
-    "pwd": "Elektu, kiel la raportaj pasvortoj estu liverataj.",
-    "signTyped": "Tajpu vian plenan juran nomon por subskribi.",
-    "signDrawn": "Desegnu vian subskribon por subskribi.",
-    "submitFailed": "La sendo malsukcesis; bonvolu reprovi."
+  "banner": {
+    "dotgovBody": "Retejo {gov} apartenas al oficiala registara organizo en Usono.",
+    "dotgovTitle": "Oficialaj retejoj uzas .gov",
+    "how": "Jen kiel vi scias",
+    "httpsBody": "{lock} a\u016d {https} signifas, ke vi sekure konekti\u011dis al la .gov-retejo. Konigu konfidencajn informojn nur en oficialaj, sekuraj retejoj.",
+    "httpsTitle": "Sekuraj .gov-retejoj uzas HTTPS",
+    "lock": "seruro",
+    "official": "Oficiala retejo de la registaro de Usono"
   },
   "common": {
     "moreInfo": "Pliaj informoj",
     "undo": "Malfari"
   },
+  "confirm": {
+    "contact": "\u0108u demandoj? Kontaktu {email} kaj aldonu vian referencnumeron.",
+    "keep": "Konservu \u0109i tiun numeron; per \u011di vi referencas \u0109i tiun ali\u011don, kiam vi kontaktas CISA.",
+    "nextTitle": "Kio okazos poste",
+    "received": "Ali\u011do ricevita",
+    "refIs": "Via referencnumero:",
+    "reports": "Viaj unuaj raportoj alvenas ene de \u0109irka\u016d du semajnoj post la komenca dato de skanado. Raportaj pasvortoj estas liverataj aparte per la livermetodo, kiun vi elektis.",
+    "review": "CISA revizias vian ali\u011don; servoj kutime komenci\u011das ene de tri labortagoj post kompletigita ali\u011do."
+  },
+  "details": {
+    "addPoc": "+ Aldoni kontaktulon",
+    "advisories": "{n} atentigo | {n} atentigoj",
+    "appliesTo": "Validas por",
+    "appliesToSingle": "Validas por {service}",
+    "containedCount": "{n} enskribo ene de pli granda bloko | {n} enskriboj ene de pli grandaj blokoj",
+    "distroEmail": "Distribua retpo\u015dtadreso",
+    "distroHint": "Raportoj estas liverataj al unu sola adreso; ni rekomendas dissendoliston. \u0108i tiu adreso validas por \u0109iuj elektitaj servoj.",
+    "distroPlaceholder": "raportoj{'@'}organizo.org",
+    "distroTitle": "Distribuo de raportoj",
+    "dupCount": "{n} duplikata enskribo | {n} duplikataj enskriboj",
+    "errorCount": "{n} formata eraro | {n} formataj eraroj",
+    "jobTitle": "Posteno",
+    "line": "Linio {n}: {msg}",
+    "mergeAction": "Kunfandi interkovri\u011dantajn enskribojn",
+    "merged": "Kunfandis {n} enskribojn en {m} (sama adresspaco).",
+    "overlapCount": "{n} interkovri\u011danta enskribo | {n} interkovri\u011dantaj enskriboj",
+    "poc": "Kontaktulo {n}",
+    "pocHint": "Kun kiu CISA kunordigas por liverado de servoj (\u011dis 3). Teknika kontaktulo ne ricevas raportojn, krom se anka\u016d listigita por raporta distribuo.",
+    "pocTitle": "Teknikaj kontaktuloj",
+    "pwdLegend": "Kiel la raportaj pasvortoj estu liverataj?",
+    "remove": "Forigi",
+    "rightAway": "Tuj",
+    "scanDateAria": "Komenca dato de skanado",
+    "scanLegend": "Kiam la skanadoj komenci\u011du?",
+    "specificDate": "Specifa dato",
+    "title": "Detaloj de servoj",
+    "useMyInfo": "Uzi miajn informojn",
+    "v4Total": "{n} IPv4-adreso | {n} IPv4-adresoj",
+    "v6Total": "{n} IPv6-enskribo | {n} IPv6-enskriboj",
+    "verify": "Kontroli formaton",
+    "verifyOk": "{n} hava\u0135o aspektas valida. | {n} hava\u0135oj aspektas validaj."
+  },
+  "footer": {
+    "agencyLink": "Agentejo pri Cibersekureco kaj Infrastruktura Sekureco",
+    "domain": "cyhy-enrollment (evoluiga)",
+    "links": {
+      "about": "Pri CISA",
+      "accessibility": "Alirebleco",
+      "foia": "FOIA-petoj",
+      "github": "GitHub",
+      "nofear": "Datumoj la\u016d la le\u011do No FEAR",
+      "oig": "Oficejo de la \u011cenerala Inspektoro",
+      "privacy": "Privateca politiko"
+    },
+    "official": "Oficiala retejo de la",
+    "usagov": "\u0108u vi ser\u0109as usonajn registarajn informojn kaj servojn?",
+    "usagovLink": "Vizitu USA.gov"
+  },
+  "letter": {
+    "conduct": [
+      "La agadoj de CISA devenos de IP-adresoj a\u016d aliaj identigiloj, kiuj estos konigitaj al via organizo.",
+      "La skanado estos malka\u015de atribuebla al la rajtigita skanfonto, kaj devus esti detektata de la ret-monitoraj solvoj de via organizo. Datumoj estos senditaj al la retoj kaj sistemoj de via organizo respondaj al la publike alireblaj IP-adresoj, domajnaj nomoj a\u016d aliaj identigiloj provizitaj de via organizo por skanado. La procezo estis projektita por esti kiel eble plej diskreta: horplanado, intenseco kaj ofteco estis zorge planitaj por minimumigi la eblecon de serva interrompo.",
+      "Agadoj la\u016d \u0109i tiu rajtigo estos limigitaj al skanado; la\u016d \u0109i tiu rajtigo oni ne provos konekti\u011di al la interna reto de via organizo, penetri la sistemojn de via organizo, a\u016d monitori la retan trafikon de via organizo.",
+      "Se tria partio, ekzemple provizanto de nubaj servoj, funkciigas a\u016d prizorgas viajn retojn a\u016d sistemojn skanotajn la\u016d \u0109i tiu rajtigo, via organizo certigos plenumon de \u0109iu sciiga a\u016d rajtiga postulo, kiun tia tria partio povus trudi al eksteraj vundeblec-skanaj servoj. Se via organizo estas informita, ke iu tia tria partio malpermesas eksterajn vundeblecajn skanadojn, vi senprokraste sciigos la CISA-kontaktulon indikitan sube.",
+      "La informoj pri kontaktoj, raporta distribuo kaj hava\u0135oj provizitaj en \u0109i tiu ali\u011do faciligas la agadojn plenumatajn la\u016d \u0109i tiu rajtigo. Via organizo rajtas de tempo al tempo skribe \u011disdatigi \u0109i tiujn informojn. Via organizo devas senprokraste sciigi CISA pri \u015dan\u011doj de la identigaj informoj uzataj por skani viajn retojn kaj sistemojn la\u016d \u0109i tiu rajtigo.",
+      "CISA agnoskas, ke \u0109i tiu rajtigo povas esti retirita iam ajn pro iu ajn kialo."
+    ],
+    "contact": "La CISA-kontaktulo por \u0109i tiu agado atingeblas \u0109e {email}. \u0108iuj sciigoj, \u011disdatigoj a\u016d aliaj komunikoj pri \u0109i tiu rajtigo kaj ajna rilata agado estu senditaj al \u0109i tiu CISA-kontaktulo.",
+    "dsParagraphs": [
+      "Elektante ali\u011di al la kapablo Skanado de Domajnoj ene de la servo Skanado de Vundeblecoj de CISA Cibera Higieno, via organizo agnoskas kaj konsentas pri la jeno:",
+      "Via organizo atestas, ke \u011di posedas la domajnojn provizitajn en \u0109i tiu ali\u011do kaj havas la juran a\u016dtoritaton permesi al CISA fari sekurec-rilatajn skanajn agadojn sur hava\u0135oj asociitaj kun tiuj domajnoj. Kadre de la kapablo Skanado de Domajnoj, CISA faros da\u016drajn DNS-enumeraciojn por identigi IP-adresojn asociitajn kun la domajnoj provizitaj de via organizo. \u0108iuj IP-adresoj malkovritaj per \u0109i tiu procezo estos a\u016dtomate aldonitaj al la rajtigita skan-amplekso de via organizo kaj estos submetitaj al la samaj vundeblec-taksaj skanadoj aplikataj al la IP-adresoj senditaj por Skanado de Vundeblecoj.",
+      "Subskribante \u0109i tiun ali\u011don, via organizo asertas, ke \u011di komprenas kaj rajtigas CISA Cibera Higieno (1) fari da\u016drajn DNS-enumeraciojn de la provizitaj domajnoj, kaj (2) fari vundeblec-taksajn skanadojn sur \u0109iuj IP-adresoj determinitaj kiel asociitaj kun tiuj domajnoj.",
+      "\u0108iuj postuloj, respondecoj kaj kondi\u0109oj skizitaj en \u0109i tiu interkonsento validas egale por \u0109i tiu aldono kaj por la kapablo Skanado de Domajnoj."
+    ],
+    "dsTitle": "Rajtigo Fari Da\u016drajn Skanadojn de Domajnoj kaj Enumeraciitaj Hava\u0135oj",
+    "goals": [
+      "Katalogi la publike alireblajn retojn kaj sistemojn de via organizo, inkluzive de funkciantaj servoj kaj niveloj de versioj/flika\u0135oj",
+      "Identigi vundeblecojn en la publike alireblaj retoj kaj sistemoj de via organizo",
+      "Identigi eblajn agordajn problemojn en la publike alireblaj retoj kaj sistemoj de via organizo",
+      "Konservi taktikan konscion pri la operaciaj riskoj kaj cibera sano de unuopaj entoj",
+      "Kontribui al la komuna operacia bildo de la registaro pri la ciberspaco",
+      "Integri rilatajn informojn, analizojn kaj vundeblecajn taksojn, por identigi prioritatojn por protektaj kaj subtenaj rimedoj rilate al eblaj a\u016d efektivaj minacoj",
+      "Provizi \"fruan averton\" pri specifaj vundeblecoj, pri kiuj eblas agi, al via organizo"
+    ],
+    "goalsLead": "La celoj de \u0109i tiuj agadoj estas:",
+    "intro": "La Agentejo pri Cibersekureco kaj Infrastruktura Sekureco (CISA) de la Departemento pri Enlanda Sekureco (DHS), la\u016d la a\u016dtoritato de Title XXII of the Homeland Security Act (6 U.S.C. \u00a7 651 et seq., esp. 6 U.S.C. \u00a7 659), deziras akiri rajtigon de {org} por fari da\u016dran retan kaj vundeblecan skanadon de la publike alireblaj retoj kaj sistemoj de {org}.",
+    "signLead": "Subskribante sube, vi konsentas pri la jeno:",
+    "subtitle": "Rajtigo Fari Da\u016drajn Skanadojn de Publike Alireblaj Retoj kaj Sistemoj",
+    "terms": [
+      "Vi havas a\u016dtoritaton rajtigi skanadon de la retoj kaj sistemoj senditaj la\u016d \u0109i tiu rajtigo;",
+      "Vi rajtigas CISA fari la skanajn agadojn priskribitajn supre;",
+      "Vi konsentas senprokraste sciigi CISA pri \u015dan\u011doj de la informoj uzataj por identigi la retojn kaj sistemojn skanotajn la\u016d \u0109i tiu rajtigo;",
+      "Vi konsentas plenumi \u0109iun sciigan a\u016d rajtigan postulon, kiun ajna tria partio funkciiganta a\u016d prizorganta viajn retojn a\u016d sistemojn povus trudi al eksteraj vundeblec-skanaj servoj, kaj sciigi CISA, se ekstera skanado poste estos malpermesita;",
+      "Vi akceptas, ke, kvankam la teamoj de CISA klopodos la\u016deble fari skanadojn tiel, ke la risko por la sistemoj kaj retoj de via organizo estu minimumigita, la skanaj agadoj priskribitaj supre kreas ioman riskon de rendimenta degradi\u011do por la sistemoj kaj retoj de via organizo;",
+      "Vi agnoskas, ke CISA donas neniajn garantiojn de iu ajn speco rilate al iu ajn aspekto de la helpo provizita la\u016d \u0109i tiu rajtigo; kaj",
+      "Vi estas rajtigita fari la suprajn atestojn nome de via organizo."
+    ]
+  },
+  "options": {
+    "passwordDelivery": {
+      "distribution_email": "Distribua retpo\u015dtadreso",
+      "technical_poc_email": "Retpo\u015dtadreso de teknika kontaktulo"
+    },
+    "sectorGroups": {
+      "additional": "Pliaj Elektoj",
+      "digital": "Cifereco kaj Komunikadoj",
+      "government": "Registaro kaj Publikaj Servoj",
+      "industrial": "Industrio kaj Energio",
+      "lifeline": "Vivtenaj Servoj",
+      "physical": "Fizika Infrastrukturo"
+    },
+    "sectors": {
+      "chemical": "Kemia Industrio",
+      "commercial-facilities": "Komercaj Instala\u0135oj",
+      "communications": "Komunikadoj",
+      "critical-manufacturing": "Esenca Fabrikado",
+      "dams": "Digoj",
+      "defense-industrial-base": "Defenda Industria Bazo",
+      "election-infrastructure": "Balota Infrastrukturo",
+      "emergency-services": "Ur\u011daj Servoj",
+      "energy": "Energio",
+      "financial-services": "Financaj Servoj",
+      "food-agriculture": "Nutra\u0135oj kaj Agrikulturo",
+      "government-facilities": "Registaraj Instala\u0135oj",
+      "healthcare-public-health": "Sanservoj kaj Publika Sano",
+      "information-technology": "Informa Teknologio",
+      "nuclear": "Nukleaj Reaktoroj, Materialoj kaj Rubo",
+      "other": "Alia",
+      "transportation-systems": "Transportaj Sistemoj",
+      "water-wastewater": "Akvaj kaj Kloakakvaj Sistemoj"
+    },
+    "segments": {
+      "FEDERAL": "Federacia Registaro",
+      "LOCAL": "Loka Registaro",
+      "PRIVATE": "Privata Sektoro",
+      "STATE": "\u015ctata Registaro",
+      "TERRITORIAL": "Teritoria Registaro",
+      "TRIBAL": "Triba Registaro"
+    },
+    "services": {
+      "DS": {
+        "assetHint": "Nudaj domajnoj sen http(s)://, ekz. agency.gov -- po unu en \u0109iu linio.",
+        "assetLabel": "Publikaj domajnoj",
+        "description": "DNS-enumeracio kaj skanado de viaj publikaj domajnoj. Postulas Skanadon de Vundeblecoj; disponebla por kvalifikitaj organizoj.",
+        "label": "Skanado de Domajnoj"
+      },
+      "VS": {
+        "assetHint": "CIDR (198.51.100.0/24, 2600:1f18::/32), intervalo (198.51.100.1-198.51.100.200), a\u016d unuopa IP -- po unu en \u0109iu linio a\u016d apartigitaj per komoj.",
+        "assetLabel": "Publike alireblaj retoj (IPv4 a\u016d IPv6)",
+        "description": "Ripetataj skanadoj de viaj publike alireblaj retoj por konataj vundeblecoj.",
+        "label": "Skanado de Vundeblecoj"
+      },
+      "WAS": {
+        "assetHint": "Plenaj URL-oj, ekz. https://portal.agency.gov -- po unu en \u0109iu linio.",
+        "assetLabel": "Publikaj retaj aplika\u0135oj",
+        "description": "Skanadoj de viaj publike alireblaj retaj aplika\u0135oj por oftaj difektoj.",
+        "label": "Skanado de Retaj Aplika\u0135oj"
+      }
+    },
+    "sizes": {
+      "1-49": "1-49",
+      "1000-4999": "1 000-4 999",
+      "250-999": "250-999",
+      "50-249": "50-249",
+      "5000+": "5 000+"
+    }
+  },
+  "org": {
+    "city": "Urbo",
+    "country": "Lando",
+    "county": "Distrikto",
+    "employees": "Nombro de dungitoj",
+    "hqHint": "Indiku la \u0109efan komercan adreson de via organizo, ne vian personan laborlokon.",
+    "hqTitle": "Loko de la \u0109efsidejo",
+    "identityTitle": "Identeco de la organizo",
+    "line1": "Adreslinio 1",
+    "line2": "Adreslinio 2",
+    "name": "Nomo de la organizo",
+    "otherLabel": "Priskribu vian sektoron",
+    "sectorHint": "Elektu la sektoron, kiu plej bone kongruas kun la \u0109efa misio de via organizo.",
+    "sectorTitle": "Sektoro de esenca infrastrukturo",
+    "segment": "Klienta segmento",
+    "select": "Elektu",
+    "state": "\u015ctato / teritorio",
+    "title": "Profilo de la organizo",
+    "website": "Retejo de la organizo",
+    "zip": "Po\u015dtkodo (ZIP)"
+  },
+  "review": {
+    "clear": "Forvi\u015di subskribon",
+    "drawn": "Desegnita",
+    "entryCount": "{n} enskribo | {n} enskriboj",
+    "fullLegalName": "Plena jura nomo",
+    "letterTitle": "Akcepta letero",
+    "rows": {
+      "assets": "Hava\u0135oj",
+      "distro": "Distribua retpo\u015dtadreso",
+      "email": "Retpo\u015dto",
+      "employees": "Dungitoj",
+      "hq": "\u0108efsideja adreso",
+      "name": "Nomo",
+      "phone": "Telefono",
+      "pwd": "Livero de pasvortoj",
+      "scanStart": "Komenco de skanado",
+      "sector": "Sektoro",
+      "segment": "Segmento",
+      "tpoc": "Teknika kontaktulo {n}",
+      "website": "Retejo"
+    },
+    "sections": {
+      "contacts": "Kontaktoj",
+      "org": "Organizo",
+      "you": "Viaj informoj"
+    },
+    "signHint": "Via subskribo efektivigas la supran akceptan leteron nome de via organizo.",
+    "signTitle": "Subskribi",
+    "signature": "Subskribo",
+    "title": "Revizu kaj subskribu",
+    "typed": "Tajpita",
+    "warning": "Revizu atente: \u015dan\u011doj ne eblas \u0109i tie post la sendo. Por \u015dan\u011di senditan ali\u011don, kontaktu la subtenan teamon de CyHy."
+  },
+  "servicesPage": {
+    "dsHidden": "Skanado de Domajnoj montri\u011das nur al kvalifikitaj organizoj (la\u016d sektoro kaj klienta segmento).",
+    "intro": "CISA rekomendas ali\u011di al \u0109iuj skanaj servoj, por kiuj via organizo estas kvalifikita. Elektu almena\u016d unu.",
+    "new": "NOVA",
+    "title": "Elekto de servoj"
+  },
+  "start": {
+    "attestation": "Mi konfirmas, ke mi estas rajtigita ali\u011digi \u0109i tiun organizon al la servoj CISA Cibera Higieno, kaj ke la informoj, kiujn mi provizas, estas \u011dustaj la\u016d mia plej bona scio.",
+    "authHelp": "\u0108u vi ne certas, \u0109u vi estas rajtigita? Vidu la {link}, a\u016d konigu la adreson de \u0109i tiu pa\u011do al la rajtigita persono en via organizo.",
+    "authHelpLink": "superrigardon de la servoj Cibera Higieno",
+    "authTitle": "Rajtigo",
+    "email": "Retpo\u015dto",
+    "emailPlaceholder": "vi{'@'}organizo.org",
+    "expectBody": "La ali\u011do konsistas el kvin mallongaj pa\u015doj kaj da\u016dras \u0109irka\u016d 5-10 minutojn. Vi identigos vian organizon, elektos skanajn servojn, listigos la interret-alireblajn hava\u0135ojn skanotajn, kaj subskribos akceptan leteron pri la servoj. Post kiam vi sendos, CISA revizios la ali\u011don kaj kontaktos vin retpo\u015dte anta\u016d ol ia skanado komenci\u011dos.",
+    "expectTitle": "Kion atendi",
+    "firstName": "Persona nomo",
+    "intro": "Petu la senpagajn skanajn servojn Cibera Higieno de CISA por via organizo.",
+    "lastName": "Familia nomo",
+    "phone": "Telefonnumero",
+    "ready": [
+      "Viajn kontaktinformojn, uzante vian organizan retpo\u015dtadreson",
+      "La detalojn kaj \u0109efsidejan adreson de via organizo",
+      "Nomo(j)n, retpo\u015dtadreson kaj telefonon de teknika(j) kontaktulo(j)",
+      "Publikajn IP-adresojn a\u016d intervalojn por skanado de vundeblecoj",
+      "Publikajn URL-ojn de retaj aplika\u0135oj kaj domajnojn, se vi petas tiujn servojn"
+    ],
+    "readyTitle": "Kion havi preta",
+    "title": "Ali\u011du al Cibera Higieno",
+    "yourInfo": "Viaj informoj",
+    "yourInfoHint": "Vi estas la kontaktulo por \u0109i tiu ali\u011do. Uzu vian organizan retpo\u015dtadreson."
+  },
+  "steps": {
+    "details": "Detaloj de servoj",
+    "organization": "Organizo",
+    "review": "Revizio kaj subskribo",
+    "services": "Servoj",
+    "start": "Komenco"
+  },
   "tooltips": {
-    "hq": "Ĉi tiuj detaloj ebligas al CISA kontroli vian organizon kaj ĝustigi la servojn al la ĝusta sektoro. La ĉefsidejo de via organizo devas troviĝi en Usono. Internaciaj organizoj kontaktu {email} por diskuti, kia helpo eble disponeblas.",
-    "sector": "Sektoroj grupigas organizojn kun similaj misioj, por ke CISA povu apliki la ĝustajn servajn agordojn. Por difinoj kaj helpo pri klasado de via organizo, vidu la {link}.",
-    "sectorLink": "paĝon de CISA pri Sektoroj de Esenca Infrastrukturo",
-    "dsAssets": "Enigu la publike alireblajn domajnojn, kiujn vi petas kaj rajtigas CISA uzi por DNS-enumeracio kaj skanado de vundeblecoj. Ne inkluzivu https:// aŭ alian protokolon."
+    "dsAssets": "Enigu la publike alireblajn domajnojn, kiujn vi petas kaj rajtigas CISA uzi por DNS-enumeracio kaj skanado de vundeblecoj. Ne inkluzivu https:// a\u016d alian protokolon.",
+    "hq": "\u0108i tiuj detaloj ebligas al CISA kontroli vian organizon kaj \u011dustigi la servojn al la \u011dusta sektoro. La \u0109efsidejo de via organizo devas trovi\u011di en Usono. Internaciaj organizoj kontaktu {email} por diskuti, kia helpo eble disponeblas.",
+    "sector": "Sektoroj grupigas organizojn kun similaj misioj, por ke CISA povu apliki la \u011dustajn servajn agordojn. Por difinoj kaj helpo pri klasado de via organizo, vidu la {link}.",
+    "sectorLink": "pa\u011don de CISA pri Sektoroj de Esenca Infrastrukturo"
+  },
+  "validation": {
+    "address": "Kompletigu la \u0109efsidejan adreson.",
+    "assetContained": "{service}: forigu {n} enskribon enhavatan en pli granda bloko. | {service}: forigu {n} enskribojn enhavatajn en pli grandaj blokoj.",
+    "assetDupes": "{service}: forigu {n} duplikatan enskribon. | {service}: forigu {n} duplikatajn enskribojn.",
+    "assetErrors": "{service}: korektu {n} formatan eraron de hava\u0135o. | {service}: korektu {n} formatajn erarojn de hava\u0135oj.",
+    "assetOverlaps": "{service}: solvu {n} enskribon, kiu interkovri\u011das kun alia. | {service}: solvu {n} enskribojn, kiuj interkovri\u011das kun aliaj.",
+    "assetsRequired": "{service}: enigu almena\u016d unu hava\u0135on.",
+    "attestation": "Konfirmu la rajtigan deklaron.",
+    "distro": "Enigu validan distribuan retpo\u015dtadreson.",
+    "dsEligible": "\u0108i tiu organizo ne estas kvalifikita por Skanado de Domajnoj.",
+    "email": "Enigu validan retpo\u015dtadreson.",
+    "orgName": "Enigu la nomon de la organizo.",
+    "phone": "Enigu telefonnumeron kiel 555-555-0100.",
+    "pocCover": "Neniu teknika kontaktulo kovras la servon {service}.",
+    "pocEmail": "{who}: enigu validan retpo\u015dtadreson.",
+    "pocMin": "Aldonu almena\u016d unu teknikan kontaktulon.",
+    "pocName": "{who}: enigu nomon.",
+    "pocPhone": "{who}: enigu telefonnumeron kiel 555-555-0100.",
+    "pocService": "{who}: atribuu almena\u016d unu servon.",
+    "pocWho": "Teknika kontaktulo {n}",
+    "pwd": "Elektu, kiel la raportaj pasvortoj estu liverataj.",
+    "scanDate": "{service}: elektu komencan daton inter hodia\u016d kaj unu monato post hodia\u016d.",
+    "sector": "Elektu sektoron de esenca infrastrukturo.",
+    "sectorOther": "Priskribu vian sektoron, kiam vi elektas Alia.",
+    "segment": "Elektu klientan segmenton.",
+    "serviceMin": "Elektu almena\u016d unu servon.",
+    "signDrawn": "Desegnu vian subskribon por subskribi.",
+    "signTyped": "Tajpu vian plenan juran nomon por subskribi.",
+    "size": "Elektu la nombron de dungitoj.",
+    "submitFailed": "La sendo malsukcesis; bonvolu reprovi.",
+    "website": "Enigu la retejon kiel plenan URL (https://...).",
+    "yourName": "Enigu vian personan kaj familian nomon."
   }
 }

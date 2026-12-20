@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
+import { useI18n } from "vue-i18n";
 
-const { t } = useI18n({ useScope: 'global' })
+const { t } = useI18n({ useScope: "global" });
 
 const LINKS: Array<[string, string]> = [
-  ['footer.links.about', 'https://www.cisa.gov/about'],
-  ['footer.links.accessibility', 'https://www.dhs.gov/accessibility'],
-  ['footer.links.foia', 'https://www.cisa.gov/foia'],
-  ['footer.links.nofear', 'https://www.cisa.gov/cisa-no-fear-act-reporting'],
-  ['footer.links.oig', 'https://www.oig.dhs.gov/'],
-  ['footer.links.privacy', 'https://www.cisa.gov/privacy-policy'],
-  ['footer.links.github', 'https://github.com/cisagov'],
-]
+  ["footer.links.about", "https://www.cisa.gov/about"],
+  ["footer.links.accessibility", "https://www.dhs.gov/accessibility"],
+  ["footer.links.foia", "https://www.cisa.gov/foia"],
+  ["footer.links.nofear", "https://www.cisa.gov/cisa-no-fear-act-reporting"],
+  ["footer.links.oig", "https://www.oig.dhs.gov/"],
+  ["footer.links.privacy", "https://www.cisa.gov/privacy-policy"],
+  ["footer.links.github", "https://github.com/cisagov"],
+];
 </script>
 
 <template>
@@ -30,11 +30,16 @@ const LINKS: Array<[string, string]> = [
             />
           </a>
         </div>
-        <section class="usa-identifier__identity" aria-label="Agency description">
-          <p class="usa-identifier__identity-domain">{{ t('footer.domain') }}</p>
+        <section
+          class="usa-identifier__identity"
+          aria-label="Agency description"
+        >
+          <p class="usa-identifier__identity-domain">
+            {{ t("footer.domain") }}
+          </p>
           <p class="usa-identifier__identity-disclaimer">
-            {{ t('footer.official') }}
-            <a href="https://www.cisa.gov/">{{ t('footer.agencyLink') }}</a>
+            {{ t("footer.official") }}
+            <a href="https://www.cisa.gov/">{{ t("footer.agencyLink") }}</a>
           </p>
         </section>
       </div>
@@ -63,9 +68,11 @@ const LINKS: Array<[string, string]> = [
     >
       <div class="usa-identifier__container">
         <div class="usa-identifier__usagov-description">
-          {{ t('footer.usagov') }}
+          {{ t("footer.usagov") }}
         </div>
-        <a href="https://www.usa.gov/" class="usa-link">{{ t('footer.usagovLink') }}</a>
+        <a href="https://www.usa.gov/" class="usa-link">{{
+          t("footer.usagovLink")
+        }}</a>
       </div>
     </section>
   </footer>

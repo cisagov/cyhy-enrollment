@@ -1,19 +1,4 @@
 {
-  "name": "cyhy-enrollment-frontend",
-  "private": true,
-  "version": "0.1.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vue-tsc -b && vite build",
-    "preview": "vite preview",
-    "gen:api": "openapi-typescript ../api/openapi.yaml -o src/api/types.ts",
-    "update:cdn": "node scripts/update-cdn-ranges.mjs",
-    "test": "vitest run",
-    "sync:uswds": "rm -rf public/uswds && mkdir -p public/uswds && cp -R node_modules/@uswds/uswds/dist/fonts node_modules/@uswds/uswds/dist/img public/uswds/",
-    "predev": "npm run sync:uswds",
-    "prebuild": "npm run sync:uswds"
-  },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",
     "@codemirror/lint": "^6.9.8",
@@ -34,5 +19,20 @@
     "vite": "^8.4.0",
     "vitest": "^5.1.2",
     "vue-tsc": "^3.3.14"
-  }
+  },
+  "name": "cyhy-enrollment-frontend",
+  "private": true,
+  "scripts": {
+    "build": "vue-tsc -b && vite build",
+    "dev": "vite",
+    "gen:api": "openapi-typescript ../api/openapi.yaml -o src/api/types.ts",
+    "prebuild": "npm run sync:uswds",
+    "predev": "npm run sync:uswds",
+    "preview": "vite preview",
+    "sync:uswds": "rm -rf public/uswds && mkdir -p public/uswds && cp -R node_modules/@uswds/uswds/dist/fonts node_modules/@uswds/uswds/dist/img public/uswds/",
+    "test": "vitest run",
+    "update:cdn": "node scripts/update-cdn-ranges.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0"
 }

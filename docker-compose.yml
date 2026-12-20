@@ -7,16 +7,18 @@
 
 services:
   db:
-    build: ./api/db   # postgres:17 with migrations baked in (no bind mounts)
+    build: ./api/db # postgres:17 with migrations baked in (no bind mounts)
     environment:
       POSTGRES_PASSWORD: x
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test:
+        - CMD-SHELL
+        - pg_isready -U postgres
       interval: 2s
       timeout: 3s
       retries: 15
     ports:
-      - "127.0.0.1:55432:5432"   # handy for psql poking
+      - 127.0.0.1:55432:5432 # handy for psql poking
 
   api:
     build: ./api
@@ -26,11 +28,11 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "127.0.0.1:8484:8080"
+      - 127.0.0.1:8484:8080
 
   frontend:
     build: ./frontend
     depends_on:
       - api
     ports:
-      - "127.0.0.1:8080:8080"   # static site + /api proxy, as deployed
+      - 127.0.0.1:8080:8080 # static site + /api proxy, as deployed

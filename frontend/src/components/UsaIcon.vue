@@ -2,7 +2,7 @@
 // One icon from the USWDS sprite (public/uswds/img/sprite.svg, synced by
 // npm run sync:uswds). Decorative only: always aria-hidden; pair it with
 // visible text. Icon names: grep 'id=' in the sprite.
-defineProps<{ icon: string }>()
+defineProps<{ icon: string }>();
 </script>
 
 <template>
