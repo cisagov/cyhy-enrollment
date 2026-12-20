@@ -1,6 +1,7 @@
 # Rendered by the nginx image entrypoint with envsubst: only variables
-# present in the container environment (API_UPSTREAM) are substituted;
-# nginx runtime variables ($uri, $host, ...) pass through untouched.
+# present in the container environment (API_UPSTREAM, ROBOTS_TAG,
+# SITE_ENVIRONMENT) are substituted; nginx runtime variables ($uri,
+# $host, ...) pass through untouched.
 server {
     listen 8080;
     server_name _;
@@ -12,6 +13,18 @@ server {
     # signatures ride inline as base64, so this is well above the 1m
     # nginx default.
     client_max_body_size 4m;
+
+    # Keep non-production deployments out of search indexes; production
+    # sets ROBOTS_TAG to an empty string, and nginx drops a header whose
+    # value is empty.
+    add_header X-Robots-Tag "${ROBOTS_TAG}" always;
+
+    location = /runtime-env.js {
+        # Serve-time environment flag read by the SPA (test-site banner,
+        # [TEST] title, dev tools); overrides the static dev fallback.
+        default_type application/javascript;
+        return 200 'window.__RUNTIME_ENV={"environment":"${SITE_ENVIRONMENT}"};\n';
+    }
 
     location /api/ {
         # The trailing slash on proxy_pass strips the /api prefix: the

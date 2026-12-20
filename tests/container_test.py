@@ -124,6 +124,19 @@ def test_frontend_serves_spa(frontend_container):
     assert '<div id="app">' in deep.text
 
 
+def test_frontend_runtime_env_and_robots(frontend_container):
+    """Serve-time flag and robots header must render from nginx env.
+
+    The image defaults are the fail-safe posture: environment
+    development, indexing refused.
+    """
+    port = _host_port(frontend_container)
+    resp = _get_until_ok(f"http://localhost:{port}/runtime-env.js")
+    assert '"environment":"development"' in resp.text
+    root = requests.get(f"http://localhost:{port}/", timeout=5)
+    assert root.headers.get("X-Robots-Tag") == "noindex, nofollow"
+
+
 def test_frontend_proxies_api(frontend_container):
     """/api/* must hit the proxy block, not the SPA fallback.
 

@@ -15,7 +15,12 @@ USER 101
 # service with the prefix stripped, so the deployment's load balancer
 # needs a single backend and no rewrite support. API_UPSTREAM is set per
 # environment; the default matches the docker-compose service name.
-ENV API_UPSTREAM=api:8080
+# SITE_ENVIRONMENT/ROBOTS_TAG default to the fail-safe posture: the site
+# presents itself as a test site and refuses indexing unless a
+# deployment explicitly says production.
+ENV API_UPSTREAM=api:8080 \
+    ROBOTS_TAG="noindex, nofollow" \
+    SITE_ENVIRONMENT=development
 COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 8080

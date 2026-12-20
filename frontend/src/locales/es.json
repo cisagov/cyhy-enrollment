@@ -291,6 +291,11 @@
     "services": "Servicios",
     "start": "Inicio"
   },
+  "testSite": {
+    "body": "Este es un entorno de desarrollo del formulario de inscripci\u00f3n de CyHy. Los env\u00edos realizados aqu\u00ed no se procesan y no inscriben a su organizaci\u00f3n en los servicios de Cyber Hygiene.",
+    "heading": "Sitio de prueba",
+    "label": "Aviso de sitio de prueba"
+  },
   "tooltips": {
     "dsAssets": "Ingrese los dominios de acceso p\u00fablico que usted solicita y autoriza a CISA a usar para la enumeraci\u00f3n de DNS y el escaneo de vulnerabilidades. No incluya https:// ni ning\u00fan otro protocolo.",
     "hq": "Estos datos permiten a CISA verificar su organizaci\u00f3n y asignar los servicios al sector correcto. La sede central de su organizaci\u00f3n debe estar ubicada en Estados Unidos. Las organizaciones internacionales deben escribir a {email} para conocer la asistencia disponible.",

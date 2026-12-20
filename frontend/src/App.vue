@@ -4,11 +4,13 @@ import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
 
 import { SubmissionError, submitEnrollment } from "./api/client";
+import EnvironmentBanner from "./components/EnvironmentBanner.vue";
 import GovBanner from "./components/GovBanner.vue";
 import LanguageSelector from "./components/LanguageSelector.vue";
 import SiteFooter from "./components/SiteFooter.vue";
 import StepIndicator from "./components/StepIndicator.vue";
 import { OMB_CONTROL_NUMBER, OMB_EXPIRATION } from "./lib/constants";
+import { isProduction } from "./lib/runtimeEnv";
 import {
   buildSubmission,
   clearStoredDraft,
@@ -20,12 +22,14 @@ import {
 } from "./lib/enrollment";
 import { STEPS } from "./router";
 
-// import.meta.env.DEV is replaced statically at build time, so in
-// production this is `false ? ... : null` and the dev chunk (DevPanel +
-// fixtures) is eliminated from the bundle entirely.
-const DevPanel = import.meta.env.DEV
-  ? defineAsyncComponent(() => import("./dev/DevPanel.vue"))
-  : null;
+// The dev chunk (DevPanel + fixtures) ships in every build but
+// lazy-loads only where shown: the vite dev server, or a deployment
+// whose serve-time environment is not production. It holds no secrets,
+// just fixtures that fill the form.
+const DevPanel =
+  import.meta.env.DEV || !isProduction
+    ? defineAsyncComponent(() => import("./dev/DevPanel.vue"))
+    : null;
 
 const { t } = useI18n({ useScope: "global" });
 const route = useRoute();
@@ -92,6 +96,7 @@ async function submit() {
 </script>
 
 <template>
+  <EnvironmentBanner v-if="!isProduction" />
   <GovBanner />
 
   <header class="usa-header usa-header--basic site-head">

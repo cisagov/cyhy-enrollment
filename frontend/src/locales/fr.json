@@ -291,6 +291,11 @@
     "services": "Services",
     "start": "D\u00e9but"
   },
+  "testSite": {
+    "body": "Ceci est un environnement de d\u00e9veloppement du formulaire d'inscription CyHy. Les soumissions effectu\u00e9es ici ne sont pas trait\u00e9es et n'inscrivent pas votre organisation aux services Cyber Hygiene.",
+    "heading": "Site de test",
+    "label": "Avis de site de test"
+  },
   "tooltips": {
     "dsAssets": "Entrez les domaines accessibles au public vis\u00e9s par votre demande et que vous autorisez la CISA \u00e0 utiliser pour l'\u00e9num\u00e9ration DNS et l'analyse des vuln\u00e9rabilit\u00e9s. N'incluez pas https:// ni aucun autre protocole.",
     "hq": "Ces renseignements permettent \u00e0 la CISA de v\u00e9rifier votre organisation et d'adapter les services au bon secteur. Le si\u00e8ge social de votre organisation doit \u00eatre situ\u00e9 aux \u00c9tats-Unis. Les organisations internationales doivent \u00e9crire \u00e0 {email} pour discuter de l'assistance qui pourrait leur \u00eatre offerte.",

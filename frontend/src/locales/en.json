@@ -291,6 +291,11 @@
     "services": "Services",
     "start": "Start"
   },
+  "testSite": {
+    "body": "This is a development environment for the CyHy enrollment form. Submissions entered here are not processed and do not enroll your organization in Cyber Hygiene services.",
+    "heading": "Test site",
+    "label": "Test site notice"
+  },
   "tooltips": {
     "dsAssets": "Enter the public-facing domains you are requesting and authorizing CISA to use for DNS enumeration and vulnerability scanning. Do not include https:// or any other protocol.",
     "hq": "These details let CISA verify your organization and align services to the right sector. Your organization\u2019s headquarters must be located in the United States. International organizations should contact {email} to discuss what assistance may be available.",

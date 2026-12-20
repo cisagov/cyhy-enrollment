@@ -291,6 +291,11 @@
     "services": "Servoj",
     "start": "Komenco"
   },
+  "testSite": {
+    "body": "\u0108i tio estas disvolva medio por la ali\u011dilo de CyHy. Ensendoj \u0109i tie ne estas traktataj kaj ne ali\u011digas vian organiza\u0135on al la servoj de Cyber Hygiene.",
+    "heading": "Prova retejo",
+    "label": "Avizo pri prova retejo"
+  },
   "tooltips": {
     "dsAssets": "Enigu la publike alireblajn domajnojn, kiujn vi petas kaj rajtigas CISA uzi por DNS-enumeracio kaj skanado de vundeblecoj. Ne inkluzivu https:// a\u016d alian protokolon.",
     "hq": "\u0108i tiuj detaloj ebligas al CISA kontroli vian organizon kaj \u011dustigi la servojn al la \u011dusta sektoro. La \u0109efsidejo de via organizo devas trovi\u011di en Usono. Internaciaj organizoj kontaktu {email} por diskuti, kia helpo eble disponeblas.",
