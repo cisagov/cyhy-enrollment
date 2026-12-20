@@ -15,6 +15,7 @@ import SiteFooter from "./components/SiteFooter.vue";
 import StepIndicator from "./components/StepIndicator.vue";
 import { OMB_CONTROL_NUMBER, OMB_EXPIRATION } from "./lib/constants";
 import { isProduction } from "./lib/runtimeEnv";
+import { uuid } from "./lib/uuid";
 import {
   buildSubmission,
   clearStoredDraft,
@@ -70,10 +71,10 @@ async function submit() {
   submitting.value = true;
   serverErrors.value = [];
   try {
-    const body = buildSubmission(idemKey || crypto.randomUUID());
+    const body = buildSubmission(idemKey || uuid());
     const withoutKey = JSON.stringify({ ...body, idempotencyKey: "" });
     if (withoutKey !== lastPayload) {
-      body.idempotencyKey = crypto.randomUUID();
+      body.idempotencyKey = uuid();
       lastPayload = withoutKey;
     }
     idemKey = body.idempotencyKey;
