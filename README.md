@@ -6,8 +6,11 @@ PostgreSQL. Everything downstream of the database is out of scope and
 owned elsewhere.
 
 This repo holds the application only. Deployment state lives in the GitOps
-config repo; AWS substrate lives in the Terraform repo. This repo's output
-is versioned container images -- merging here deploys nothing.
+config repo ([cisagov/cyhy-k8s-config](https://github.com/cisagov/cyhy-k8s-config));
+AWS substrate lives in the Terraform repo
+([cisagov/cyhy-eks-tf-root](https://github.com/cisagov/cyhy-eks-tf-root)).
+This repo's output is versioned container images; see
+[Deployment](#deployment) for what a merge here sets in motion.
 
 ## Layout ##
 
@@ -29,13 +32,16 @@ relative path.
 ## Quick start ##
 
 ```console
-docker compose up -d --build   # migrated Postgres + API on :8484
+docker compose up -d --build   # migrated Postgres + API on :8484 + UI on :8080
 curl -s localhost:8484/healthz
 curl -s -X POST localhost:8484/enrollments \
   -H 'Content-Type: application/json' -d @api/examples/submission.json
 cd frontend && npm install && npm run dev   # UI on :5173, /api proxied to :8484
 docker compose down            # discard everything (no volumes)
 ```
+
+The compose `frontend` service is the production-shaped image (static
+site plus nginx `/api` proxy); `npm run dev` is the hot-reload loop.
 
 Inspect stored data: `psql postgresql://postgres:x@127.0.0.1:55432/postgres`
 (tables are in the `enrollment` schema).
@@ -61,6 +67,35 @@ npm install
 npm run gen:api           # regenerate src/api/types.ts from ../api/openapi.yaml
 npm run dev
 ```
+
+## Deployment ##
+
+CI ([`build.yml`](.github/workflows/build.yml), built on
+[felddy/reusable-workflows](https://github.com/felddy/reusable-workflows))
+publishes three images to ghcr.io -- the registry of record, holding
+digests, attestations, and signatures -- and mirrors immutable tags by
+digest to ECR, which the EKS cluster pulls from:
+
+| flavor | context | ghcr.io | ECR |
+| ------ | ------- | ------- | --- |
+| api | `api/` | `cisagov/cyhy-enrollment/api` | `cyhy-enrollment-api` |
+| frontend | `frontend/` | `cisagov/cyhy-enrollment/frontend` | `cyhy-enrollment-frontend` |
+| db | `api/db/` | `cisagov/cyhy-enrollment/db` | `cyhy-enrollment-db` |
+
+- **Development (tight loop):** merging to `main` publishes `sha-*`
+  images, mirrors them to ECR, and pins the development overlay in
+  cyhy-k8s-config to the new digests (the `deploy-dev` job, gated by the
+  `development` GitHub environment). Flux rolls the cluster within about
+  a minute of the pin.
+- **Staging/production (PR-driven):** merging the release-please PR
+  publishes a release, which publishes semver images; promotion is a
+  reviewed PR in cyhy-k8s-config bumping that environment's pins.
+
+Repository settings the workflow expects: `vars.ECR_PUSH_ROLE_ARN`,
+`vars.ECR_REGISTRY`, and `vars.AWS_REGION` (from cyhy-eks-tf-root
+outputs); a `development` environment holding `secrets.CONFIG_REPO_TOKEN`
+(write access to cyhy-k8s-config); and `secrets.RELEASE_PLEASE_TOKEN`
+(a PAT, so published releases trigger the build pipeline).
 
 ## Validation model ##
 

@@ -1,0 +1,286 @@
+---
+# CI/CD for the enrollment application images, built on
+# felddy/reusable-workflows (interim: swaps to cisagov org equivalents
+# once those exist).
+#
+# Flow: lint + unit tests gate container-pipeline (3 flavors published
+# to ghcr.io with digests, attestations, and signatures) -> immutable
+# tags are mirrored by digest to ECR (OIDC role; no stored credentials)
+# -> on main merges, the development overlay in cisagov/cyhy-k8s-config
+# is pinned to the new digests and Flux rolls the cluster. Staging and
+# production promotion is PR-driven in the config repository.
+#
+# Repository configuration this workflow expects:
+#   vars.ECR_PUSH_ROLE_ARN    IAM role from cyhy-eks-tf-root (github_actions_ecr_push_role)
+#   vars.ECR_REGISTRY         <account>.dkr.ecr.<region>.amazonaws.com
+#   vars.AWS_REGION           region of the ECR registry
+#   secrets.CONFIG_REPO_TOKEN (development environment) write token for cyhy-k8s-config
+name: build
+
+on: # yamllint disable-line rule:truthy
+  pull_request:
+  push:
+    branches:
+      - main
+  release:
+    types:
+      - published
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Grant write scopes per job; a workflow-level grant would hand every
+# job a write-capable token it never needs.
+permissions: {}
+
+jobs:
+  diagnostics:
+    name: Diagnostics
+    permissions:
+      contents: read
+    uses: felddy/reusable-workflows/.github/workflows/diagnostics.yml@v8
+
+  config:
+    name: Config
+    permissions:
+      contents: read
+    uses: felddy/reusable-workflows/.github/workflows/project-config.yml@v8
+    with:
+      # amd64 for the runners and tests; arm64 so the cluster can
+      # schedule onto Graviton capacity.
+      platforms: >-
+        ["linux/amd64","linux/arm64"]
+
+  lint:
+    name: Lint
+    permissions:
+      contents: read
+    uses: felddy/reusable-workflows/.github/workflows/common-lint.yml@v8
+
+  api-tests:
+    name: API tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: x
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:x@localhost:5432/postgres
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[test]"
+      - name: Apply migrations
+        run: |
+          for f in db/migrations/*.sql; do
+            psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$f"
+          done
+      - run: pytest
+
+  frontend-tests:
+    name: Frontend tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-fund --no-audit
+      - name: Check generated types match the OpenAPI contract
+        run: |
+          npm run gen:api
+          git diff --exit-code src/api/types.ts
+      - run: npm test
+      - run: npm run build
+
+  pipeline:
+    name: Pipeline (${{ matrix.flavor }})
+    needs:
+      - api-tests
+      - config
+      - diagnostics
+      - frontend-tests
+      - lint
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - flavor: api
+            context: api
+            dockerfile: api/Dockerfile
+          - flavor: frontend
+            context: frontend
+            dockerfile: frontend/Dockerfile
+          - flavor: db
+            context: api/db
+            dockerfile: api/db/Dockerfile
+    permissions:
+      actions: read
+      # contents: write lets the pipeline record image digests in release
+      # notes; every other pipeline job narrows back to contents: read.
+      contents: write
+      packages: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+      security-events: write
+    uses: felddy/reusable-workflows/.github/workflows/container-pipeline.yml@v8
+    with:
+      image-name: ${{ needs.config.outputs.image-name }}/${{ matrix.flavor }}
+      context: ${{ matrix.context }}
+      dockerfile: ${{ matrix.dockerfile }}
+      platforms: ${{ needs.config.outputs.platforms }}
+      test-platforms: ${{ needs.config.outputs.test-platforms }}
+      build-args: ${{ needs.config.outputs.build-args }}
+
+  mirror-to-ecr:
+    name: Mirror to ECR
+    # Only refs that deploy are mirrored: merges to main (the development
+    # loop) and releases (staging/production promotion candidates).
+    if: >-
+      github.event_name == 'release' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    needs:
+      - pipeline
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      packages: read
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@v2.24.0
+        with:
+          disable-sudo: true
+          egress-policy: audit
+      - name: Determine tags to mirror
+        id: tags
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          # ECR tags are immutable, so only tags that never repoint are
+          # mirrored: the exact semver on releases, sha-<short> on main.
+          if [[ "$EVENT_NAME" == "release" ]]; then
+            echo "tags=${RELEASE_TAG#v}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tags=sha-${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.ECR_PUSH_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Log in to Amazon ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Install crane
+        uses: imjasonh/setup-crane@v0.4
+      - name: Copy images by digest
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+          TAGS: ${{ steps.tags.outputs.tags }}
+        run: |
+          # crane cp preserves manifest digests, so an image reference
+          # pinned to a ghcr digest resolves identically in ECR.
+          for flavor in api db frontend; do
+            for tag in $TAGS; do
+              src="ghcr.io/${GITHUB_REPOSITORY}/${flavor}:${tag}"
+              dst="${REGISTRY}/cyhy-enrollment-${flavor}:${tag}"
+              if crane digest "$dst" > /dev/null 2>&1; then
+                echo "skipped $dst (immutable tag already present)"
+                continue
+              fi
+              echo "copying $src -> $dst"
+              crane cp "$src" "$dst"
+            done
+          done
+
+  deploy-dev:
+    name: Deploy to development
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs:
+      - mirror-to-ecr
+    runs-on: ubuntu-latest
+    environment:
+      name: development
+    permissions: {}
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@v2.24.0
+        with:
+          disable-sudo: true
+          egress-policy: audit
+      - name: Install crane
+        uses: imjasonh/setup-crane@v0.4
+      - name: Pin the development overlay to the new digests
+        env:
+          CONFIG_REPO_TOKEN: ${{ secrets.CONFIG_REPO_TOKEN }}
+        run: |
+          TAG="sha-${GITHUB_SHA:0:7}"
+          git clone --depth 1 \
+            "https://x-access-token:${CONFIG_REPO_TOKEN}@github.com/cisagov/cyhy-k8s-config.git" \
+            config
+          cd config/apps/development/enrollment
+          for flavor in api db frontend; do
+            # The ghcr digest equals the ECR digest (mirrored by digest).
+            digest="$(crane digest "ghcr.io/${GITHUB_REPOSITORY}/${flavor}:${TAG}")"
+            name="cyhy-enrollment-${flavor}" tag="$TAG" digest="$digest" \
+              yq -i '(.images[] | select(.name == strenv(name)))
+                     |= (.newTag = strenv(tag) | .digest = strenv(digest))' \
+              kustomization.yaml
+          done
+          cd ../../..
+          git config user.name "cyhy-enrollment-ci"
+          git config user.email "cyhy-enrollment-ci@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "development overlay already current"
+            exit 0
+          fi
+          git commit -am "deploy(development): cyhy-enrollment ${TAG}"
+          # Rebase-retry: another merge's deploy commit may race this one.
+          for attempt in 1 2 3; do
+            git push && exit 0
+            git pull --rebase
+          done
+          exit 1
+
+  ci-gate:
+    name: CI Gate
+    needs:
+      - api-tests
+      - config
+      - diagnostics
+      - frontend-tests
+      - lint
+      - pipeline
+    if: always()
+    permissions: {}
+    uses: felddy/reusable-workflows/.github/workflows/ci-gate.yml@v8
+    with:
+      needs-json: ${{ toJSON(needs) }}

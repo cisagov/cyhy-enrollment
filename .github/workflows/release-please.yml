@@ -1,0 +1,23 @@
+---
+# Maintains the release PR from conventional commits and publishes the
+# GitHub release when it merges. RELEASE_PLEASE_TOKEN must be a PAT:
+# releases published with GITHUB_TOKEN do not trigger the build
+# pipeline, so the release images would never be published.
+name: Release Please
+
+on: # yamllint disable-line rule:truthy
+  push:
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  release-please:
+    name: Release Please
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: felddy/reusable-workflows/.github/workflows/release-please.yml@v8
+    secrets:
+      release-please-token: ${{ secrets.RELEASE_PLEASE_TOKEN }}

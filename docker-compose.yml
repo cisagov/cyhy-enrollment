@@ -27,3 +27,10 @@ services:
         condition: service_healthy
     ports:
       - "127.0.0.1:8484:8080"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:8080:8080"   # static site + /api proxy, as deployed

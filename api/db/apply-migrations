@@ -1,0 +1,34 @@
+#!/bin/sh
+# Apply the SQL migrations to the database at DATABASE_URL, in filename
+# order, exactly once each: applied filenames are recorded in
+# public.schema_migrations. Each file manages its own transaction.
+#
+# This is the Kubernetes/managed-database path; `docker compose` instead
+# boots this image as Postgres itself, where the stock initdb mechanism
+# applies the same files to a fresh data directory.
+set -eu
+
+: "${DATABASE_URL:?DATABASE_URL must be set}"
+MIGRATIONS_DIR="${MIGRATIONS_DIR:-/docker-entrypoint-initdb.d}"
+
+psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -c \
+  "CREATE TABLE IF NOT EXISTS public.schema_migrations (
+     filename   text PRIMARY KEY,
+     applied_at timestamptz NOT NULL DEFAULT now()
+   )"
+
+for f in "$MIGRATIONS_DIR"/*.sql; do
+  name="$(basename "$f")"
+  applied="$(psql "$DATABASE_URL" -tA -v ON_ERROR_STOP=1 -c \
+    "SELECT 1 FROM public.schema_migrations WHERE filename = '$name'")"
+  if [ "$applied" = "1" ]; then
+    echo "skipped $name (already applied)"
+    continue
+  fi
+  echo "applying $name"
+  psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$f"
+  psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -c \
+    "INSERT INTO public.schema_migrations (filename) VALUES ('$name')"
+done
+
+echo "migrations up to date"

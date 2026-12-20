@@ -1,3 +1,8 @@
-# Local-dev database: Postgres with the migrations applied on first boot.
+# Dual-purpose image:
+# - docker compose: Postgres with the migrations applied on first boot
+#   (the stock initdb mechanism).
+# - Kubernetes: a migrations runner -- the Job overrides the command
+#   with `apply-migrations`, targeting the database in DATABASE_URL.
 FROM postgres:17-alpine
 COPY migrations/ /docker-entrypoint-initdb.d/
+COPY --chmod=755 apply-migrations /usr/local/bin/apply-migrations

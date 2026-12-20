@@ -1,0 +1,29 @@
+# Rendered by the nginx image entrypoint with envsubst: only variables
+# present in the container environment (API_UPSTREAM) are substituted;
+# nginx runtime variables ($uri, $host, ...) pass through untouched.
+server {
+    listen 8080;
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Request-body backstop; the API re-validates everything. Drawn
+    # signatures ride inline as base64, so this is well above the 1m
+    # nginx default.
+    client_max_body_size 4m;
+
+    location /api/ {
+        # The trailing slash on proxy_pass strips the /api prefix: the
+        # API's wire contract (api/openapi.yaml) is unprefixed.
+        proxy_pass http://${API_UPSTREAM}/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location / {
+        # Vue Router history mode: unknown paths fall back to the SPA.
+        try_files $uri $uri/ /index.html;
+    }
+}
