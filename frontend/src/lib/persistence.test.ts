@@ -46,7 +46,7 @@ describe("draft persistence", () => {
     draft.submitter.firstName = "Pat";
     await nextTick();
     const stored = JSON.parse(storage.getItem(KEY)!);
-    expect(stored.v).toBe(1);
+    expect(stored.v).toBe(2);
     expect(stored.draft.submitter.firstName).toBe("Pat");
   });
 

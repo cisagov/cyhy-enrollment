@@ -6,12 +6,13 @@
 import { t, te } from "../i18n";
 import type { AssetKind } from "./assetValidation";
 
-export type ServiceId = "VS" | "WAS" | "DS";
+export type ServiceId = "VS" | "WAS";
 
+// The assetKind is each service's PRIMARY asset set; VS additionally
+// collects an optional "domain" set (domainAssetsRaw in the draft).
 export const SERVICES: Array<{ id: ServiceId; assetKind: AssetKind }> = [
   { id: "VS", assetKind: "ip" },
   { id: "WAS", assetKind: "url" },
-  { id: "DS", assetKind: "domain" },
 ];
 
 export const EMPLOYEE_SIZE_IDS = [
@@ -71,15 +72,6 @@ export const SECTOR_GROUPS: Array<{ id: string; sectorIds: string[] }> = [
   },
   { id: "additional", sectorIds: ["other"] },
 ];
-
-export const LIFELINE_GROUP_ID = "lifeline";
-export const DS_ELIGIBLE_SEGMENTS = new Set([
-  "FEDERAL",
-  "STATE",
-  "LOCAL",
-  "TRIBAL",
-  "TERRITORIAL",
-]);
 
 export function sectorGroupOf(sectorId: string): string | undefined {
   return SECTOR_GROUPS.find((g) => g.sectorIds.includes(sectorId))?.id;

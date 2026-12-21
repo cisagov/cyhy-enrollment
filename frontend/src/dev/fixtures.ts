@@ -2,13 +2,7 @@
 // imported solely from the DevPanel, whose import is guarded by
 // import.meta.env.DEV -- none of this ships in production builds.
 
-import {
-  DS_ELIGIBLE_SEGMENTS,
-  EMPLOYEE_SIZE_IDS,
-  LIFELINE_GROUP_ID,
-  sectorGroupOf,
-  type ServiceId,
-} from "../lib/constants";
+import { EMPLOYEE_SIZE_IDS, type ServiceId } from "../lib/constants";
 import { draft } from "../lib/enrollment";
 
 const pick = <T>(arr: readonly T[]): T =>
@@ -61,15 +55,7 @@ function phone(): string {
 /** A fully submittable draft (passes every step validator). */
 export function fillValid(opts: { services?: ServiceId[] } = {}) {
   const services = opts.services ?? (["VS", "WAS"] as ServiceId[]);
-  // DS demos need a DS-eligible org (SLTT segment or lifeline sector).
-  const candidates = services.includes("DS")
-    ? ORGS.filter(
-        ([, sector, segment]) =>
-          DS_ELIGIBLE_SEGMENTS.has(segment) ||
-          sectorGroupOf(sector) === LIFELINE_GROUP_ID,
-      )
-    : ORGS;
-  const [org, sector, segment] = pick(candidates);
+  const [org, sector, segment] = pick(ORGS);
   const [city, county, state, zip] = pick(CITIES);
   const slug = org
     .toLowerCase()
@@ -116,11 +102,12 @@ export function fillValid(opts: { services?: ServiceId[] } = {}) {
             [...twoDistinctV4(), `2600:1f18::${n(0xffff).toString(16)}`].join(
               "\n",
             )
-          : id === "WAS"
-            ? [`https://portal.${slug}.org`, `https://login.${slug}.org`].join(
-                "\n",
-              )
-            : [`${slug}.org`, `mail.${slug}.org`].join("\n"),
+          : [`https://portal.${slug}.org`, `https://login.${slug}.org`].join(
+              "\n",
+            ),
+      // VS's optional domain collection rides along in the demo data.
+      domainAssetsRaw:
+        id === "VS" ? [`${slug}.org`, `mail.${slug}.org`].join("\n") : "",
     };
   }
   draft.technicalPocs = [
@@ -147,7 +134,7 @@ export function fillValid(opts: { services?: ServiceId[] } = {}) {
 
 /** Valid draft with all services, each salted with classic mistakes. */
 export function fillAssetErrors() {
-  fillValid({ services: ["VS", "WAS", "DS"] });
+  fillValid({ services: ["VS", "WAS"] });
   draft.details["VS"].assetsRaw = [
     publicV4(),
     "10.0.0.1",
@@ -172,7 +159,7 @@ export function fillAssetErrors() {
     "https://portal.example-utility.org/~status",
     "https://portal.example-utility.org/%7Estatus", // dup via percent-encoding
   ].join("\n");
-  draft.details["DS"].assetsRaw = [
+  draft.details["VS"].domainAssetsRaw = [
     "example-utility.org",
     "https://with-a-scheme.org",
     "localhost",
@@ -182,7 +169,7 @@ export function fillAssetErrors() {
 
 /** Valid draft (passes all validators) that trips every advisory. */
 export function fillAssetWarnings() {
-  fillValid({ services: ["VS", "WAS", "DS"] });
+  fillValid({ services: ["VS", "WAS"] });
   draft.details["VS"].assetsRaw = [
     "8.0.0.0/8", // very large block
     "104.16.0.1", // Cloudflare edge space
@@ -192,7 +179,7 @@ export function fillAssetWarnings() {
     "https://portal.example-utility.org",
     "https://mötorhead.example/tour", // IDN note
   ].join("\n");
-  draft.details["DS"].assetsRaw = [
+  draft.details["VS"].domainAssetsRaw = [
     "example-utility.org",
     "mötorhead.example", // IDN note
   ].join("\n");

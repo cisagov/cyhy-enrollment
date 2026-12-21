@@ -51,6 +51,7 @@
     "distroHint": "Raportoj estas liverataj al unu sola adreso; ni rekomendas dissendoliston. \u0108i tiu adreso validas por \u0109iuj elektitaj servoj.",
     "distroPlaceholder": "raportoj{'@'}organizo.org",
     "distroTitle": "Distribuo de raportoj",
+    "domainsOk": "{n} domajno kontrolita. | {n} domajnoj kontrolitaj.",
     "dupCount": "{n} duplikata enskribo | {n} duplikataj enskriboj",
     "errorCount": "{n} formata eraro | {n} formataj eraroj",
     "jobTitle": "Posteno",
@@ -172,16 +173,12 @@
       "TRIBAL": "Triba Registaro"
     },
     "services": {
-      "DS": {
-        "assetHint": "Nudaj domajnoj sen http(s)://, ekz. agency.gov -- po unu en \u0109iu linio.",
-        "assetLabel": "Publikaj domajnoj",
-        "description": "DNS-enumeracio kaj skanado de viaj publikaj domajnoj. Postulas Skanadon de Vundeblecoj; disponebla por kvalifikitaj organizoj.",
-        "label": "Skanado de Domajnoj"
-      },
       "VS": {
         "assetHint": "CIDR (198.51.100.0/24, 2600:1f18::/32), intervalo (198.51.100.1-198.51.100.200), a\u016d unuopa IP -- po unu en \u0109iu linio a\u016d apartigitaj per komoj.",
         "assetLabel": "Publike alireblaj retoj (IPv4 a\u016d IPv6)",
-        "description": "Ripetataj skanadoj de viaj publike alireblaj retoj por konataj vundeblecoj.",
+        "description": "Ripetaj skanadoj de viaj publike alireblaj retoj por konataj vundeblecoj, kun DNS-nombrado kaj skanado de la publikaj domajnoj, kiujn vi listigas.",
+        "domainHint": "Nudaj domajnoj sen http(s)://, ekz. agentejo.gov -- po unu en linio a\u016d apartigitaj per komoj.",
+        "domainLabel": "Publikaj domajnoj (nedevigaj)",
         "label": "Skanado de Vundeblecoj"
       },
       "WAS": {
@@ -222,6 +219,7 @@
   },
   "review": {
     "clear": "Forvi\u015di subskribon",
+    "domainCount": "{n} domajno | {n} domajnoj",
     "drawn": "Desegnita",
     "entryCount": "{n} enskribo | {n} enskriboj",
     "fullLegalName": "Plena jura nomo",
@@ -229,6 +227,7 @@
     "rows": {
       "assets": "Hava\u0135oj",
       "distro": "Distribua retpo\u015dtadreso",
+      "domains": "Domajnoj",
       "email": "Retpo\u015dto",
       "employees": "Dungitoj",
       "hq": "\u0108efsideja adreso",
@@ -255,9 +254,7 @@
     "warning": "Revizu atente: \u015dan\u011doj ne eblas \u0109i tie post la sendo. Por \u015dan\u011di senditan ali\u011don, kontaktu la subtenan teamon de CyHy."
   },
   "servicesPage": {
-    "dsHidden": "Skanado de Domajnoj montri\u011das nur al kvalifikitaj organizoj (la\u016d sektoro kaj klienta segmento).",
     "intro": "CISA rekomendas ali\u011di al \u0109iuj skanaj servoj, por kiuj via organizo estas kvalifikita. Elektu almena\u016d unu.",
-    "new": "NOVA",
     "title": "Elekto de servoj"
   },
   "start": {
@@ -299,7 +296,7 @@
     "label": "Avizo pri prova retejo"
   },
   "tooltips": {
-    "dsAssets": "Enigu la publike alireblajn domajnojn, kiujn vi petas kaj rajtigas CISA uzi por DNS-enumeracio kaj skanado de vundeblecoj. Ne inkluzivu https:// a\u016d alian protokolon.",
+    "domainAssets": "Entajpu la publike alireblajn domajnojn, kiujn vi petas kaj rajtigas CISA uzi por DNS-nombrado kaj vundebleca skanado. Ne inkluzivu https:// nek alian protokolon.",
     "hq": "\u0108i tiuj detaloj ebligas al CISA kontroli vian organizon kaj \u011dustigi la servojn al la \u011dusta sektoro. La \u0109efsidejo de via organizo devas trovi\u011di en Usono. Internaciaj organizoj kontaktu {email} por diskuti, kia helpo eble disponeblas.",
     "sector": "Sektoroj grupigas organizojn kun similaj misioj, por ke CISA povu apliki la \u011dustajn servajn agordojn. Por difinoj kaj helpo pri klasado de via organizo, vidu la {link}.",
     "sectorLink": "pa\u011don de CISA pri Sektoroj de Esenca Infrastrukturo"
@@ -313,7 +310,8 @@
     "assetsRequired": "{service}: enigu almena\u016d unu hava\u0135on.",
     "attestation": "Konfirmu la rajtigan deklaron.",
     "distro": "Enigu validan distribuan retpo\u015dtadreson.",
-    "dsEligible": "\u0108i tiu organizo ne estas kvalifikita por Skanado de Domajnoj.",
+    "domainDupes": "Forigu {n} duoblan domajnan enskribon. | Forigu {n} duoblajn domajnajn enskribojn.",
+    "domainErrors": "Korektu {n} domajnan enskribon kun formata problemo. | Korektu {n} domajnajn enskribojn kun formataj problemoj.",
     "email": "Enigu validan retpo\u015dtadreson.",
     "jobTitle": "Entajpu vian oficon.",
     "orgName": "Enigu la nomon de la organizo.",

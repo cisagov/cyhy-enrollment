@@ -104,6 +104,10 @@ const serviceSections = computed(() =>
     // Normalized entries: what is actually submitted and stored (IDNs as
     // punycode, CIDRs canonical) -- the signer sees the real record.
     const { entries } = parseAssets(meta.assetKind, d.assetsRaw);
+    const domainEntries =
+      id === "VS" && d.domainAssetsRaw.trim()
+        ? parseAssets("domain", d.domainAssetsRaw).entries
+        : [];
     const start =
       d.scanOption === "right_away" ? t("details.rightAway") : d.scanDate;
     let v4 = 0;
@@ -118,6 +122,15 @@ const serviceSections = computed(() =>
       t("review.entryCount", { n: entries.length }, entries.length),
       ...(v4 > 0 ? [t("details.v4Total", { n: v4.toLocaleString() }, v4)] : []),
       ...(v6 > 0 ? [t("details.v6Total", { n: v6 }, v6)] : []),
+      ...(domainEntries.length > 0
+        ? [
+            t(
+              "review.domainCount",
+              { n: domainEntries.length },
+              domainEntries.length,
+            ),
+          ]
+        : []),
       start,
     ];
     return {
@@ -128,6 +141,9 @@ const serviceSections = computed(() =>
       rows: [
         { k: t("review.rows.scanStart"), v: start },
         { k: t("review.rows.assets"), v: entries.join("\n") },
+        ...(domainEntries.length > 0
+          ? [{ k: t("review.rows.domains"), v: domainEntries.join("\n") }]
+          : []),
       ] as ReviewRow[],
     };
   }),
@@ -164,12 +180,14 @@ const serviceSections = computed(() =>
             {{ rt(term) }}
           </li>
         </ul>
-        <template v-if="draft.selectedServices.includes('DS')">
-          <h4 class="letter-ds-title">{{ t("letter.dsTitle") }}</h4>
-          <p v-for="(p, i) in tm('letter.dsParagraphs')" :key="`d${i}`">
-            {{ rt(p) }}
-          </p>
-        </template>
+        <!-- Appendix B (domain-scanning terms) is unconditional: domains
+             may be added after enrollment and nobody re-signs, so every
+             signer agrees to the full set of terms (maintainer decision
+             on PR #6). -->
+        <h4 class="letter-ds-title">{{ t("letter.dsTitle") }}</h4>
+        <p v-for="(p, i) in tm('letter.dsParagraphs')" :key="`d${i}`">
+          {{ rt(p) }}
+        </p>
       </div>
     </div>
 

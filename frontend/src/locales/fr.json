@@ -51,6 +51,7 @@
     "distroHint": "Les rapports sont transmis \u00e0 une seule adresse; nous recommandons une liste de distribution. Cette adresse s'applique \u00e0 tous les services s\u00e9lectionn\u00e9s.",
     "distroPlaceholder": "rapports{'@'}organisation.org",
     "distroTitle": "Distribution des rapports",
+    "domainsOk": "{n} domaine v\u00e9rifi\u00e9. | {n} domaines v\u00e9rifi\u00e9s.",
     "dupCount": "{n} entr\u00e9e en double | {n} entr\u00e9es en double",
     "errorCount": "{n} erreur de format | {n} erreurs de format",
     "jobTitle": "Titre du poste",
@@ -172,16 +173,12 @@
       "TRIBAL": "Gouvernement tribal"
     },
     "services": {
-      "DS": {
-        "assetHint": "Domaines sans http(s)://, p. ex. agency.gov; un par ligne.",
-        "assetLabel": "Domaines publics",
-        "description": "\u00c9num\u00e9ration DNS et analyse de vos domaines publics. N\u00e9cessite l'Analyse des vuln\u00e9rabilit\u00e9s; offerte aux organisations admissibles.",
-        "label": "Analyse des domaines"
-      },
       "VS": {
         "assetHint": "CIDR (198.51.100.0/24, 2600:1f18::/32), plage (198.51.100.1-198.51.100.200) ou IP individuelle; une par ligne ou s\u00e9par\u00e9es par des virgules.",
         "assetLabel": "R\u00e9seaux accessibles au public (IPv4 ou IPv6)",
-        "description": "Analyses r\u00e9currentes de vos r\u00e9seaux accessibles au public \u00e0 la recherche de vuln\u00e9rabilit\u00e9s connues.",
+        "description": "Analyses r\u00e9currentes de vos r\u00e9seaux expos\u00e9s au public \u00e0 la recherche de vuln\u00e9rabilit\u00e9s connues, avec \u00e9num\u00e9ration DNS et analyse des domaines publics que vous indiquez.",
+        "domainHint": "Domaines sans http(s)://, p. ex. agence.gouv.fr -- un par ligne ou s\u00e9par\u00e9s par des virgules.",
+        "domainLabel": "Domaines publics (facultatif)",
         "label": "Analyse des vuln\u00e9rabilit\u00e9s"
       },
       "WAS": {
@@ -222,6 +219,7 @@
   },
   "review": {
     "clear": "Effacer la signature",
+    "domainCount": "{n} domaine | {n} domaines",
     "drawn": "Dessin\u00e9e",
     "entryCount": "{n} entr\u00e9e | {n} entr\u00e9es",
     "fullLegalName": "Nom l\u00e9gal complet",
@@ -229,6 +227,7 @@
     "rows": {
       "assets": "Actifs",
       "distro": "Courriel de distribution",
+      "domains": "Domaines",
       "email": "Courriel",
       "employees": "Employ\u00e9s",
       "hq": "Adresse du si\u00e8ge social",
@@ -255,9 +254,7 @@
     "warning": "V\u00e9rifiez attentivement : aucun changement ne peut \u00eatre fait ici apr\u00e8s la soumission. Pour modifier une inscription soumise, communiquez avec l'\u00e9quipe de soutien de CyHy."
   },
   "servicesPage": {
-    "dsHidden": "L'Analyse des domaines n'est pr\u00e9sent\u00e9e qu'aux organisations admissibles (selon le secteur et le segment de client\u00e8le).",
     "intro": "La CISA recommande de s'inscrire \u00e0 tous les services d'analyse auxquels votre organisation est admissible. S\u00e9lectionnez-en au moins un.",
-    "new": "NOUVEAU",
     "title": "S\u00e9lection des services"
   },
   "start": {
@@ -299,7 +296,7 @@
     "label": "Avis de site de test"
   },
   "tooltips": {
-    "dsAssets": "Entrez les domaines accessibles au public vis\u00e9s par votre demande et que vous autorisez la CISA \u00e0 utiliser pour l'\u00e9num\u00e9ration DNS et l'analyse des vuln\u00e9rabilit\u00e9s. N'incluez pas https:// ni aucun autre protocole.",
+    "domainAssets": "Saisissez les domaines publics que vous demandez et autorisez CISA \u00e0 utiliser pour l'\u00e9num\u00e9ration DNS et l'analyse de vuln\u00e9rabilit\u00e9s. N'incluez pas https:// ni aucun autre protocole.",
     "hq": "Ces renseignements permettent \u00e0 la CISA de v\u00e9rifier votre organisation et d'adapter les services au bon secteur. Le si\u00e8ge social de votre organisation doit \u00eatre situ\u00e9 aux \u00c9tats-Unis. Les organisations internationales doivent \u00e9crire \u00e0 {email} pour discuter de l'assistance qui pourrait leur \u00eatre offerte.",
     "sector": "Les secteurs regroupent des organisations aux missions semblables afin que la CISA applique les bonnes configurations de service. Pour des d\u00e9finitions et de l'aide au classement de votre organisation, consultez la {link}.",
     "sectorLink": "page des secteurs d'infrastructures critiques de la CISA"
@@ -313,7 +310,8 @@
     "assetsRequired": "{service} : entrez au moins un actif.",
     "attestation": "Confirmez la d\u00e9claration d'autorisation.",
     "distro": "Entrez une adresse courriel de distribution valide.",
-    "dsEligible": "Cette organisation n'est pas admissible \u00e0 l'Analyse des domaines.",
+    "domainDupes": "Supprimez {n} domaine en double. | Supprimez {n} domaines en double.",
+    "domainErrors": "Corrigez {n} domaine au format invalide. | Corrigez {n} domaines au format invalide.",
     "email": "Entrez une adresse courriel valide.",
     "jobTitle": "Saisissez votre fonction.",
     "orgName": "Entrez le nom de l'organisation.",

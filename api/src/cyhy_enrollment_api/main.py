@@ -78,7 +78,7 @@ def create_enrollment(sub: EnrollmentSubmission, response: Response):
         if errors:
             return _problem(400, "Validation failed", [e.as_dict() for e in errors])
 
-        receipt = db.insert_enrollment(conn, sub, payload_sha256)
+        receipt = db.insert_enrollment(conn, sub, payload_sha256, asset_kinds)
     return EnrollmentReceipt(**receipt)
 
 

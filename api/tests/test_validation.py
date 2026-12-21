@@ -9,14 +9,14 @@ from cyhy_enrollment_api.validation import (
     duplicate_key,
     one_month_from,
     parse_assets,
-    parse_ds_entry,
+    parse_domain_entry,
     parse_vs_entry,
     parse_was_entry,
     validate_submission,
 )
 import pytest
 
-ASSET_KINDS = {"VS": "ip", "WAS": "url", "DS": "domain"}
+ASSET_KINDS = {"VS": "ip", "WAS": "url"}
 SECTOR_WATER = {"group_label": "Physical Infrastructure", "is_other": False}
 SECTOR_LIFELINE = {"group_label": "Lifeline Services", "is_other": False}
 SECTOR_OTHER = {"group_label": "Additional Options", "is_other": True}
@@ -173,13 +173,13 @@ class TestWasParser:
 
 class TestDsParser:
     def test_normalizes(self):
-        assert parse_ds_entry("Mail.Agency.GOV") == "mail.agency.gov"
+        assert parse_domain_entry("Mail.Agency.GOV") == "mail.agency.gov"
 
     def test_idn_punycode(self):
         # Shared verbatim with the client mirror -- keep in sync.
-        assert parse_ds_entry("mötorhead.net") == "xn--mtorhead-n4a.net"
-        assert parse_ds_entry("MÖTORHEAD.NET") == "xn--mtorhead-n4a.net"
-        assert parse_ds_entry("straße.de") == "xn--strae-oqa.de"
+        assert parse_domain_entry("mötorhead.net") == "xn--mtorhead-n4a.net"
+        assert parse_domain_entry("MÖTORHEAD.NET") == "xn--mtorhead-n4a.net"
+        assert parse_domain_entry("straße.de") == "xn--strae-oqa.de"
 
     @pytest.mark.parametrize(
         "bad",
@@ -195,7 +195,7 @@ class TestDsParser:
     )
     def test_rejects(self, bad):
         with pytest.raises(ValueError):
-            parse_ds_entry(bad)
+            parse_domain_entry(bad)
 
 
 def test_parse_assets_reports_lines():
@@ -247,31 +247,42 @@ class TestCrossField:
             payload(), sector=SECTOR_OTHER
         )
 
-    def test_ds_requires_vs_and_eligibility(self):
-        ds_only = payload(
+    def test_domain_assets_only_on_vs(self):
+        domain_set = {
+            "entryMethod": "manual",
+            "rawText": "agency.gov",
+            "entries": ["agency.gov"],
+        }
+        on_was = payload(
             services=[
                 {
-                    "service": "DS",
+                    "service": "WAS",
                     "scanStart": {"option": "right_away", "timezone": "UTC"},
                     "assets": {
                         "entryMethod": "manual",
-                        "rawText": "agency.gov",
-                        "entries": ["agency.gov"],
+                        "rawText": "https://a.org",
+                        "entries": ["https://a.org"],
                     },
+                    "domainAssets": domain_set,
                 }
             ]
         )
-        got = codes(ds_only)
-        assert "ds_requires_vs" in got
-        assert "ds_not_eligible" not in got  # LOCAL segment is eligible
-        private = payload(
-            organization={
-                **payload().organization.model_dump(by_alias=True),
-                "customerSegment": "PRIVATE",
-            }
+        assert "domain_assets_unsupported" in codes(on_was)
+        on_vs = payload(
+            services=[
+                {
+                    "service": "VS",
+                    "scanStart": {"option": "right_away", "timezone": "UTC"},
+                    "assets": {
+                        "entryMethod": "manual",
+                        "rawText": "8.8.8.0/24",
+                        "entries": ["8.8.8.0/24"],
+                    },
+                    "domainAssets": domain_set,
+                }
+            ]
         )
-        private = private.model_copy(update={"services": ds_only.services})
-        assert "ds_not_eligible" in codes(private)
+        assert "domain_assets_unsupported" not in codes(on_vs)
 
     def test_applies_to_unknown_service(self):
         bad = payload(
@@ -351,10 +362,16 @@ class TestAssetDuplicates:
         return svc
 
     def test_duplicate_domain_rejected_case_insensitively(self):
-        svc = self._svc("DS", "agency.gov\nAGENCY.GOV", ["agency.gov", "agency.gov"])
+        svc = self._svc("VS", "8.8.8.0/24", ["8.8.8.0/24"])
+        svc["domainAssets"] = {
+            "entryMethod": "manual",
+            "rawText": "agency.gov\nAGENCY.GOV",
+            "entries": ["agency.gov", "agency.gov"],
+        }
         errs = validate_submission(payload(services=[svc]), SECTOR_WATER, ASSET_KINDS)
         dups = [e for e in errs if e.code == "asset_duplicate"]
         assert dups and dups[0].line == 2
+        assert dups[0].path == "/services/0/domainAssets/rawText"
 
     def test_duplicate_url_via_percent_encoding_rejected(self):
         svc = self._svc(

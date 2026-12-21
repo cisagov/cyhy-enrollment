@@ -22,6 +22,9 @@ const selected = computed(() =>
 const bounds = scanDateBounds();
 const status = reactive<Record<string, AssetToken[]>>({});
 const advisories = reactive<Record<string, AssetWarning[]>>({});
+// Status-map key for VS's optional domain collection (second editor in
+// the same card; VS is the only service with one).
+const DOMAIN_KEY = "VS:domains";
 
 const errorsOf = (id: string) =>
   (status[id] ?? []).filter((t) => t.error !== undefined);
@@ -129,9 +132,6 @@ function useMyInfo(i: number) {
         <label class="usa-label" :for="`${uid}-assets-${s.id}`">
           {{ t(`options.services.${s.id}.assetLabel`) }}
           <abbr title="required" class="usa-hint usa-hint--required">*</abbr>
-          <InfoTooltip v-if="s.id === 'DS'">{{
-            t("tooltips.dsAssets")
-          }}</InfoTooltip>
         </label>
         <p class="usa-hint">{{ t(`options.services.${s.id}.assetHint`) }}</p>
         <AssetEditor
@@ -249,6 +249,77 @@ function useMyInfo(i: number) {
           }}
         </p>
       </div>
+
+      <template v-if="s.id === 'VS'">
+        <div class="usa-form-group">
+          <label class="usa-label" :for="`${uid}-domains-${s.id}`">
+            {{ t("options.services.VS.domainLabel") }}
+            <InfoTooltip>{{ t("tooltips.domainAssets") }}</InfoTooltip>
+          </label>
+          <p class="usa-hint">{{ t("options.services.VS.domainHint") }}</p>
+          <AssetEditor
+            v-model="draft.details[s.id].domainAssetsRaw"
+            kind="domain"
+            :placeholder="t('options.services.VS.domainHint')"
+            :aria-label="t('options.services.VS.domainLabel')"
+            @status="
+              (toks, warns) => {
+                status[DOMAIN_KEY] = toks;
+                advisories[DOMAIN_KEY] = warns;
+              }
+            "
+          />
+        </div>
+        <div aria-live="polite">
+          <p
+            v-if="
+              validCount(DOMAIN_KEY) > 0 &&
+              errorsOf(DOMAIN_KEY).length === 0 &&
+              blockingOf(DOMAIN_KEY) === 0
+            "
+            class="ok"
+          >
+            <UsaIcon icon="check_circle" />
+            {{
+              t(
+                "details.domainsOk",
+                { n: validCount(DOMAIN_KEY) },
+                validCount(DOMAIN_KEY),
+              )
+            }}
+          </p>
+          <p v-if="errorsOf(DOMAIN_KEY).length > 0" class="err-summary">
+            <UsaIcon icon="cancel" />
+            {{
+              t(
+                "details.errorCount",
+                { n: errorsOf(DOMAIN_KEY).length },
+                errorsOf(DOMAIN_KEY).length,
+              )
+            }}
+          </p>
+          <p v-if="blockingOf(DOMAIN_KEY, 'duplicate') > 0" class="err-summary">
+            <UsaIcon icon="cancel" />
+            {{
+              t(
+                "details.dupCount",
+                { n: blockingOf(DOMAIN_KEY, "duplicate") },
+                blockingOf(DOMAIN_KEY, "duplicate"),
+              )
+            }}
+          </p>
+          <p v-if="advisoryCount(DOMAIN_KEY) > 0" class="warn-summary">
+            <UsaIcon icon="warning" />
+            {{
+              t(
+                "details.advisories",
+                { n: advisoryCount(DOMAIN_KEY) },
+                advisoryCount(DOMAIN_KEY),
+              )
+            }}
+          </p>
+        </div>
+      </template>
 
       <fieldset class="usa-fieldset scan-start">
         <legend class="usa-legend">{{ t("details.scanLegend") }}</legend>

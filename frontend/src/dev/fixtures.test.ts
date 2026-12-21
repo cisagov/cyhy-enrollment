@@ -36,20 +36,21 @@ describe("fillValid", () => {
     }
   });
 
-  it("passes with all services selected (DS eligibility honored)", () => {
+  it("passes with all services selected, domains included", () => {
     for (let i = 0; i < 50; i++) {
       resetDraft();
-      fillValid({ services: ["VS", "WAS", "DS"] });
+      fillValid({ services: ["VS", "WAS"] });
       expect(allErrors()).toEqual([]);
-      expect(draft.selectedServices).toEqual(["VS", "WAS", "DS"]);
+      expect(draft.selectedServices).toEqual(["VS", "WAS"]);
+      expect(draft.details["VS"].domainAssetsRaw).not.toBe("");
     }
   });
 
   it("is advisory-clean: valid demo data must not trip warnings", () => {
-    const kinds = { VS: "ip", WAS: "url", DS: "domain" } as const;
+    const kinds = { VS: "ip", WAS: "url" } as const;
     for (let i = 0; i < 25; i++) {
       resetDraft();
-      fillValid({ services: ["VS", "WAS", "DS"] });
+      fillValid({ services: ["VS", "WAS"] });
       for (const [id, kind] of Object.entries(kinds))
         expect(
           analyzeAssets(
@@ -58,6 +59,13 @@ describe("fillValid", () => {
           ),
           `${id} advisories`,
         ).toEqual([]);
+      expect(
+        analyzeAssets(
+          "domain",
+          tokenizeAssets("domain", draft.details["VS"].domainAssetsRaw),
+        ),
+        "VS domain advisories",
+      ).toEqual([]);
     }
   });
 
@@ -72,32 +80,35 @@ describe("fillValid", () => {
 });
 
 describe("fillAssetErrors", () => {
-  it("selects all services and salts each with parse errors", () => {
+  it("selects all services and salts each field with parse errors", () => {
     fillAssetErrors();
-    expect(draft.selectedServices).toEqual(["VS", "WAS", "DS"]);
+    expect(draft.selectedServices).toEqual(["VS", "WAS"]);
     const vs = parseAssets("ip", draft.details["VS"].assetsRaw);
     expect(vs.errors.length).toBeGreaterThanOrEqual(5);
     expect(vs.entries.length).toBeGreaterThanOrEqual(2);
     const was = parseAssets("url", draft.details["WAS"].assetsRaw);
     expect(was.errors.length).toBe(4);
     expect(was.entries.length).toBe(3);
-    const ds = parseAssets("domain", draft.details["DS"].assetsRaw);
-    expect(ds.errors.length).toBe(2);
-    expect(ds.entries).toEqual(["example-utility.org", "example-utility.org"]);
+    const domains = parseAssets("domain", draft.details["VS"].domainAssetsRaw);
+    expect(domains.errors.length).toBe(2);
+    expect(domains.entries).toEqual([
+      "example-utility.org",
+      "example-utility.org",
+    ]);
   });
 
-  it("includes blocking duplicates for WAS (percent-encoded) and DS", () => {
+  it("includes blocking duplicates for WAS (percent-encoded) and domains", () => {
     fillAssetErrors();
-    for (const [id, kind] of [
-      ["WAS", "url"],
-      ["DS", "domain"],
-    ] as const) {
-      const dups = analyzeAssets(
-        kind,
-        tokenizeAssets(kind, draft.details[id].assetsRaw),
-      ).filter((w) => w.severity === "error");
-      expect(dups.length, `${id} duplicate errors`).toBe(1);
-    }
+    const wasDups = analyzeAssets(
+      "url",
+      tokenizeAssets("url", draft.details["WAS"].assetsRaw),
+    ).filter((w) => w.severity === "error");
+    expect(wasDups.length, "WAS duplicate errors").toBe(1);
+    const domainDups = analyzeAssets(
+      "domain",
+      tokenizeAssets("domain", draft.details["VS"].domainAssetsRaw),
+    ).filter((w) => w.severity === "error");
+    expect(domainDups.length, "domain duplicate errors").toBe(1);
   });
 
   it("includes a blocking IP duplicate and containment", () => {
@@ -133,7 +144,7 @@ describe("fillAssetWarnings", () => {
   it("passes every validator (advisories are non-blocking) yet warns everywhere", () => {
     fillAssetWarnings();
     expect(allErrors()).toEqual([]);
-    const kinds = { VS: "ip", WAS: "url", DS: "domain" } as const;
+    const kinds = { VS: "ip", WAS: "url" } as const;
     for (const [id, kind] of Object.entries(kinds)) {
       const warns = analyzeAssets(
         kind,
@@ -141,6 +152,14 @@ describe("fillAssetWarnings", () => {
       );
       expect(warns.length, `${id} should have advisories`).toBeGreaterThan(0);
     }
+    const domainWarns = analyzeAssets(
+      "domain",
+      tokenizeAssets("domain", draft.details["VS"].domainAssetsRaw),
+    );
+    expect(
+      domainWarns.length,
+      "domains should have advisories",
+    ).toBeGreaterThan(0);
     const vs = analyzeAssets(
       "ip",
       tokenizeAssets("ip", draft.details["VS"].assetsRaw),

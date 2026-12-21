@@ -39,14 +39,7 @@
         "entryMethod": "manual",
         "rawText": "8.8.8.0/24, 1.1.1.1"
       },
-      "scanStart": {
-        "option": "right_away",
-        "timezone": "America/Chicago"
-      },
-      "service": "VS"
-    },
-    {
-      "assets": {
+      "domainAssets": {
         "entries": [
           "example.org"
         ],
@@ -57,7 +50,7 @@
         "option": "right_away",
         "timezone": "America/Chicago"
       },
-      "service": "DS"
+      "service": "VS"
     }
   ],
   "signature": {

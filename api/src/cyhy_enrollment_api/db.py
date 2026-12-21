@@ -53,9 +53,17 @@ def find_by_idempotency_key(
 
 
 def insert_enrollment(
-    conn: psycopg.Connection, sub: EnrollmentSubmission, payload_sha256: str
+    conn: psycopg.Connection,
+    sub: EnrollmentSubmission,
+    payload_sha256: str,
+    service_asset_kinds: dict[str, str],
 ) -> dict:
-    """Insert the full enrollment graph; returns the receipt row."""
+    """Insert the full enrollment graph; returns the receipt row.
+
+    `service_asset_kinds` maps service id -> the primary asset set's
+    kind (from the service lookup); VS's optional domain set is always
+    kind "domain".
+    """
     org = sub.organization
     with conn.transaction():
         receipt = conn.execute(
@@ -120,13 +128,16 @@ def insert_enrollment(
 
         selected = {s.service for s in sub.services}
         for svc in sub.services:
+            domain = svc.domain_assets
             conn.execute(
                 """
                 INSERT INTO enrollment.enrollment_service (
                     enrollment_id, service_id, scan_start_option,
                     scan_start_date, scan_timezone,
-                    asset_entry_method, asset_source_file_name, asset_raw_text
-                ) VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
+                    asset_entry_method, asset_source_file_name, asset_raw_text,
+                    domain_entry_method, domain_source_file_name,
+                    domain_raw_text
+                ) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
                 """,
                 (
                     eid,
@@ -137,20 +148,28 @@ def insert_enrollment(
                     svc.assets.entry_method,
                     svc.assets.source_file_name,
                     svc.assets.raw_text,
+                    domain.entry_method if domain else None,
+                    domain.source_file_name if domain else None,
+                    domain.raw_text if domain else None,
                 ),
             )
-            raw_lines = split_raw(svc.assets.raw_text)
-            for pos, (raw, value) in enumerate(
-                zip(raw_lines, svc.assets.entries, strict=True), start=1
-            ):
-                conn.execute(
-                    """
-                    INSERT INTO enrollment.asset (
-                        enrollment_id, service_id, position, value_raw, value
-                    ) VALUES (%s,%s,%s,%s,%s)
-                    """,
-                    (eid, svc.service, pos, raw, value),
-                )
+            asset_sets = [(service_asset_kinds[svc.service], svc.assets)]
+            if domain is not None:
+                asset_sets.append(("domain", domain))
+            for kind, assets in asset_sets:
+                raw_lines = split_raw(assets.raw_text)
+                for pos, (raw, value) in enumerate(
+                    zip(raw_lines, assets.entries, strict=True), start=1
+                ):
+                    conn.execute(
+                        """
+                        INSERT INTO enrollment.asset (
+                            enrollment_id, service_id, kind, position,
+                            value_raw, value
+                        ) VALUES (%s,%s,%s,%s,%s,%s)
+                        """,
+                        (eid, svc.service, kind, pos, raw, value),
+                    )
 
         def expand(applies_to: Sequence[str]) -> set[str]:
             return set(selected) if "all" in applies_to else set(applies_to)

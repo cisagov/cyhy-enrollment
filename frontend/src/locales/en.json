@@ -51,6 +51,7 @@
     "distroHint": "Reports are delivered to a single address; we recommend a distribution list. This address applies to all selected services.",
     "distroPlaceholder": "reports{'@'}organization.org",
     "distroTitle": "Report distribution",
+    "domainsOk": "{n} domain verified. | {n} domains verified.",
     "dupCount": "{n} duplicate entry | {n} duplicate entries",
     "errorCount": "{n} format error | {n} format errors",
     "jobTitle": "Job title",
@@ -172,16 +173,12 @@
       "TRIBAL": "Tribal Government"
     },
     "services": {
-      "DS": {
-        "assetHint": "Bare domains without http(s)://, e.g. agency.gov -- one per line.",
-        "assetLabel": "Public domains",
-        "description": "DNS enumeration and scanning of your public domains. Requires Vulnerability Scanning; available to eligible organizations.",
-        "label": "Domain Scanning"
-      },
       "VS": {
         "assetHint": "CIDR (198.51.100.0/24, 2600:1f18::/32), range (198.51.100.1-198.51.100.200), or single IP -- one per line or comma-separated.",
         "assetLabel": "Public-facing networks (IPv4 or IPv6)",
-        "description": "Recurring scans of your public-facing networks for known vulnerabilities.",
+        "description": "Recurring scans of your public-facing networks for known vulnerabilities, with DNS enumeration and scanning of the public domains you list.",
+        "domainHint": "Bare domains without http(s)://, e.g. agency.gov -- one per line or comma-separated.",
+        "domainLabel": "Public domains (optional)",
         "label": "Vulnerability Scanning"
       },
       "WAS": {
@@ -222,6 +219,7 @@
   },
   "review": {
     "clear": "Clear signature",
+    "domainCount": "{n} domain | {n} domains",
     "drawn": "Drawn",
     "entryCount": "{n} entry | {n} entries",
     "fullLegalName": "Full legal name",
@@ -229,6 +227,7 @@
     "rows": {
       "assets": "Assets",
       "distro": "Distribution email",
+      "domains": "Domains",
       "email": "Email",
       "employees": "Employees",
       "hq": "HQ address",
@@ -255,9 +254,7 @@
     "warning": "Review carefully: changes cannot be made here after submission. To change a submitted enrollment, contact CyHy support."
   },
   "servicesPage": {
-    "dsHidden": "Domain Scanning is shown only to eligible organizations (based on sector and customer segment).",
     "intro": "CISA recommends enrolling in all scanning services your organization is eligible for. Select at least one.",
-    "new": "NEW",
     "title": "Service selection"
   },
   "start": {
@@ -299,7 +296,7 @@
     "label": "Test site notice"
   },
   "tooltips": {
-    "dsAssets": "Enter the public-facing domains you are requesting and authorizing CISA to use for DNS enumeration and vulnerability scanning. Do not include https:// or any other protocol.",
+    "domainAssets": "Enter the public-facing domains you are requesting and authorizing CISA to use for DNS enumeration and vulnerability scanning. Do not include https:// or any other protocol.",
     "hq": "These details let CISA verify your organization and align services to the right sector. Your organization\u2019s headquarters must be located in the United States. International organizations should contact {email} to discuss what assistance may be available.",
     "sector": "Sectors group organizations with similar missions so CISA can apply the right service configurations. For definitions and help mapping your organization, see the {link}.",
     "sectorLink": "CISA Critical Infrastructure Sectors page"
@@ -313,7 +310,8 @@
     "assetsRequired": "{service}: enter at least one asset.",
     "attestation": "Confirm the authorization statement.",
     "distro": "Enter a valid distribution email address.",
-    "dsEligible": "This organization is not eligible for Domain Scanning.",
+    "domainDupes": "Remove {n} duplicate domain entry. | Remove {n} duplicate domain entries.",
+    "domainErrors": "Fix {n} domain entry with a format problem. | Fix {n} domain entries with format problems.",
     "email": "Enter a valid email address.",
     "jobTitle": "Enter your job title.",
     "orgName": "Enter the organization name.",
