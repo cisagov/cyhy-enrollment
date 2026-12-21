@@ -116,6 +116,32 @@ const STORAGE_KEY = "cyhy-enrollment-draft";
 const STORAGE_VERSION = 2;
 let boundStorage: Storage | null = null;
 
+// Defaults win for keys a stored draft lacks: a draft saved before a
+// field existed must hydrate into today's shape without undefined holes
+// (a shape change that missed its STORAGE_VERSION bump once blanked the
+// whole form when validators walked a hole). Arrays and scalars come
+// from the stored draft wholesale.
+function mergeOntoDefaults(def: unknown, saved: unknown): unknown {
+  if (Array.isArray(def) || Array.isArray(saved)) return saved;
+  if (
+    def !== null &&
+    saved !== null &&
+    typeof def === "object" &&
+    typeof saved === "object"
+  ) {
+    const out: Record<string, unknown> = {
+      ...(def as Record<string, unknown>),
+    };
+    for (const [k, v] of Object.entries(saved))
+      out[k] =
+        k in (def as object)
+          ? mergeOntoDefaults((def as Record<string, unknown>)[k], v)
+          : v;
+    return out;
+  }
+  return saved;
+}
+
 /** Hydrate the draft from storage and keep storage in sync. Call once. */
 export function bindDraftStorage(storage: Storage) {
   boundStorage = storage;
@@ -123,10 +149,19 @@ export function bindDraftStorage(storage: Storage) {
   if (saved) {
     try {
       const data = JSON.parse(saved);
-      if (data.v === STORAGE_VERSION)
+      if (data.v === STORAGE_VERSION) {
+        const fresh = JSON.parse(defaultDraft);
         for (const key of Object.keys(draft) as Array<keyof typeof draft>)
           if (key in data.draft)
-            (draft as Record<string, unknown>)[key] = data.draft[key];
+            (draft as Record<string, unknown>)[key] = mergeOntoDefaults(
+              fresh[key],
+              data.draft[key],
+            );
+        // Per-service detail objects live under dynamic keys the default
+        // draft cannot carry; normalize each against the detail defaults.
+        for (const [id, d] of Object.entries(draft.details))
+          draft.details[id as ServiceId] = { ...emptyDetail(), ...d };
+      }
     } catch {
       // Unreadable blob: discard silently; the empty form is the fallback.
     }
