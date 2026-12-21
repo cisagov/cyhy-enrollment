@@ -58,7 +58,7 @@ after submission.
 | `name`                     | Required (wireframe label: "Organization Name")                                                                                                                                                                                                                                 |
 | `website`                  | Required, URL (`https://` placeholder in wireframe)                                                                                                                                                                                                                             |
 | `employee_size`            | Required, single select; option list unconfirmed                                                                                                                                                                                                                                |
-| `customer_segment`         | Required, single select; option list unconfirmed. Likely an input to the Domain Scanning eligibility rule                                                                                                                                                                       |
+| `customer_segment`         | Required, single select; option list unconfirmed                                                                                                                                                                                                                                |
 | HQ address                 | `address_line1` (req), `address_line2` (shown required in wireframe -- presumed error, treat as optional), `city` (req), `county` (req, free text), `state_territory` (req, select), `zip_postal` (req, masked), `country` (req; wireframe prefills "United States of America") |
 | `sector`                   | Single critical-infrastructure sector/subsector selection, **or** `other`                                                                                                                                                                                                       |
 | `sector_other_description` | Free text; required iff `sector = other`; feeds intake review for final sector assignment                                                                                                                                                                                       |
@@ -92,13 +92,17 @@ and are locked to the attestation ("cannot be changed after status
 confirmation; to request updates, contact the VS team"). In the MVP they
 are form fields; the attestation still binds to them.
 
-### Service selections (1-3 per enrollment) ###
+### Service selections (1-2 per enrollment) ###
 
-| Service                           | Rule                                                                                                                                                  |
-| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `VS` -- Vulnerability Scanning    | Selectable by all                                                                                                                                     |
-| `WAS` -- Web Application Scanning | Selectable by all                                                                                                                                     |
-| `DS` -- Domain Scanning           | Only when the organization meets the eligibility rule (lifeline-sector / customer-segment based -- exact rule unconfirmed); requires VS also selected |
+| Service                           | Rule              |
+| --------------------------------- | ----------------- |
+| `VS` -- Vulnerability Scanning    | Selectable by all |
+| `WAS` -- Web Application Scanning | Selectable by all |
+
+Domain scanning is part of VS (team decision, issue #3): the VS card
+collects an optional list of public domains alongside the required IP
+list, under the same scan start. The former DS service and its
+eligibility rule are gone; everyone may list domains.
 
 At least one service required. Everything in Service Details below is
 captured **per applicable service** via an "applies to" assignment that may
@@ -152,27 +156,30 @@ Passwords themselves are never stored in the enrollment data.
 | `normalized_assets`  | Parsed, validated entries                                                                     |
 | Per-entry validation | Line-level status and error message; submission blocked while unresolved format errors remain |
 
-Asset types are strictly per service and must not be mixed. Formats per
-the wireframes (slide 13/15 asset cards):
+Asset types are strictly per asset set and must not be mixed. VS
+carries two sets (required IPs, optional domains); WAS carries one.
+Formats per the wireframes (slide 13/15 asset cards):
 
-- **VS** ("Public Facing Networks"): **IPv4 and IPv6** (deliberate
+- **VS IPs** ("Public Facing Networks"): **IPv4 and IPv6** (deliberate
   extension -- the wireframe says IPv4 only), three accepted
   formats -- CIDR (`198.51.100.0/24`), IP range
   (`198.51.100.1-198.51.100.200`), single IP (`198.51.100.1`). Entries
   separated by comma or line break.
+- **VS domains** ("Public Domains", optional): bare domains, **no scheme
+  or protocol prefix** (`agency.gov`, `mail.agency.gov`), one per line.
+  Tooltip frames entry as authorizing CISA "to perform DNS IP
+  enumeration and vulnerability scans." Internationalized domains
+  accepted and stored as lowercase punycode ASCII (deliberate extension
+  beyond the wireframes, like IPv6).
 - **WAS** ("Public Web Applications"): full URLs **including scheme**
   (`https://portal.agency.gov`), one per line; no embedded credentials.
   Internationalized hostnames accepted and stored as lowercase punycode
   ASCII (IDNA 2008/UTS-46), the wire form scanners use.
-- **DS** ("Public Domains"): bare domains, **no scheme or protocol prefix**
-  (`agency.gov`, `mail.agency.gov`), one per line. Tooltip frames entry as
-  authorizing CISA "to perform DNS IP enumeration and vulnerability scans."
-  Internationalized domains accepted and stored as lowercase punycode
-  ASCII (deliberate extension beyond the wireframes, like IPv6).
 
-WAS and DS cards carry an ownership assertion in their instructions ("all
-listed targets must be owned by your organization... authority to modify")
--- part of what the final attestation covers.
+The WAS card and the VS domain field carry an ownership assertion in
+their instructions ("all listed targets must be owned by your
+organization... authority to modify") -- part of what the final
+attestation covers.
 
 Asset count limits vary by organization profile (limits unconfirmed).
 File import (deferred) is a frontend convenience: the browser parses the
@@ -194,11 +201,12 @@ operational behavior unconfirmed; data capture is unaffected).
 ## Validation summary (server-side, authoritative) ##
 
 - Email format on all email fields; phone validation on POC phones.
-- VS assets: IPv4 CIDR, dash range, or single address. WAS assets: URL with
-  scheme. DS assets: domain syntax, reject scheme prefixes.
+- VS IP assets: IPv4/IPv6 CIDR, dash range, or single address. VS domain
+  assets (optional set): domain syntax, reject scheme prefixes. WAS
+  assets: URL with scheme.
 - Enforce caps: ≤3 technical POCs, one distribution email per service,
   asset limits by org profile (once confirmed).
-- `applies_to` values must be a subset of selected services; DS requires VS.
+- `applies_to` values must be a subset of selected services.
 - Date window on `start_date`.
 - Attestation checkbox and a complete signature required for submission.
 - All fields are untrusted input to whatever consumes the database:
@@ -217,8 +225,8 @@ operational behavior unconfirmed; data capture is unaffected).
    wireframe -- which is right?
 1. Whether distribution-email/password-delivery assignments are CyHy-wide
    or per-service.
-1. Domain Scanning eligibility rule, exact definition (sector- and/or
-   customer-segment-based).
+1. Domain Scanning eligibility rule: resolved (issue #3) -- domain
+   scanning merged into VS, no eligibility gate.
 1. Asset limits by organization profile.
 1. Required columns and max size for client-side file import (wireframe:
     CSV/.txt, size "XXMB").
@@ -251,11 +259,10 @@ migrations.
 1. Technical POC `job_title`: kept, optional.
 1. Distribution email: per-service (junction table). Password delivery:
    one preference per enrollment (the wireframe card has no applies-to).
-1. DS eligibility: sector in the Lifeline Services group OR
-   customer_segment in {FEDERAL, STATE, LOCAL, TRIBAL, TERRITORIAL};
-   implemented as an API-side rule function.
-1. Asset limits: flat soft cap of 1,000 entries per service, configurable
-   constant, no per-profile variation yet.
+1. DS eligibility: resolved -- domain scanning merged into VS with no
+   eligibility gate (issue #3); the assumption is retired.
+1. Asset limits: flat soft cap of 1,000 entries per asset set,
+   configurable constant, no per-profile variation yet.
 1. File import: CSV/.txt, one entry per line / single column, 5 MB
     client-side cap (deferred feature regardless).
 1. Sector "Other" review: downstream's concern; we capture the free text.

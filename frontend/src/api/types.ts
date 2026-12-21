@@ -21,11 +21,10 @@ export interface paths {
          *     1. `attestation.confirmed` must be true.
          *     2. `organization.sectorOtherDescription` is required iff
          *        `organization.sector` is `other`, and must be absent otherwise.
-         *     3. `services[].service` values must be unique. `DS` requires `VS`
-         *        also present. `DS` is allowed only when the organization is
-         *        eligible: sector in the Lifeline Services group OR
-         *        customerSegment in {FEDERAL, STATE, LOCAL, TRIBAL, TERRITORIAL}
-         *        (working assumption #8).
+         *     3. `services[].service` values must be unique. `domainAssets`
+         *        is allowed only on `VS` (`domain_assets_unsupported`): domain
+         *        scanning is part of Vulnerability Scanning (one service, one
+         *        scan start), collected as an optional second asset set.
          *     4. Every `appliesTo` value must reference a submitted service.
          *        `all` expands to all submitted services.
          *     5. Technical POCs: 1 to 3. Each POC applies to at least one
@@ -36,38 +35,41 @@ export interface paths {
          *     7. Scan start `date` is required iff `option` is `specific_date`,
          *        must be today or later and at most 1 month from today, judged
          *        in the submitted `timezone` (IANA name) at validation time.
-         *     8. Asset entries per service: 1 to 1000 (working assumption #9).
-         *        `entries` must equal the result of parsing `rawText`; the
-         *        server re-parses `rawText` and rejects on any line error or
-         *        mismatch. Formats per service:
-         *        - VS (`ip`): each entry is an IPv4 or IPv6 CIDR
+         *     8. Asset entries per asset set: 1 to 1000 (working assumption
+         *        #9). `entries` must equal the result of parsing `rawText`;
+         *        the server re-parses `rawText` and rejects on any line error
+         *        or mismatch. The rules apply to each asset set a service
+         *        carries: `assets` always, plus VS's optional `domainAssets`.
+         *        Formats per set:
+         *        - VS `assets` (`ip`): each entry is an IPv4 or IPv6 CIDR
          *          (`198.51.100.0/24`, `2600:1f18::/32`), range
          *          (`198.51.100.1-198.51.100.200`, start <= end, same IP
          *          version), or a single address. Non-global and multicast
          *          address space is rejected (working assumption: targets must
          *          be public-facing; authoritative check is Python ipaddress
          *          `is_global and not is_multicast`).
-         *        - WAS (`url`): absolute URL, scheme http or https, host is a
-         *          valid DNS name (not an IP literal), no embedded
+         *        - VS `domainAssets` (`domain`): bare DNS name, at least two
+         *          labels, no scheme, path, port, or whitespace.
+         *          Internationalized domains accepted.
+         *        - WAS `assets` (`url`): absolute URL, scheme http or https,
+         *          host is a valid DNS name (not an IP literal), no embedded
          *          credentials. Internationalized hostnames accepted.
-         *        - DS (`domain`): bare DNS name, at least two labels, no
-         *          scheme, path, port, or whitespace. Internationalized
-         *          domains accepted.
          *        Normalization stored in `entries`: CIDR in canonical network
          *        form, single IPs as `/32` (`/128` for IPv6, RFC 5952
          *        compressed), URL schemes lowercased, and URL hosts and bare
          *        domains stored as lowercase punycode ASCII (IDNA 2008 /
          *        UTS-46 -- e.g. motorhead-with-umlaut becomes
          *        xn--mtorhead-n4a.net), which is the wire form scanners use.
-         *     9. Entries must be unique after normalization for every service
-         *        (`asset_duplicate`). URLs are compared with percent-encoding
-         *        normalized (unreserved escapes decoded, remaining escapes
-         *        uppercased) and an empty path equal to `/`; the stored entry
-         *        keeps the submitter's encoding. VS entries must not share
-         *        address space: an entry lying entirely within another is
-         *        rejected (`asset_contained`) and partial overlap is rejected
-         *        (`asset_overlap`) -- entries arrive in the canonical
-         *        non-overlapping form the scanning backend normalizes to.
+         *     9. Entries must be unique after normalization within each asset
+         *        set (`asset_duplicate`). URLs are compared with
+         *        percent-encoding normalized (unreserved escapes decoded,
+         *        remaining escapes uppercased) and an empty path equal to `/`;
+         *        the stored entry keeps the submitter's encoding. VS IP
+         *        entries must not share address space: an entry lying entirely
+         *        within another is rejected (`asset_contained`) and partial
+         *        overlap is rejected (`asset_overlap`) -- entries arrive in
+         *        the canonical non-overlapping form the scanning backend
+         *        normalizes to.
          *     10. Whole payload at most 1 MiB; `signature.drawnData` at most
          *         256 KiB.
          *
@@ -177,7 +179,7 @@ export interface components {
         };
         ServiceRequest: {
             /** @enum {string} */
-            service: "VS" | "WAS" | "DS";
+            service: "VS" | "WAS";
             scanStart: {
                 /** @enum {string} */
                 option: "right_away" | "specific_date";
@@ -189,16 +191,19 @@ export interface components {
                 /** @description IANA timezone name, e.g. America/New_York. */
                 timezone: string;
             };
-            assets: {
-                /** @enum {string} */
-                entryMethod: "manual" | "file_import";
-                /** @description Set iff entryMethod is file_import. */
-                sourceFileName?: string;
-                /** @description Asset list exactly as entered (comma or newline separated). */
-                rawText: string;
-                /** @description Normalized entries; must match the server's parse of rawText (cross-field rule 8). */
-                entries: string[];
-            };
+            assets: components["schemas"]["AssetSet"];
+            /** @description VS only (cross-field rule 3), optional: the public domains collected alongside the IP list, scanned under the same start date. Domain scanning is part of Vulnerability Scanning; there is no separate service. */
+            domainAssets?: components["schemas"]["AssetSet"];
+        };
+        AssetSet: {
+            /** @enum {string} */
+            entryMethod: "manual" | "file_import";
+            /** @description Set iff entryMethod is file_import. */
+            sourceFileName?: string;
+            /** @description Asset list exactly as entered (comma or newline separated). */
+            rawText: string;
+            /** @description Normalized entries; must match the server's parse of rawText (cross-field rule 8). */
+            entries: string[];
         };
         TechnicalPoc: {
             firstName: string;
@@ -216,7 +221,7 @@ export interface components {
             appliesTo: components["schemas"]["AppliesTo"];
         };
         /** @description "all" expands to every submitted service and must then be the only element. Every named service must be in the submission (cross-field rule 4). */
-        AppliesTo: ("all" | "VS" | "WAS" | "DS")[];
+        AppliesTo: ("all" | "VS" | "WAS")[];
         Signature: {
             /** @enum {string} */
             method: "typed" | "drawn";
@@ -251,7 +256,7 @@ export interface components {
             errors: {
                 /** @description JSON Pointer to the failing field, e.g. /services/0/assets/entries/12. */
                 path: string;
-                /** @description Stable machine code, e.g. asset_format_invalid, ds_not_eligible, applies_to_unknown_service. */
+                /** @description Stable machine code, e.g. asset_format_invalid, asset_overlap, applies_to_unknown_service. */
                 code: string;
                 message: string;
                 /** @description 1-based line within rawText for per-entry asset errors. */

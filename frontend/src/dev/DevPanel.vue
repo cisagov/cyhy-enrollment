@@ -42,12 +42,6 @@ function review() {
     </button>
     <div v-if="open" class="dev-panel__body">
       <button type="button" @click="fillValid()">Fill valid</button>
-      <button
-        type="button"
-        @click="fillValid({ services: ['VS', 'WAS', 'DS'] })"
-      >
-        Fill valid (all services)
-      </button>
       <button type="button" @click="fillAssetErrors()">
         Fill asset errors
       </button>

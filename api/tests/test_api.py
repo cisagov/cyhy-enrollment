@@ -60,12 +60,12 @@ def body(key: str) -> dict:
                 },
             },
             {
-                "service": "DS",
+                "service": "WAS",
                 "scanStart": {"option": "right_away", "timezone": "America/Chicago"},
                 "assets": {
                     "entryMethod": "manual",
-                    "rawText": "Example.org",
-                    "entries": ["example.org"],
+                    "rawText": "https://portal.example.org",
+                    "entries": ["https://portal.example.org"],
                 },
             },
         ],

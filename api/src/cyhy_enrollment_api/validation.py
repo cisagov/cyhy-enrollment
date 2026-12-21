@@ -20,10 +20,6 @@ import idna
 
 from .models import EnrollmentSubmission
 
-# Working assumption #8: DS eligibility.
-LIFELINE_GROUP = "Lifeline Services"
-DS_ELIGIBLE_SEGMENTS = {"FEDERAL", "STATE", "LOCAL", "TRIBAL", "TERRITORIAL"}
-
 # The leading length lookahead (253 max) bounds the nested-quantifier
 # backtracking DUO138 worries about.
 _DOMAIN_RE = re.compile(  # noqa: DUO138
@@ -209,8 +205,8 @@ def parse_was_entry(entry: str) -> str:
     return f"{parts.scheme.lower()}://{netloc}{rest.geturl()}"
 
 
-def parse_ds_entry(entry: str) -> str:
-    """Normalize one DS entry (bare domain, no scheme/path/port)."""
+def parse_domain_entry(entry: str) -> str:
+    """Normalize one bare-domain entry (no scheme/path/port)."""
     if "://" in entry or entry.lower().startswith("http"):
         raise ValueError("enter the bare domain without http(s)://")
     if "/" in entry or ":" in entry or any(c.isspace() for c in entry):
@@ -224,7 +220,11 @@ def parse_ds_entry(entry: str) -> str:
     return ascii_domain
 
 
-_PARSERS = {"ip": parse_vs_entry, "url": parse_was_entry, "domain": parse_ds_entry}
+_PARSERS = {
+    "ip": parse_vs_entry,
+    "url": parse_was_entry,
+    "domain": parse_domain_entry,
+}
 
 
 def parse_assets(
@@ -320,7 +320,7 @@ def validate_submission(
                 )
             )
 
-    # Rule 3: unique services; DS requires VS and eligibility.
+    # Rule 3: unique services; domainAssets only rides on VS.
     selected: set[str] = set()
     for i, svc in enumerate(sub.services):
         if svc.service in selected:
@@ -332,24 +332,12 @@ def validate_submission(
                 )
             )
         selected.add(svc.service)
-    if "DS" in selected:
-        if "VS" not in selected:
+        if svc.domain_assets is not None and svc.service != "VS":
             errors.append(
                 FieldError(
-                    "/services",
-                    "ds_requires_vs",
-                    "Domain Scanning requires Vulnerability Scanning",
-                )
-            )
-        lifeline = (
-            sector_row is not None and sector_row["group_label"] == LIFELINE_GROUP
-        )
-        if not (lifeline or org.customer_segment in DS_ELIGIBLE_SEGMENTS):
-            errors.append(
-                FieldError(
-                    "/services",
-                    "ds_not_eligible",
-                    "organization is not eligible for Domain Scanning",
+                    f"/services/{i}/domainAssets",
+                    "domain_assets_unsupported",
+                    "domainAssets is only allowed for Vulnerability Scanning",
                 )
             )
 
@@ -422,89 +410,110 @@ def validate_submission(
                         )
                     )
 
-        kind = service_asset_kinds[svc.service]
-        parsed, line_errors = parse_assets(kind, svc.assets.raw_text)
-        for lineno, msg in line_errors:
-            errors.append(
-                FieldError(
-                    f"/services/{i}/assets/rawText",
-                    "asset_format_invalid",
-                    msg,
-                    line=lineno,
-                )
+        # Rules 8-9 apply per asset set: the service's primary set
+        # always, plus VS's optional domain set (validated as kind
+        # "domain" regardless of the lookup, which describes the
+        # primary set only).
+        asset_sets = [
+            (f"/services/{i}/assets", service_asset_kinds[svc.service], svc.assets)
+        ]
+        if svc.domain_assets is not None and svc.service == "VS":
+            asset_sets.append(
+                (f"/services/{i}/domainAssets", "domain", svc.domain_assets)
             )
-        if not line_errors and parsed != svc.assets.entries:
-            errors.append(
-                FieldError(
-                    f"/services/{i}/assets/entries",
-                    "asset_entries_mismatch",
-                    "entries do not match the parsed rawText",
-                )
-            )
-        # Rule 9: entries must be unique after normalization for every
-        # kind (asset_duplicate), and VS entries must not share address
-        # space: full containment is asset_contained, partial overlap is
-        # asset_overlap. Entries must arrive in the canonical
-        # non-overlapping form the scanning backend normalizes to. Only
-        # when everything parsed: otherwise entry positions do not line
-        # up with token numbers and the format errors come first.
-        if not line_errors:
-            first_seen: dict[str, int] = {}
-            distinct: list[tuple[int, str]] = []
-            for lineno, value in enumerate(parsed, start=1):
-                key = duplicate_key(kind, value)
-                if key in first_seen:
-                    errors.append(
-                        FieldError(
-                            f"/services/{i}/assets/rawText",
-                            "asset_duplicate",
-                            f"duplicate of entry {first_seen[key]}",
-                            line=lineno,
-                        )
+        for base, kind, assets in asset_sets:
+            parsed, line_errors = parse_assets(kind, assets.raw_text)
+            for lineno, msg in line_errors:
+                errors.append(
+                    FieldError(
+                        f"{base}/rawText",
+                        "asset_format_invalid",
+                        msg,
+                        line=lineno,
                     )
-                else:
-                    first_seen[key] = lineno
-                    distinct.append((lineno, value))
-            if kind == "ip":
-                # Sorted by (version, start, end desc): a container
-                # precedes its contents regardless of input order; an
-                # entry ending inside the furthest-reaching earlier
-                # interval of its version is fully contained.
-                ordered = sorted(
-                    ((_ip_interval(v), ln, v) for ln, v in distinct),
-                    key=lambda t: (t[0][0], t[0][1], -t[0][2]),
                 )
-                active: tuple[tuple[int, int, int], int, str] | None = None
-                for iv, ln, v in ordered:
-                    if (
-                        active is not None
-                        and iv[0] == active[0][0]
-                        and iv[1] <= active[0][2]
-                    ):
-                        contained = iv[2] <= active[0][2]
+            if not line_errors and parsed != assets.entries:
+                errors.append(
+                    FieldError(
+                        f"{base}/entries",
+                        "asset_entries_mismatch",
+                        "entries do not match the parsed rawText",
+                    )
+                )
+            # Rule 9: entries must be unique after normalization within
+            # each asset set (asset_duplicate), and VS IP entries must
+            # not share address space: full containment is
+            # asset_contained, partial overlap is asset_overlap.
+            # Entries must arrive in the canonical non-overlapping form
+            # the scanning backend normalizes to. Only when everything
+            # parsed: otherwise entry positions do not line up with
+            # token numbers and the format errors come first.
+            if not line_errors:
+                first_seen: dict[str, int] = {}
+                distinct: list[tuple[int, str]] = []
+                for lineno, value in enumerate(parsed, start=1):
+                    key = duplicate_key(kind, value)
+                    if key in first_seen:
                         errors.append(
                             FieldError(
-                                f"/services/{i}/assets/rawText",
-                                "asset_contained" if contained else "asset_overlap",
-                                (
-                                    f"contained within {active[2]}"
-                                    if contained
-                                    else f"overlaps {active[2]}"
-                                )
-                                + f" (entry {active[1]})",
-                                line=ln,
+                                f"{base}/rawText",
+                                "asset_duplicate",
+                                f"duplicate of entry {first_seen[key]}",
+                                line=lineno,
                             )
                         )
-                    if active is None or iv[0] != active[0][0] or iv[2] > active[0][2]:
-                        active = (iv, ln, v)
-        if svc.assets.entry_method == "manual" and svc.assets.source_file_name:
-            errors.append(
-                FieldError(
-                    f"/services/{i}/assets/sourceFileName",
-                    "source_file_unexpected",
-                    "sourceFileName is only allowed with file_import",
+                    else:
+                        first_seen[key] = lineno
+                        distinct.append((lineno, value))
+                if kind == "ip":
+                    # Sorted by (version, start, end desc): a container
+                    # precedes its contents regardless of input order;
+                    # an entry ending inside the furthest-reaching
+                    # earlier interval of its version is fully
+                    # contained.
+                    ordered = sorted(
+                        ((_ip_interval(v), ln, v) for ln, v in distinct),
+                        key=lambda t: (t[0][0], t[0][1], -t[0][2]),
+                    )
+                    active: tuple[tuple[int, int, int], int, str] | None = None
+                    for iv, ln, v in ordered:
+                        if (
+                            active is not None
+                            and iv[0] == active[0][0]
+                            and iv[1] <= active[0][2]
+                        ):
+                            contained = iv[2] <= active[0][2]
+                            errors.append(
+                                FieldError(
+                                    f"{base}/rawText",
+                                    (
+                                        "asset_contained"
+                                        if contained
+                                        else "asset_overlap"
+                                    ),
+                                    (
+                                        f"contained within {active[2]}"
+                                        if contained
+                                        else f"overlaps {active[2]}"
+                                    )
+                                    + f" (entry {active[1]})",
+                                    line=ln,
+                                )
+                            )
+                        if (
+                            active is None
+                            or iv[0] != active[0][0]
+                            or iv[2] > active[0][2]
+                        ):
+                            active = (iv, ln, v)
+            if assets.entry_method == "manual" and assets.source_file_name:
+                errors.append(
+                    FieldError(
+                        f"{base}/sourceFileName",
+                        "source_file_unexpected",
+                        "sourceFileName is only allowed with file_import",
+                    )
                 )
-            )
 
     # Signature typed-XOR-drawn (schema oneOf, mirrored here for defense).
     sig = sub.signature

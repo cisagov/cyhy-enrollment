@@ -2,7 +2,7 @@
 // validate slices of it. buildSubmission() maps the draft onto the wire
 // contract (EnrollmentSubmission from the generated types).
 
-import { computed, reactive, ref, watch } from "vue";
+import { reactive, ref, watch } from "vue";
 
 import type { EnrollmentReceipt, EnrollmentSubmission } from "../api/client";
 import { currentLocale, t } from "../i18n";
@@ -10,10 +10,7 @@ import { analyzeAssets, parseAssets, tokenizeAssets } from "./assetValidation";
 import {
   ACCEPTANCE_LETTER_VERSION,
   ATTESTATION_VERSION,
-  DS_ELIGIBLE_SEGMENTS,
-  LIFELINE_GROUP_ID,
   SERVICES,
-  sectorGroupOf,
   serviceLabelOf,
   type ServiceId,
 } from "./constants";
@@ -31,6 +28,9 @@ export interface ServiceDetailDraft {
   scanOption: "right_away" | "specific_date";
   scanDate: string;
   assetsRaw: string;
+  // VS only: the optional domain collection, a second field in the
+  // same card under the same scan start.
+  domainAssetsRaw: string;
 }
 
 const emptyPoc = (): PocDraft => ({
@@ -46,6 +46,7 @@ const emptyDetail = (): ServiceDetailDraft => ({
   scanOption: "right_away",
   scanDate: "",
   assetsRaw: "",
+  domainAssetsRaw: "",
 });
 
 export const draft = reactive({
@@ -110,7 +111,9 @@ export function resetDraft() {
 // persists uniformly, attestation and signature included. Versioned:
 // stale shapes are discarded rather than half-hydrated.
 const STORAGE_KEY = "cyhy-enrollment-draft";
-const STORAGE_VERSION = 1;
+// v2: DS merged into VS (selectedServices shrank, details gained
+// domainAssetsRaw); v1 drafts are discarded rather than half-hydrated.
+const STORAGE_VERSION = 2;
 let boundStorage: Storage | null = null;
 
 /** Hydrate the draft from storage and keep storage in sync. Call once. */
@@ -147,27 +150,14 @@ export function clearStoredDraft() {
   boundStorage?.removeItem(STORAGE_KEY);
 }
 
-export const dsEligible = computed(
-  () =>
-    sectorGroupOf(draft.organization.sector) === LIFELINE_GROUP_ID ||
-    DS_ELIGIBLE_SEGMENTS.has(draft.organization.customerSegment),
-);
-
 export function toggleService(id: ServiceId) {
   const i = draft.selectedServices.indexOf(id);
   if (i >= 0) {
     draft.selectedServices.splice(i, 1);
-    if (id === "VS") {
-      const d = draft.selectedServices.indexOf("DS");
-      if (d >= 0) draft.selectedServices.splice(d, 1);
-    }
   } else {
     draft.selectedServices.push(id);
-    if (id === "DS" && !draft.selectedServices.includes("VS"))
-      draft.selectedServices.push("VS");
     draft.details[id] ??= emptyDetail();
   }
-  draft.details["VS"] ??= emptyDetail();
   // Drop POC assignments to services no longer selected.
   for (const poc of draft.technicalPocs)
     poc.appliesTo = poc.appliesTo.filter((s) =>
@@ -228,8 +218,6 @@ export function validateOrganization(): string[] {
 export function validateServices(): string[] {
   const e: string[] = [];
   if (draft.selectedServices.length === 0) e.push(t("validation.serviceMin"));
-  if (draft.selectedServices.includes("DS") && !dsEligible.value)
-    e.push(t("validation.dsEligible"));
   return e;
 }
 
@@ -262,6 +250,18 @@ export function validateDetails(): string[] {
     const overlaps = blocking.filter((w) => w.code === "overlaps").length;
     if (overlaps > 0)
       e.push(t("validation.assetOverlaps", { service, n: overlaps }, overlaps));
+    // VS's optional domain collection: validated only when non-empty.
+    if (id === "VS" && d.domainAssetsRaw.trim()) {
+      const dTokens = tokenizeAssets("domain", d.domainAssetsRaw);
+      const dErrors = dTokens.filter((tok) => tok.error !== undefined).length;
+      if (dErrors > 0)
+        e.push(t("validation.domainErrors", { n: dErrors }, dErrors));
+      const dDupes = analyzeAssets("domain", dTokens).filter(
+        (w) => w.severity === "error" && w.code === "duplicate",
+      ).length;
+      if (dDupes > 0)
+        e.push(t("validation.domainDupes", { n: dDupes }, dDupes));
+    }
     if (d.scanOption === "specific_date") {
       const { min, max } = scanDateBounds();
       if (!d.scanDate || d.scanDate < min || d.scanDate > max)
@@ -346,6 +346,7 @@ export function buildSubmission(idempotencyKey: string): EnrollmentSubmission {
     services: draft.selectedServices.map((id) => {
       const meta = SERVICES.find((s) => s.id === id)!;
       const d = draft.details[id];
+      const domainRaw = id === "VS" ? d.domainAssetsRaw.trim() : "";
       return {
         service: id,
         scanStart: {
@@ -358,6 +359,15 @@ export function buildSubmission(idempotencyKey: string): EnrollmentSubmission {
           rawText: d.assetsRaw,
           entries: parseAssets(meta.assetKind, d.assetsRaw).entries,
         },
+        ...(domainRaw
+          ? {
+              domainAssets: {
+                entryMethod: "manual" as const,
+                rawText: d.domainAssetsRaw,
+                entries: parseAssets("domain", d.domainAssetsRaw).entries,
+              },
+            }
+          : {}),
       };
     }),
     technicalPocs: draft.technicalPocs.map((p) => ({

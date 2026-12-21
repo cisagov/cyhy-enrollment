@@ -51,6 +51,7 @@
     "distroHint": "Los informes se entregan a una sola direcci\u00f3n; recomendamos una lista de distribuci\u00f3n. Esta direcci\u00f3n se aplica a todos los servicios seleccionados.",
     "distroPlaceholder": "informes{'@'}organizacion.org",
     "distroTitle": "Distribuci\u00f3n de informes",
+    "domainsOk": "{n} dominio verificado. | {n} dominios verificados.",
     "dupCount": "{n} entrada duplicada | {n} entradas duplicadas",
     "errorCount": "{n} error de formato | {n} errores de formato",
     "jobTitle": "Cargo",
@@ -172,16 +173,12 @@
       "TRIBAL": "Gobierno tribal"
     },
     "services": {
-      "DS": {
-        "assetHint": "Dominios sin http(s)://, p. ej. agency.gov; uno por l\u00ednea.",
-        "assetLabel": "Dominios p\u00fablicos",
-        "description": "Enumeraci\u00f3n de DNS y escaneo de sus dominios p\u00fablicos. Requiere el Escaneo de vulnerabilidades; disponible para organizaciones elegibles.",
-        "label": "Escaneo de dominios"
-      },
       "VS": {
         "assetHint": "CIDR (198.51.100.0/24, 2600:1f18::/32), rango (198.51.100.1-198.51.100.200) o IP individual; una por l\u00ednea o separadas por comas.",
         "assetLabel": "Redes de acceso p\u00fablico (IPv4 o IPv6)",
-        "description": "Escaneos recurrentes de sus redes de acceso p\u00fablico en busca de vulnerabilidades conocidas.",
+        "description": "Escaneos recurrentes de sus redes de cara al p\u00fablico en busca de vulnerabilidades conocidas, con enumeraci\u00f3n DNS y escaneo de los dominios p\u00fablicos que indique.",
+        "domainHint": "Dominios sin http(s)://, p. ej. agencia.gob -- uno por l\u00ednea o separados por comas.",
+        "domainLabel": "Dominios p\u00fablicos (opcional)",
         "label": "Escaneo de vulnerabilidades"
       },
       "WAS": {
@@ -222,6 +219,7 @@
   },
   "review": {
     "clear": "Borrar firma",
+    "domainCount": "{n} dominio | {n} dominios",
     "drawn": "Dibujada",
     "entryCount": "{n} entrada | {n} entradas",
     "fullLegalName": "Nombre legal completo",
@@ -229,6 +227,7 @@
     "rows": {
       "assets": "Activos",
       "distro": "Correo electr\u00f3nico de distribuci\u00f3n",
+      "domains": "Dominios",
       "email": "Correo electr\u00f3nico",
       "employees": "Empleados",
       "hq": "Direcci\u00f3n de la sede",
@@ -255,9 +254,7 @@
     "warning": "Revise con atenci\u00f3n: aqu\u00ed no se pueden hacer cambios despu\u00e9s del env\u00edo. Para modificar una inscripci\u00f3n enviada, comun\u00edquese con el equipo de soporte de CyHy."
   },
   "servicesPage": {
-    "dsHidden": "El Escaneo de dominios se muestra \u00fanicamente a las organizaciones elegibles (seg\u00fan el sector y el segmento de cliente).",
     "intro": "CISA recomienda inscribirse en todos los servicios de escaneo para los que su organizaci\u00f3n sea elegible. Seleccione al menos uno.",
-    "new": "NUEVO",
     "title": "Selecci\u00f3n de servicios"
   },
   "start": {
@@ -299,7 +296,7 @@
     "label": "Aviso de sitio de prueba"
   },
   "tooltips": {
-    "dsAssets": "Ingrese los dominios de acceso p\u00fablico que usted solicita y autoriza a CISA a usar para la enumeraci\u00f3n de DNS y el escaneo de vulnerabilidades. No incluya https:// ni ning\u00fan otro protocolo.",
+    "domainAssets": "Ingrese los dominios de cara al p\u00fablico que solicita y autoriza a CISA a usar para la enumeraci\u00f3n DNS y el escaneo de vulnerabilidades. No incluya https:// ni ning\u00fan otro protocolo.",
     "hq": "Estos datos permiten a CISA verificar su organizaci\u00f3n y asignar los servicios al sector correcto. La sede central de su organizaci\u00f3n debe estar ubicada en Estados Unidos. Las organizaciones internacionales deben escribir a {email} para conocer la asistencia disponible.",
     "sector": "Los sectores agrupan organizaciones con misiones similares para que CISA aplique las configuraciones de servicio adecuadas. Para ver definiciones y orientaci\u00f3n sobre c\u00f3mo clasificar su organizaci\u00f3n, consulte la {link}.",
     "sectorLink": "p\u00e1gina de sectores de infraestructura cr\u00edtica de CISA"
@@ -313,7 +310,8 @@
     "assetsRequired": "{service}: ingrese al menos un activo.",
     "attestation": "Confirme la declaraci\u00f3n de autorizaci\u00f3n.",
     "distro": "Escriba un correo electr\u00f3nico de distribuci\u00f3n v\u00e1lido.",
-    "dsEligible": "Esta organizaci\u00f3n no es elegible para el Escaneo de dominios.",
+    "domainDupes": "Elimine {n} dominio duplicado. | Elimine {n} dominios duplicados.",
+    "domainErrors": "Corrija {n} dominio con problema de formato. | Corrija {n} dominios con problemas de formato.",
     "email": "Escriba un correo electr\u00f3nico v\u00e1lido.",
     "jobTitle": "Ingrese su cargo.",
     "orgName": "Escriba el nombre de la organizaci\u00f3n.",

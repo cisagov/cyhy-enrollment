@@ -37,8 +37,8 @@ Phone = Annotated[str, StringConstraints(pattern=r"^\d{3}-\d{3}-\d{4}$")]
 Email250 = Annotated[
     str, StringConstraints(min_length=3, max_length=250), AfterValidator(_ascii_email)
 ]
-ServiceId = Literal["VS", "WAS", "DS"]
-AppliesTo = Annotated[list[Literal["all", "VS", "WAS", "DS"]], Field(min_length=1)]
+ServiceId = Literal["VS", "WAS"]
+AppliesTo = Annotated[list[Literal["all", "VS", "WAS"]], Field(min_length=1)]
 
 
 class ApiModel(BaseModel):
@@ -120,6 +120,9 @@ class ServiceRequest(ApiModel):
     service: ServiceId
     scan_start: ScanStart
     assets: Assets
+    # VS only (cross-field rule 3), optional: domains collected
+    # alongside the IP list, scanned under the same start date.
+    domain_assets: Assets | None = None
 
 
 class TechnicalPoc(ApiModel):
