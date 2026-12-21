@@ -40,6 +40,40 @@ describe("draft persistence", () => {
     receipt.value = null;
   });
 
+  it("fills holes with defaults when a stored draft predates a field", () => {
+    // The regression shape: a draft saved before submitter.jobTitle (or
+    // details[].domainAssetsRaw) existed must hydrate without undefined
+    // holes that validators then trip over.
+    const storage = new FakeStorage();
+    storage.setItem(
+      KEY,
+      JSON.stringify({
+        v: 2,
+        draft: {
+          submitter: {
+            firstName: "Pat",
+            lastName: "Doe",
+            email: "pat@example.org",
+            phone: "555-555-0100",
+          },
+          selectedServices: ["VS"],
+          details: {
+            VS: {
+              scanOption: "right_away",
+              scanDate: "",
+              assetsRaw: "8.8.8.8",
+            },
+          },
+        },
+      }),
+    );
+    bindDraftStorage(storage);
+    expect(draft.submitter.firstName).toBe("Pat");
+    expect(draft.submitter.jobTitle).toBe("");
+    expect(draft.details["VS"].assetsRaw).toBe("8.8.8.8");
+    expect(draft.details["VS"].domainAssetsRaw).toBe("");
+  });
+
   it("writes draft changes to storage", async () => {
     const storage = new FakeStorage();
     bindDraftStorage(storage);
