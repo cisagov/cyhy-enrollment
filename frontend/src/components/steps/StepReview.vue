@@ -180,17 +180,14 @@ const serviceSections = computed(() =>
             {{ rt(term) }}
           </li>
         </ul>
-        <template
-          v-if="
-            draft.selectedServices.includes('VS') &&
-            draft.details['VS']?.domainAssetsRaw.trim()
-          "
-        >
-          <h4 class="letter-ds-title">{{ t("letter.dsTitle") }}</h4>
-          <p v-for="(p, i) in tm('letter.dsParagraphs')" :key="`d${i}`">
-            {{ rt(p) }}
-          </p>
-        </template>
+        <!-- Appendix B (domain-scanning terms) is unconditional: domains
+             may be added after enrollment and nobody re-signs, so every
+             signer agrees to the full set of terms (maintainer decision
+             on PR #6). -->
+        <h4 class="letter-ds-title">{{ t("letter.dsTitle") }}</h4>
+        <p v-for="(p, i) in tm('letter.dsParagraphs')" :key="`d${i}`">
+          {{ rt(p) }}
+        </p>
       </div>
     </div>
 
