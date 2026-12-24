@@ -6,8 +6,8 @@ const { t } = useI18n({ useScope: "global" });
 const LINKS: Array<[string, string]> = [
   ["footer.links.about", "https://www.cisa.gov/about"],
   ["footer.links.accessibility", "https://www.dhs.gov/accessibility"],
-  ["footer.links.foia", "https://www.cisa.gov/foia"],
-  ["footer.links.nofear", "https://www.cisa.gov/cisa-no-fear-act-reporting"],
+  ["footer.links.foia", "https://www.dhs.gov/foia"],
+  ["footer.links.nofear", "https://www.cisa.gov/about/no-fear-act"],
   ["footer.links.oig", "https://www.oig.dhs.gov/"],
   ["footer.links.privacy", "https://www.cisa.gov/privacy-policy"],
   ["footer.links.github", "https://github.com/cisagov"],
