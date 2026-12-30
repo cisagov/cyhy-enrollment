@@ -161,6 +161,12 @@ export function bindDraftStorage(storage: Storage) {
         // draft cannot carry; normalize each against the detail defaults.
         for (const [id, d] of Object.entries(draft.details))
           draft.details[id as ServiceId] = { ...emptyDetail(), ...d };
+        // POC entries ride an array the merge takes wholesale; normalize
+        // each against the POC defaults for the same reason.
+        draft.technicalPocs = draft.technicalPocs.map((p) => ({
+          ...emptyPoc(),
+          ...p,
+        }));
       }
     } catch {
       // Unreadable blob: discard silently; the empty form is the fallback.

@@ -64,6 +64,15 @@ describe("draft persistence", () => {
               assetsRaw: "8.8.8.8",
             },
           },
+          technicalPocs: [
+            {
+              firstName: "Sam",
+              lastName: "Roe",
+              email: "sam@example.org",
+              phone: "555-555-0101",
+              appliesTo: ["VS"],
+            },
+          ],
         },
       }),
     );
@@ -72,6 +81,9 @@ describe("draft persistence", () => {
     expect(draft.submitter.jobTitle).toBe("");
     expect(draft.details["VS"].assetsRaw).toBe("8.8.8.8");
     expect(draft.details["VS"].domainAssetsRaw).toBe("");
+    expect(draft.technicalPocs[0].firstName).toBe("Sam");
+    expect(draft.technicalPocs[0].jobTitle).toBe("");
+    expect(draft.technicalPocs[0].appliesTo).toEqual(["VS"]);
   });
 
   it("writes draft changes to storage", async () => {
